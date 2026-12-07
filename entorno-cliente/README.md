@@ -1,0 +1,103 @@
+# KUBO · Desarrollo Web en Entorno Cliente
+
+Código de esta asignatura: https://github.com/Alvaro-Escalona/Proyecto-KUBO/tree/main/entorno-cliente
+
+## Hito 1
+
+### Backlog
+
+Lista de funcionalidades de la aplicación:
+
+| # | Funcionalidad | Qué permite | Estado |
+|---|---|---|---|
+| 1 | Cuenta | Poder crear una cuenta y entrar con el login | **Hito 2**: crear cuenta (falta el login) |
+| 2 | Preguntas iniciales | Explicar cómo funciona KUBO y preguntar los ingresos, los gastos fijos y el objetivo de ahorro para sacar el límite semanal | Pendiente |
+| 3 | Listado de kubos | Ver todos los kubos con su presupuesto, lo gastado y lo que queda, tanto en la portada como en la página de Kubos | **Hito 1** |
+| 4 | Alta de un gasto | Apuntar un gasto y elegir a qué kubo va | Pendiente |
+| 5 | Detalle del kubo | La ficha de un kubo con todos sus gastos | **Hito 1** |
+| 6 | Alta de un kubo | Crear un kubo nuevo con su presupuesto semanal | Pendiente |
+| 7 | Apartar dinero con fecha | Reservar un dinero para algo concreto  hasta una fecha, eligiendo de dónde sale | Pendiente |
+| 8 | Mi mes: editar los importes | Cambiar lo que gano al mes, el gasto fijo aproximado y el objetivo de ahorro | Pendiente |
+| 9 | Desglose de ingresos y gastos fijos | Apuntar cada ingreso y cada gasto fijo por separado (nómina, extras, alquiler, luz…) y que el total sea la suma de todo | Pendiente |
+| 10 | Editar un registro | Corregir el concepto, el importe o el kubo de un gasto que ya apunté | Pendiente |
+| 11 | Borrar un registro | Quitar un gasto que ya no toca | Pendiente |
+| 12 | Revisión | Comparar lo que pensaba gastar con lo que gasté de verdad, tanto en los kubos (me pasé o me sobró) como en los gastos fijos, y decidir qué hago con la diferencia | Pendiente |
+
+### Mapa de pantallas
+
+Las pantallas que tiene la app y lo que sale en cada una:
+
+| Pantalla | Archivo | Qué muestra | Datos que usa |
+|---|---|---|---|
+| **Inicio** | `index.html` | Lo que me queda esta semana y en qué semana voy, la caja de «Tus kubos» (con scroll y un «Ver todo»), el ahorro del colchón, el ahorro del mes con su porcentaje y un botón para apuntar un gasto rápido | Lo disponible de la semana y la semana actual; de cada kubo el nombre, el presupuesto, lo gastado y lo que queda; el colchón; el ahorro del mes con su objetivo y el porcentaje |
+| **Kubos** | `kubos.html` | Lo que me queda en total este mes, los kubos con un botón de «Nuevo Kubo» y los kubos con fecha con su importe y su día, con su botón de «Apartar Kubo» | Lo disponible y lo gastado del mes; de cada kubo el nombre, el presupuesto, lo gastado y lo que queda; de cada kubo con fecha el nombre, el importe y la fecha |
+| **Detalle del kubo** | `kubo.html?id=…` | La ficha de un kubo con todos sus gastos. Es la misma página para todos los kubos, solo cambia lo de dentro según el kubo que pulses (le pasas el id por la URL), y si no tiene gastos sale un aviso de que está vacío | Del kubo: nombre, presupuesto, gastado y disponible. De sus gastos: concepto, importe y fecha |
+| **Registro** | `registro.html` | Para apuntar un gasto rápido: eliges a qué kubo va, metes el importe con un teclado numérico y el concepto (si quieres) y le das a guardar | El kubo elegido y lo que le queda libre, el importe y el concepto |
+| **Revisión** | `revision.html` | Comparar lo que pensaba gastar con lo que gasté de verdad: me dice si me pasé o me sobró y de dónde quitar o meter la diferencia, y me da un consejo para el mes siguiente | Lo previsto y lo real de cada kubo y de los gastos fijos, la diferencia y las opciones para ajustarla |
+| **Mi mes** | `mi-mes.html` | Los datos del mes: lo que me entró, los gastos fijos, el objetivo de ahorro y el colchón; también el ritmo semanal (lo que me toca gastar cada semana) y los kubos con fecha | Ingresos, gastos fijos, objetivo de ahorro, colchón, ritmo semanal y los kubos con fecha |
+
+El menú está abajo del todo, es una barra fija con iconos y tiene Inicio, Kubos, Registro, Revisión y Mi mes. Sale en todas las páginas y la sección en la que estás se marca con `aria-current="page"`. En Kubos, en el detalle, en Revisión y en Mi mes el botón de Registro va dentro de un cuadrado amarillo que sobresale un poco por encima de la barra (en Inicio y en el propio Registro no sale). El avatar de la cabecera (arriba a la izquierda) lleva a la página de Registrarse, tu cuenta.
+
+## Hito 2
+
+Formularios con validación y persistencia en `localStorage` (sin `import`/`export` ni librerías, con variables globales y `<script src>` en orden).
+
+### Qué hay nuevo
+
+| Pantalla | Archivo | Qué hace |
+|---|---|---|
+| **Registrarse** | `registrarse.html` | Alta, edición y borrado de cuentas con su listado «Usuarios registrados». Se accede desde el avatar de la cabecera |
+| **Contacto** | `contacto.html` | Formulario de contacto con «Mensajes enviados» y recordatorio del último nombre y correo. Se accede desde Registrarse |
+
+| Fichero | Responsabilidad |
+|---|---|
+| `js/almacen.js` | CRUD genérico sobre `localStorage` (prefijo `kubo:`): `obtenerTodos`, `obtenerPorId`, `crear`, `actualizar`, `borrar` |
+| `js/validacion.js` | Funciones puras que devuelven un mensaje de error o `null` |
+| `js/usuarios.js` | Lógica del registro de cuentas (colección `kubo:usuarios`) |
+| `js/contacto.js` | Lógica del contacto (colección `kubo:mensajes` y recordatorio `kubo:ultimo-envio`) |
+
+### Mapa de validación
+
+| Campo | Regla | Mensaje de error |
+|---|---|---|
+| Nombre | Obligatorio · 2–40 caracteres · solo letras | «Escribe tu nombre.» · «El nombre debe tener al menos 2 caracteres.» · «El nombre no puede pasar de 40 caracteres.» · «El nombre solo puede tener letras.» |
+| Nombre de usuario | Obligatorio · 3–20 · letras/números/`.` `_` `-` · único | «Elige un nombre de usuario.» · «El usuario debe tener al menos 3 caracteres.» · «El usuario no puede pasar de 20 caracteres.» · «El usuario solo puede tener letras, números, punto, guion o guion bajo.» · «Ese nombre de usuario ya está cogido.» |
+| Correo electrónico | Obligatorio · formato válido · único | «Escribe tu correo.» · «Escribe un correo válido, por ejemplo nombre@correo.com.» · «Ya hay una cuenta con ese correo.» |
+| Fecha de nacimiento | Obligatoria · no futura · mínimo 18 años | «Escribe tu fecha de nacimiento.» · «La fecha no es válida.» · «La fecha de nacimiento no puede ser futura.» · «Tienes que tener al menos 18 años para usar KUBO.» |
+| Contraseña | Mínimo 8 · una mayúscula · un número | «Escribe una contraseña.» · «La contraseña debe tener al menos 8 caracteres.» · «La contraseña debe tener al menos una mayúscula.» · «La contraseña debe tener al menos un número.» |
+| Repetir contraseña | Igual que la contraseña | «Repite la contraseña.» · «Las contraseñas no coinciden.» |
+| Condiciones | Casilla marcada | «Tienes que aceptar las condiciones para continuar.» |
+| Teléfono | Opcional · 9 dígitos o `+34` · obligatorio si pide «que me llaméis» | «Escribe tu teléfono para que podamos llamarte.» · «Escribe un teléfono válido de 9 dígitos (o con +34 delante).» |
+| Motivo | Obligatorio | «Elige un motivo.» |
+| Mensaje | 10–500 caracteres | «Escribe tu mensaje.» · «El mensaje debe tener al menos 10 caracteres.» · «El mensaje no puede pasar de 500 caracteres.» |
+
+### Cómo se cumple el enunciado
+
+- Los formularios llevan `novalidate` y la validación se dispara en `blur` e `input`.
+- Cada campo con error usa `aria-invalid="true"` y un mensaje enlazado con `aria-describedby` (`aria-live="polite"`).
+- Al enviar, el foco salta al primer campo con error.
+- El borrado pide confirmación con `confirm()`.
+- Los botones de editar y borrar se resuelven por **delegación de eventos** (un solo `addEventListener` por lista), sin `onclick` en el HTML.
+- Conversión de tipos: el `id` se guarda como número, las casillas como booleano y la fecha de nacimiento en ISO (`AAAA-MM-DD`).
+- El HTML lleva `required`, `minlength` y `maxlength`; el JS lee `campo.minLength`/`campo.maxLength` en vez de repetir los números a mano.
+- Todo persiste tras recargar la página (F5).
+- La contraseña no se guarda: solo se comprueba que sea segura.
+- El recordatorio de nombre y correo del último envío se guarda en `localStorage` (`kubo:ultimo-envio`): al volver a abrir el formulario se rellenan solos, como cuando una web te recuerda tu correo.
+
+### Qué se ha hecho
+
+- La capa de datos (`almacen.js`) con el CRUD sobre `localStorage`.
+- Las funciones de validación (`validacion.js`).
+- El formulario de registro con alta, edición y borrado de cuentas, y la vista «Usuarios».
+- El formulario de contacto con validación cruzada del teléfono, contador de caracteres, la vista «Mensajes enviados» y el recordatorio en `localStorage`.
+
+### Qué falta
+
+- El **login**: la cuenta se crea, pero todavía no hay forma de «entrar» con ella (no se guarda contraseña, así que no hay con qué comparar). Queda para un hito posterior.
+- El resto del backlog: alta de gasto, alta/edición/borrado de kubos, «Mi mes», desglose de ingresos/gastos fijos y la Revisión.
+
+### Qué ha costado más
+
+- La **validación entre campos** (que marcar «prefiero que me llaméis» convierta el teléfono en obligatorio).
+- Reutilizar el **mismo formulario para crear y editar**: manejar el estado «estoy editando» sin que se dispare la comprobación de «usuario/correo ya existe» contra uno mismo.
+- Leer las reglas (`minlength`/`maxlength`) desde el HTML en vez de repetirlas en el JavaScript.

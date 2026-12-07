@@ -116,6 +116,16 @@ function crearTarjetaKubo(kubo, registros, enlace, semanal) {
     barra.appendChild(relleno);
 
     tarjeta.appendChild(fila);
+
+    if (!enlace) {
+        const gastos = registros.filter(registro => registro.kuboId === kubo.id);
+        const suma = gastos.reduce((total, registro) => total + registro.importe, 0);
+        const detalle = document.createElement('p');
+        detalle.className = 'kubo__gastos';
+        detalle.textContent = `${gastos.length} gastos · ${formatearEuros(suma)}`;
+        tarjeta.appendChild(detalle);
+    }
+
     tarjeta.appendChild(barra);
 
     return tarjeta;
