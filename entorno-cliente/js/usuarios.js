@@ -1,6 +1,6 @@
 /* exported iniciarUsuarios */
 
-// colección de localStorage donde viven las cuentas
+// colección donde viven las cuentas (ahora en la API)
 const COLECCION_USUARIOS = 'usuarios';
 const EDAD_MINIMA_USUARIO = 18;
 
@@ -32,10 +32,12 @@ function quitarErrorUsuario(campo) {
     cajaErrorUsuario(campo.id).textContent = '';
 }
 
-// ¿hay otra cuenta con ese usuario o ese correo?
-function usuarioRepetido(propiedad, valor, mensaje) {
+// ¿hay otra cuenta con ese usuario o ese correo? (consulta la API)
+async function usuarioRepetido(propiedad, valor, mensaje) {
     const buscado = String(valor).trim().toLowerCase();
-    const repetido = obtenerTodos(COLECCION_USUARIOS).some(usuario => {
+    const lista = await obtenerTodos(COLECCION_USUARIOS);
+
+    const repetido = lista.some(usuario => {
         if (usuarioEnEdicion !== null && String(usuario.id) === String(usuarioEnEdicion)) {
             return false;
         }
@@ -45,7 +47,7 @@ function usuarioRepetido(propiedad, valor, mensaje) {
 }
 
 // mensaje de error de un campo, o null si está bien
-function motivoErrorUsuario(campo) {
+async function motivoErrorUsuario(campo) {
     const valor = campo.type === 'checkbox' ? campo.checked : campo.value;
     const editando = usuarioEnEdicion !== null;
 
@@ -58,7 +60,7 @@ function motivoErrorUsuario(campo) {
         if (error) {
             return error;
         }
-        return usuarioRepetido('usuario', valor, 'Ese nombre de usuario ya está cogido.');
+        return await usuarioRepetido('usuario', valor, 'Ese nombre de usuario ya está cogido.');
     }
 
     if (campo.id === 'email') {
@@ -66,7 +68,7 @@ function motivoErrorUsuario(campo) {
         if (error) {
             return error;
         }
-        return usuarioRepetido('email', valor, 'Ya hay una cuenta con ese correo.');
+        return await usuarioRepetido('email', valor, 'Ya hay una cuenta con ese correo.');
     }
 
     if (campo.id === 'nacimiento') {
@@ -95,12 +97,12 @@ function motivoErrorUsuario(campo) {
 }
 
 // valida todos los campos y devuelve el primero con error
-function validarFormularioUsuario() {
+async function validarFormularioUsuario() {
     let primero = null;
 
-    CAMPOS_USUARIO.forEach(id => {
+    for (const id of CAMPOS_USUARIO) {
         const campo = campoUsuario(id);
-        const mensaje = motivoErrorUsuario(campo);
+        const mensaje = await motivoErrorUsuario(campo);
 
         if (mensaje) {
             marcarErrorUsuario(campo, mensaje);
@@ -110,7 +112,7 @@ function validarFormularioUsuario() {
         } else {
             quitarErrorUsuario(campo);
         }
-    });
+    }
 
     return primero;
 }
@@ -183,19 +185,29 @@ function crearTarjetaUsuario(usuario) {
     return tarjeta;
 }
 
-// pintar la lista completa de usuarios
-function pintarUsuarios() {
+// pintar la lista completa de usuarios (con estados: cargando / vacío / error)
+async function pintarUsuarios() {
     const lista = document.querySelector('#lista-usuarios');
+    const vacio = document.querySelector('#sin-usuarios');
+
     lista.textContent = '';
+    vacio.hidden = true;
+    anunciarUsuario('Cargando cuentas…');
 
-    const usuarios = obtenerTodos(COLECCION_USUARIOS);
-    usuarios.forEach(usuario => {
-        lista.appendChild(crearTarjetaUsuario(usuario));
-    });
+    try {
+        const usuarios = await obtenerTodos(COLECCION_USUARIOS);
 
-    document.querySelector('#sin-usuarios').hidden = usuarios.length > 0;
-    document.querySelector('#contador-usuarios').textContent =
-        usuarios.length === 1 ? '1 cuenta' : `${usuarios.length} cuentas`;
+        usuarios.forEach(usuario => {
+            lista.appendChild(crearTarjetaUsuario(usuario));
+        });
+
+        vacio.hidden = usuarios.length > 0;
+        document.querySelector('#contador-usuarios').textContent =
+            usuarios.length === 1 ? '1 cuenta' : `${usuarios.length} cuentas`;
+        document.querySelector('#estado-usuarios').hidden = true;
+    } catch (error) {
+        anunciarUsuario(`No se pudieron cargar las cuentas: ${error.message}`);
+    }
 }
 
 // dejar el formulario listo para una cuenta nueva
@@ -211,74 +223,82 @@ function terminarEdicionUsuario() {
 }
 
 // cargar una cuenta en el formulario para editarla
-function editarUsuario(id) {
-    const usuario = obtenerPorId(COLECCION_USUARIOS, id);
-    if (!usuario) {
-        return;
+async function editarUsuario(id) {
+    try {
+        const usuario = await obtenerPorId(COLECCION_USUARIOS, id);
+        if (!usuario) {
+            return;
+        }
+
+        usuarioEnEdicion = usuario.id;
+
+        campoUsuario('nombre').value = usuario.nombre;
+        campoUsuario('usuario').value = usuario.usuario;
+        campoUsuario('email').value = usuario.email;
+        campoUsuario('nacimiento').value = usuario.nacimiento;
+        campoUsuario('password').value = '';
+        campoUsuario('repetir').value = '';
+        campoUsuario('condiciones').checked = true;
+        campoUsuario('notificaciones').checked = Boolean(usuario.notificaciones);
+
+        document.querySelector('#boton-guardar').textContent = 'Guardar cambios';
+        document.querySelector('#boton-cancelar').hidden = false;
+        document.querySelector('#modo-formulario').textContent = `Editando @${usuario.usuario}`;
+        document.querySelector('#estado-usuarios').hidden = true;
+
+        CAMPOS_USUARIO.forEach(idCampo => quitarErrorUsuario(campoUsuario(idCampo)));
+
+        document.querySelector('#form-usuario').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        campoUsuario('nombre').focus({ preventScroll: true });
+    } catch (error) {
+        anunciarUsuario(`No se pudo cargar la cuenta: ${error.message}`);
     }
-
-    usuarioEnEdicion = usuario.id;
-
-    campoUsuario('nombre').value = usuario.nombre;
-    campoUsuario('usuario').value = usuario.usuario;
-    campoUsuario('email').value = usuario.email;
-    campoUsuario('nacimiento').value = usuario.nacimiento;
-    campoUsuario('password').value = '';
-    campoUsuario('repetir').value = '';
-    campoUsuario('condiciones').checked = true;
-    campoUsuario('notificaciones').checked = Boolean(usuario.notificaciones);
-
-    document.querySelector('#boton-guardar').textContent = 'Guardar cambios';
-    document.querySelector('#boton-cancelar').hidden = false;
-    document.querySelector('#modo-formulario').textContent = `Editando @${usuario.usuario}`;
-    document.querySelector('#estado-usuarios').hidden = true;
-
-    CAMPOS_USUARIO.forEach(idCampo => quitarErrorUsuario(campoUsuario(idCampo)));
-
-    document.querySelector('#form-usuario').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    campoUsuario('nombre').focus({ preventScroll: true });
 }
 
 // borrar una cuenta, preguntando antes
-function borrarUsuario(id) {
-    const usuario = obtenerPorId(COLECCION_USUARIOS, id);
-    if (!usuario) {
-        return;
+async function borrarUsuario(id) {
+    try {
+        const usuario = await obtenerPorId(COLECCION_USUARIOS, id);
+        if (!usuario) {
+            return;
+        }
+
+        if (!confirm(`¿Borrar la cuenta de ${usuario.nombre}?`)) {
+            return;
+        }
+
+        await borrar(COLECCION_USUARIOS, id);
+
+        if (usuarioEnEdicion !== null && String(usuarioEnEdicion) === String(id)) {
+            terminarEdicionUsuario();
+        }
+
+        await pintarUsuarios();
+        anunciarUsuario('Cuenta borrada.');
+    } catch (error) {
+        anunciarUsuario(`No se pudo borrar la cuenta: ${error.message}`);
     }
-
-    if (!confirm(`¿Borrar la cuenta de ${usuario.nombre}?`)) {
-        return;
-    }
-
-    borrar(COLECCION_USUARIOS, id);
-
-    if (usuarioEnEdicion !== null && String(usuarioEnEdicion) === String(id)) {
-        terminarEdicionUsuario();
-    }
-
-    pintarUsuarios();
-    anunciarUsuario('Cuenta borrada.');
 }
 
 // un solo listener para todos los botones de la lista
-function accionListaUsuarios(evento) {
+async function accionListaUsuarios(evento) {
     const boton = evento.target.closest('[data-accion]');
     if (!boton) {
         return;
     }
 
     if (boton.dataset.accion === 'editar') {
-        editarUsuario(boton.dataset.id);
+        await editarUsuario(boton.dataset.id);
     } else if (boton.dataset.accion === 'borrar') {
-        borrarUsuario(boton.dataset.id);
+        await borrarUsuario(boton.dataset.id);
     }
 }
 
 // guardar el formulario (crear o actualizar)
-function enviarFormularioUsuario(evento) {
+async function enviarFormularioUsuario(evento) {
     evento.preventDefault();
 
-    const primeroConError = validarFormularioUsuario();
+    const primeroConError = await validarFormularioUsuario();
     if (primeroConError) {
         primeroConError.focus();
         return;
@@ -286,23 +306,28 @@ function enviarFormularioUsuario(evento) {
 
     const datos = datosFormularioUsuario();
 
-    if (usuarioEnEdicion === null) {
-        const nuevo = crear(COLECCION_USUARIOS, datos);
-        terminarEdicionUsuario();
-        pintarUsuarios();
-        anunciarUsuario(`Cuenta creada: @${nuevo.usuario}.`);
-    } else {
-        actualizar(COLECCION_USUARIOS, usuarioEnEdicion, datos);
-        terminarEdicionUsuario();
-        pintarUsuarios();
-        anunciarUsuario('Cambios guardados.');
+    try {
+        if (usuarioEnEdicion === null) {
+            const nuevo = await crear(COLECCION_USUARIOS, datos);
+            terminarEdicionUsuario();
+            await pintarUsuarios();
+            anunciarUsuario(`Cuenta creada: @${nuevo.usuario}.`);
+        } else {
+            await actualizar(COLECCION_USUARIOS, usuarioEnEdicion, datos);
+            terminarEdicionUsuario();
+            await pintarUsuarios();
+            anunciarUsuario('Cambios guardados.');
+        }
+    } catch (error) {
+        // si falla, se conservan los datos escritos en el formulario
+        anunciarUsuario(`No se pudo guardar: ${error.message}`);
     }
 }
 
 // comprobar un campo al salir de él y corregir el error al escribir
 function vigilarCampoUsuario(campo) {
-    campo.addEventListener('blur', () => {
-        const mensaje = motivoErrorUsuario(campo);
+    campo.addEventListener('blur', async () => {
+        const mensaje = await motivoErrorUsuario(campo);
         if (mensaje) {
             marcarErrorUsuario(campo, mensaje);
         } else {
@@ -310,8 +335,8 @@ function vigilarCampoUsuario(campo) {
         }
     });
 
-    campo.addEventListener('input', () => {
-        if (campo.getAttribute('aria-invalid') === 'true' && !motivoErrorUsuario(campo)) {
+    campo.addEventListener('input', async () => {
+        if (campo.getAttribute('aria-invalid') === 'true' && !(await motivoErrorUsuario(campo))) {
             quitarErrorUsuario(campo);
         }
 
@@ -319,7 +344,7 @@ function vigilarCampoUsuario(campo) {
         if (campo.id === 'password') {
             const repetir = campoUsuario('repetir');
             if (repetir.value !== '') {
-                const mensaje = motivoErrorUsuario(repetir);
+                const mensaje = await motivoErrorUsuario(repetir);
                 if (mensaje) {
                     marcarErrorUsuario(repetir, mensaje);
                 } else {

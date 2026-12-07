@@ -1,71 +1,64 @@
 /* exported obtenerTodos, obtenerPorId, crear, actualizar, borrar */
 
-// nombre interno de cada colección en localStorage
-const PREFIJO = 'kubo:';
+// dirección de la API falsa (json-server)
+const URL_API = 'http://localhost:3000';
 
-// leer una colección
-function leerColeccion(coleccion) {
-    const texto = localStorage.getItem(PREFIJO + coleccion);
-    if (!texto) {
-        return [];
+// leer una colección entera (parámetros opcional: búsqueda, filtro, orden…)
+async function obtenerTodos(coleccion, parametros) {
+    const url = new URL(`${URL_API}/${coleccion}`);
+    if (parametros) {
+        url.search = new URLSearchParams(parametros).toString();
     }
-    try {
-        const datos = JSON.parse(texto);
-        return Array.isArray(datos) ? datos : [];
-    } catch (error) {
-        console.error(`No se pudo leer "${coleccion}".`, error);
-        return [];
+
+    const respuesta = await fetch(url);
+    if (!respuesta.ok) {
+        throw new Error(`No se pudo leer "${coleccion}" (${respuesta.status}).`);
     }
+    return await respuesta.json();
 }
 
-// guardar una colección
-function guardarColeccion(coleccion, lista) {
-    localStorage.setItem(PREFIJO + coleccion, JSON.stringify(lista));
-}
-
-// todos los elementos de una colección
-function obtenerTodos(coleccion) {
-    return leerColeccion(coleccion);
-}
-
-// un elemento por su id
-function obtenerPorId(coleccion, id) {
-    const lista = leerColeccion(coleccion);
-    const encontrado = lista.find(dato => String(dato.id) === String(id));
-    return encontrado || null;
-}
-
-// crear un elemento nuevo
-function crear(coleccion, dato) {
-    const lista = leerColeccion(coleccion);
-    const ids = lista.map(elemento => Number(elemento.id) || 0);
-    const nuevoId = ids.length > 0 ? Math.max(...ids) + 1 : 1;
-    const nuevo = { ...dato, id: nuevoId };
-    lista.push(nuevo);
-    guardarColeccion(coleccion, lista);
-    return nuevo;
-}
-
-// actualizar un elemento
-function actualizar(coleccion, id, dato) {
-    const lista = leerColeccion(coleccion);
-    const indice = lista.findIndex(elemento => String(elemento.id) === String(id));
-    if (indice === -1) {
-        return null;
+// leer un elemento por su id
+async function obtenerPorId(coleccion, id) {
+    const respuesta = await fetch(`${URL_API}/${coleccion}/${id}`);
+    if (!respuesta.ok) {
+        throw new Error(`No se encontró "${coleccion}/${id}" (${respuesta.status}).`);
     }
-    const actualizado = { ...lista[indice], ...dato, id: lista[indice].id };
-    lista[indice] = actualizado;
-    guardarColeccion(coleccion, lista);
-    return actualizado;
+    return await respuesta.json();
+}
+
+// crear un elemento (sin id: lo genera json-server)
+async function crear(coleccion, dato) {
+    const respuesta = await fetch(`${URL_API}/${coleccion}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(dato)
+    });
+    if (!respuesta.ok) {
+        throw new Error(`No se pudo crear en "${coleccion}" (${respuesta.status}).`);
+    }
+    return await respuesta.json();
+}
+
+// actualizar un elemento existente
+async function actualizar(coleccion, id, dato) {
+    const respuesta = await fetch(`${URL_API}/${coleccion}/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(dato)
+    });
+    if (!respuesta.ok) {
+        throw new Error(`No se pudo actualizar "${coleccion}/${id}" (${respuesta.status}).`);
+    }
+    return await respuesta.json();
 }
 
 // borrar un elemento
-function borrar(coleccion, id) {
-    const lista = leerColeccion(coleccion);
-    const quedan = lista.filter(elemento => String(elemento.id) !== String(id));
-    if (quedan.length === lista.length) {
-        return false;
+async function borrar(coleccion, id) {
+    const respuesta = await fetch(`${URL_API}/${coleccion}/${id}`, {
+        method: 'DELETE'
+    });
+    if (!respuesta.ok) {
+        throw new Error(`No se pudo borrar "${coleccion}/${id}" (${respuesta.status}).`);
     }
-    guardarColeccion(coleccion, quedan);
-    return true;
+    return await respuesta.json();
 }

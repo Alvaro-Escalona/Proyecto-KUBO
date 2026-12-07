@@ -1,9 +1,9 @@
 /* exported iniciarContacto */
 
-// colección de localStorage donde viven los mensajes
+// colección donde viven los mensajes (ahora en la API)
 const COLECCION_MENSAJES = 'mensajes';
 
-// clave de localStorage donde se guarda el último envío (el "recuérdame")
+// recuerdo del último envío (localStorage, se mantiene intacto)
 const CLAVE_RECORDATORIO = 'kubo:ultimo-envio';
 
 // campos del formulario que se validan
@@ -110,15 +110,7 @@ function actualizarContadorMensaje() {
     contador.textContent = `${campo.value.length} / ${campo.maxLength}`;
 }
 
-// ----------------------------------------------------------------
-// RECUÉRDAME (el "último envío" del enunciado, hecho con localStorage)
-// Guardamos el nombre y el correo del último envío para que, al
-// volver a abrir el formulario, se rellenen solos (como cuando una
-// web te recuerda tu correo). localStorage solo guarda texto, por
-// eso convertimos con JSON.stringify / JSON.parse.
-// ----------------------------------------------------------------
-
-// leer el recuerdo del último envío
+// leer el recuerdo del último envío (localStorage)
 function leerRecordatorio() {
     try {
         const texto = localStorage.getItem(CLAVE_RECORDATORIO);
@@ -145,7 +137,6 @@ function recordarUltimoEnvio() {
         return;
     }
 
-    // solo rellenamos si el campo está vacío (no pisamos lo que escriba)
     if (campoContacto('nombre').value === '' && ultimo.nombre) {
         campoContacto('nombre').value = ultimo.nombre;
     }
@@ -240,53 +231,66 @@ function crearTarjetaMensaje(mensaje) {
     return tarjeta;
 }
 
-// pintar la lista completa de mensajes, del más nuevo al más viejo
-function pintarMensajes() {
+// pintar la lista de mensajes (con estados: cargando / vacío / error)
+async function pintarMensajes() {
     const lista = document.querySelector('#lista-mensajes');
+    const vacio = document.querySelector('#sin-mensajes');
+
     lista.textContent = '';
+    vacio.hidden = true;
+    anunciarContacto('Cargando mensajes…');
 
-    const mensajes = obtenerTodos(COLECCION_MENSAJES);
-    mensajes.sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+    try {
+        const mensajes = await obtenerTodos(COLECCION_MENSAJES);
+        mensajes.sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
 
-    mensajes.forEach(mensaje => {
-        lista.appendChild(crearTarjetaMensaje(mensaje));
-    });
+        mensajes.forEach(mensaje => {
+            lista.appendChild(crearTarjetaMensaje(mensaje));
+        });
 
-    document.querySelector('#sin-mensajes').hidden = mensajes.length > 0;
-    document.querySelector('#contador-mensajes').textContent =
-        mensajes.length === 1 ? '1 mensaje' : `${mensajes.length} mensajes`;
+        vacio.hidden = mensajes.length > 0;
+        document.querySelector('#contador-mensajes').textContent =
+            mensajes.length === 1 ? '1 mensaje' : `${mensajes.length} mensajes`;
+        document.querySelector('#estado-mensajes').hidden = true;
+    } catch (error) {
+        anunciarContacto(`No se pudieron cargar los mensajes: ${error.message}`);
+    }
 }
 
 // borrar un mensaje, preguntando antes
-function borrarMensaje(id) {
-    const mensaje = obtenerPorId(COLECCION_MENSAJES, id);
-    if (!mensaje) {
-        return;
-    }
+async function borrarMensaje(id) {
+    try {
+        const mensaje = await obtenerPorId(COLECCION_MENSAJES, id);
+        if (!mensaje) {
+            return;
+        }
 
-    if (!confirm(`¿Borrar el mensaje "${mensaje.motivo}"?`)) {
-        return;
-    }
+        if (!confirm(`¿Borrar el mensaje "${mensaje.motivo}"?`)) {
+            return;
+        }
 
-    borrar(COLECCION_MENSAJES, id);
-    pintarMensajes();
-    anunciarContacto('Mensaje borrado.');
+        await borrar(COLECCION_MENSAJES, id);
+        await pintarMensajes();
+        anunciarContacto('Mensaje borrado.');
+    } catch (error) {
+        anunciarContacto(`No se pudo borrar el mensaje: ${error.message}`);
+    }
 }
 
 // un solo listener para los botones de la lista
-function accionListaMensajes(evento) {
+async function accionListaMensajes(evento) {
     const boton = evento.target.closest('[data-accion]');
     if (!boton) {
         return;
     }
 
     if (boton.dataset.accion === 'borrar') {
-        borrarMensaje(boton.dataset.id);
+        await borrarMensaje(boton.dataset.id);
     }
 }
 
 // guardar el mensaje del formulario
-function enviarFormularioContacto(evento) {
+async function enviarFormularioContacto(evento) {
     evento.preventDefault();
 
     const primeroConError = validarFormularioContacto();
@@ -296,21 +300,27 @@ function enviarFormularioContacto(evento) {
     }
 
     const datos = datosFormularioContacto();
-    crear(COLECCION_MENSAJES, datos);
-    guardarRecordatorio(datos.nombre, datos.email);
 
-    // vaciamos el formulario entero (la próxima vez lo rellena el localStorage)
-    campoContacto('nombre').value = '';
-    campoContacto('email').value = '';
-    campoContacto('telefono').value = '';
-    campoContacto('llamada').checked = false;
-    campoContacto('motivo').value = '';
-    campoContacto('mensaje').value = '';
-    CAMPOS_CONTACTO.forEach(id => quitarErrorContacto(campoContacto(id)));
-    actualizarContadorMensaje();
+    try {
+        await crear(COLECCION_MENSAJES, datos);
+        guardarRecordatorio(datos.nombre, datos.email);
 
-    pintarMensajes();
-    anunciarContacto(`Mensaje enviado. Te responderemos a ${datos.email}.`);
+        // vaciamos el formulario entero (la próxima vez lo rellena el localStorage)
+        campoContacto('nombre').value = '';
+        campoContacto('email').value = '';
+        campoContacto('telefono').value = '';
+        campoContacto('llamada').checked = false;
+        campoContacto('motivo').value = '';
+        campoContacto('mensaje').value = '';
+        CAMPOS_CONTACTO.forEach(id => quitarErrorContacto(campoContacto(id)));
+        actualizarContadorMensaje();
+
+        await pintarMensajes();
+        anunciarContacto(`Mensaje enviado. Te responderemos a ${datos.email}`);
+    } catch (error) {
+        // si falla, se conservan los datos escritos en el formulario
+        anunciarContacto(`No se pudo enviar el mensaje: ${error.message}`);
+    }
 }
 
 // comprobar un campo al salir de él y corregir el error al escribir
