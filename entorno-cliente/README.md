@@ -2,6 +2,21 @@
 
 Código de esta asignatura: https://github.com/Alvaro-Escalona/Proyecto-KUBO/tree/main/entorno-cliente
 
+## Cómo arrancar
+
+1. Instala las dependencias:
+   ```
+   npm install
+   ```
+
+2. Arranca la API falsa (json-server) en una terminal:
+   ```
+   npm run api
+   ```
+   Esto sirve los datos de `db.json` en `http://localhost:3000`.
+
+3. En otra terminal, abre el proyecto con un servidor web (Live Server, `npx serve`, etc.) y entra en `index.html`.
+
 ## Hito 1
 
 ### Backlog
