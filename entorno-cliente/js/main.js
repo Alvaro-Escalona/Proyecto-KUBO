@@ -216,36 +216,6 @@ function rangoSemana(semana) {
     return `del ${primero} al ${primero + 6} nov`;
 }
 
-// cargar la guía de ayuda desde un fichero de texto plano
-async function cargarAyuda() {
-    const destino = document.querySelector('#ayuda-texto');
-    if (!destino) {
-        return;
-    }
-
-    try {
-        const respuesta = await fetch('ayuda.txt');
-        if (!respuesta.ok) {
-            throw new Error(`No se pudo cargar la ayuda (${respuesta.status}).`);
-        }
-        destino.textContent = await respuesta.text();
-    } catch (error) {
-        destino.textContent = `No se pudo cargar la ayuda: ${error.message}`;
-    }
-}
-
-// abrir el modal de ayuda
-function abrirAyuda() {
-    document.querySelector('#modal-ayuda').hidden = false;
-    document.querySelector('.modal__cerrar').focus();
-}
-
-// cerrar el modal de ayuda
-function cerrarAyuda() {
-    document.querySelector('#modal-ayuda').hidden = true;
-    document.querySelector('#abrir-ayuda').focus();
-}
-
 // para traducir el kuboId de cada gasto a su nombre
 let nombresKubos = {};
 
@@ -361,17 +331,6 @@ function alternarVista() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    cargarAyuda();
-
-    // modal de ayuda: se abre con el botón y se cierra con la X o el fondo
-    const botonAyuda = document.querySelector('#abrir-ayuda');
-    if (botonAyuda) {
-        botonAyuda.addEventListener('click', abrirAyuda);
-        document.querySelectorAll('[data-cerrar-ayuda]').forEach(boton => {
-            boton.addEventListener('click', cerrarAyuda);
-        });
-    }
-
     // botón que abre y cierra el desplegable de filtros
     const botonFiltro = document.querySelector('#abrir-filtro');
     if (botonFiltro) {

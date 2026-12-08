@@ -58,16 +58,9 @@
   </svg>
 
   <header class="cabecera">
-    <a class="perfil" href="registrarse.html" aria-label="Ir a tu cuenta">
+    <a class="perfil" href="registrarse.html" aria-label="Abrir el menú de usuario">
       <img class="perfil__foto" src="img/perfil.svg" alt="" width="36" height="36">
     </a>
-    <button class="icono-ayuda" id="abrir-ayuda" type="button" aria-label="Ver ayuda">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-        <circle cx="12" cy="12" r="9"/>
-        <path d="M9.6 9.2a2.5 2.5 0 0 1 4.8 1c0 1.6-2.2 2-2.2 3.6"/>
-        <path d="M12 17h.01"/>
-      </svg>
-    </button>
     <div class="cabecera__datos">
       <span class="cabecera__titulo">Semana 3/4</span>
       <span class="cabecera__dato">16–22 nov</span>
@@ -118,17 +111,6 @@
     </a>
   </main>
 
-  <div class="modal" id="modal-ayuda" hidden>
-    <div class="modal__fondo" data-cerrar-ayuda></div>
-    <div class="modal__caja" role="dialog" aria-modal="true" aria-labelledby="ayuda-titulo">
-      <div class="modal__cabecera">
-        <h2 class="modal__titulo" id="ayuda-titulo">Ayuda</h2>
-        <button class="modal__cerrar" type="button" data-cerrar-ayuda aria-label="Cerrar la ayuda">&times;</button>
-      </div>
-      <pre id="ayuda-texto" class="ayuda__texto">Cargando la ayuda…</pre>
-    </div>
-  </div>
-
   <nav class="barra-nav" aria-label="Navegación principal">
     <ul class="barra-nav__lista">
       <li>
@@ -178,6 +160,8 @@
     </ul>
   </nav>
   <script src="js/sesion.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/ayuda.js"></script>
   <script src="js/almacen.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/main.js"></script></body>

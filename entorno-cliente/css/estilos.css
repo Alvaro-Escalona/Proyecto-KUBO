@@ -851,6 +851,128 @@ main {
   block-size: 1.5rem;
 }
 
+/* Sidebar: menú lateral que se desliza desde el borde izquierdo */
+.sidebar {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  visibility: hidden;
+  /* al cerrar, esperar a que termine el deslizamiento */
+  transition: visibility 0s linear 0.3s;
+}
+
+/* el atributo hidden lo usa el JS para marcar el estado,
+   pero el aspecto lo manda la clase .sidebar--abierta
+   (el reset global tiene [hidden] { display: none !important }) */
+.sidebar[hidden] {
+  display: flex !important;
+}
+
+.sidebar--abierta {
+  visibility: visible;
+  /* al abrir, se ve enseguida */
+  transition: visibility 0s;
+}
+
+.sidebar__fondo {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 45%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.sidebar--abierta .sidebar__fondo {
+  opacity: 1;
+}
+
+.sidebar__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  inline-size: min(17rem, 82vw);
+  block-size: 100%;
+  padding: 1.5rem;
+  overflow-y: auto;
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+}
+
+.sidebar--abierta .sidebar__panel {
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .sidebar,
+  .sidebar--abierta,
+  .sidebar__fondo,
+  .sidebar__panel {
+    transition: none;
+  }
+}
+
+.sidebar__foto {
+  display: block;
+  inline-size: 3rem;
+  block-size: 3rem;
+  border-radius: 50%;
+}
+
+.sidebar__nombre {
+  margin-block: 0.5rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.sidebar__menu {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.sidebar__enlace {
+  display: block;
+  padding: 0.5rem 0;
+  font: inherit;
+  font-size: 1.375rem;
+  color: inherit;
+  background: none;
+  border: 0;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sidebar__enlace:hover,
+.sidebar__enlace:focus-visible {
+  color: var(--color-secondary);
+}
+
+.sidebar__pie {
+  margin-block-start: auto;
+  padding-block-start: 2rem;
+}
+
+.sidebar__salir {
+  padding: 0.5rem 0;
+  font: inherit;
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.sidebar__salir:hover,
+.sidebar__salir:focus-visible {
+  color: var(--color-secondary);
+}
+
 .modal__caja {
   position: relative;
   inline-size: 100%;

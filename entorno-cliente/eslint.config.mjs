@@ -52,7 +52,15 @@ export default [
         haySesion: "readonly",
         guardarSesion: "readonly",
         cerrarSesion: "readonly",
-        actualizarCabecera: "readonly"
+        actualizarCabecera: "readonly",
+        // Sidebar (js/sidebar.js)
+        abrirSidebar: "readonly",
+        cerrarSidebar: "readonly",
+        // Ayuda (js/ayuda.js)
+        montarAyuda: "readonly",
+        cargarAyuda: "readonly",
+        abrirAyuda: "readonly",
+        cerrarAyuda: "readonly"
       }
     },
     rules: {
