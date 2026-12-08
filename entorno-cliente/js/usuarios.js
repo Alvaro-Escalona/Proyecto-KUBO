@@ -275,6 +275,7 @@ async function borrarUsuario(id) {
             return;
         }
 
+        anunciarUsuario('Borrando la cuenta…');
         await borrar(COLECCION_USUARIOS, id);
 
         if (usuarioEnEdicion !== null && String(usuarioEnEdicion) === String(id)) {
@@ -319,6 +320,8 @@ async function enviarFormularioUsuario(evento) {
     }
 
     const datos = datosFormularioUsuario();
+
+    anunciarUsuario(usuarioEnEdicion === null ? 'Creando la cuenta…' : 'Guardando los cambios…');
 
     try {
         if (usuarioEnEdicion === null) {

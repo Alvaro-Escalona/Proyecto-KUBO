@@ -269,6 +269,7 @@ async function borrarMensaje(id) {
             return;
         }
 
+        anunciarContacto('Borrando el mensaje…');
         await borrar(COLECCION_MENSAJES, id);
         await pintarMensajes();
         anunciarContacto('Mensaje borrado.');
@@ -300,6 +301,8 @@ async function enviarFormularioContacto(evento) {
     }
 
     const datos = datosFormularioContacto();
+
+    anunciarContacto('Enviando el mensaje…');
 
     try {
         await crear(COLECCION_MENSAJES, datos);

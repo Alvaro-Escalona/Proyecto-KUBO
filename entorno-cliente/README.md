@@ -25,7 +25,7 @@ Lista de funcionalidades de la aplicación:
 
 | # | Funcionalidad | Qué permite | Estado |
 |---|---|---|---|
-| 1 | Cuenta | Poder crear una cuenta y entrar con el login | **Hito 2**: crear cuenta (falta el login) |
+| 1 | Cuenta | Poder crear una cuenta y entrar con el login | **Hecho (Hito 2 y 3)**: crear cuenta y entrar con el login simulado |
 | 2 | Preguntas iniciales | Explicar cómo funciona KUBO y preguntar los ingresos, los gastos fijos y el objetivo de ahorro para sacar el límite semanal | Pendiente |
 | 3 | Listado de kubos | Ver todos los kubos con su presupuesto, lo gastado y lo que queda, tanto en la portada como en la página de Kubos | **Hito 1** |
 | 4 | Alta de un gasto | Apuntar un gasto y elegir a qué kubo va | Pendiente |
@@ -116,3 +116,127 @@ Formularios con validación y persistencia en `localStorage` (sin `import`/`expo
 - La **validación entre campos** (que marcar «prefiero que me llaméis» convierta el teléfono en obligatorio).
 - Reutilizar el **mismo formulario para crear y editar**: manejar el estado «estoy editando» sin que se dispare la comprobación de «usuario/correo ya existe» contra uno mismo.
 - Leer las reglas (`minlength`/`maxlength`) desde el HTML en vez de repetirlas en el JavaScript.
+
+## Hito 3
+
+El Hito 3 mueve los datos de `localStorage` a una **API REST falsa** y añade la programación asíncrona y el acceso simulado.
+
+### Cómo arrancar (Hito 3)
+
+1. **API falsa** (json-server) en una terminal:
+   ```bash
+   npm run api
+   ```
+   Sirve `db.json` en `http://localhost:3000`.
+
+2. **Página web** en otra terminal, con cualquier servidor web (Live Server, `npx serve`, `python -m http.server 4174`):
+   ```bash
+   python -m http.server 4174
+   ```
+   Abre `http://localhost:4174` y entra en `index.html`.
+
+> `file://` no funciona: `fetch` necesita un servidor web.
+
+### Dónde vive cada cosa
+
+| Fichero | Responsabilidad |
+|---|---|
+| `db.json` | Datos de la API: `kubos`, `gastos`, `kubosConFecha`, `resumen` y `usuarios` |
+| `js/almacen.js` | CRUD genérico sobre la API: `obtenerTodos`, `obtenerPorId`, `crear`, `actualizar`, `borrar` |
+| `js/sesion.js` | Acceso simulado con `sessionStorage`: `leerSesion`, `haySesion`, `guardarSesion`, `cerrarSesion`, `actualizarCabecera` |
+| `js/ayuda.js` | Lee `ayuda.txt` con `fetch` + `response.text()` y lo pinta en un modal |
+| `js/sidebar.js` | Menú lateral con la sesión (abrir, cerrar y foco) |
+| `ayuda.txt` | Texto de ayuda en crudo |
+
+### Programación asíncrona
+
+- **`async`/`await` en `js/almacen.js`**: cada función espera la respuesta con `await` y devuelve los datos ya convertidos.
+- **Estados en el pintado**: mientras carga se ve «Cargando…», si no hay datos «Todavía no hay gastos», y si falla la petición se muestra el error en lugar de romper la página.
+- **`js/main.js`** pinta el resumen y los listados tras `await`, con `try`/`catch`.
+- **`ayuda.txt`** se lee con `fetch` y `response.text()`, y el contenido se pinta en un modal accesible (se cierra con `Escape` o el fondo).
+
+### Filtrado y ordenación en servidor
+
+Los filtros viajan en la URL y los aplica **json-server** (no se filtra en el navegador):
+
+| Qué | Cómo |
+|---|---|
+| Búsqueda por concepto | `q=<texto>` |
+| Filtrar por kubo | `kuboId=<id>` |
+| Importe entre | `importe_gte=<mín>` y `importe_lte=<máx>` |
+| Orden | `_sort=<campo>` y `_order=asc` o `desc` |
+
+En `js/main.js` hay dos formas de construir esos parámetros:
+
+- **Parámetros fijos** (`montarParametros()`), para el listado principal.
+- **Parámetros de la URL** (`leerParametros()`), para compartir un enlace con los filtros ya aplicados.
+
+### Acceso simulado
+
+- **`sessionStorage`**: la sesión se guarda en el navegador como `{ id, nombre, usuario, email }`.
+- **Sin contraseña**: el enunciado la prohíbe en los hitos 3 y 4.
+- **Cabecera con sesión**: al entrar se muestra el nombre y un botón «Salir»; al salir desaparece, **sin recargar la página**.
+- **Sidebar**: desde el icono de perfil se abre el menú lateral («Usuario» y «Ayuda»), con animación de deslizamiento y foco dentro del panel.
+- **Acción restringida**: en `registrarse.html` solo se puede editar o borrar cuentas con sesión iniciada; sin sesión aparece un aviso y se ocultan los botones.
+
+### Cargar los datos de forma asíncrona
+
+**Ventajas**: los datos viven en un solo sitio (la API), así que cualquier página los lee sin duplicarlos; se pueden filtrar y ordenar en el servidor; y la pantalla puede enseñar algo mientras llega la respuesta.
+
+**Inconvenientes**: hay que esperar, así que hacen falta estados de «Cargando…», vacío y error; si la API cae, la página se queda sin datos; y hay que tratar los errores con `try`/`catch`.
+
+**Qué ha cambiado en KUBO**: `almacen.js` pasó de leer y escribir `localStorage` a hacer peticiones con `fetch`; `js/datos.js` (los datos escritos en el código) desapareció; y el pintado de `main.js` es ahora `async` y está envuelto en `try`/`catch`.
+
+### Por qué `async`/`await` y no `XMLHttpRequest` ni `.then()`
+
+- **`XMLHttpRequest`** es la API antigua: hay que montar callbacks, mirar `readyState` y `status` a mano y el código se enreda.
+- **`fetch().then()`** ya es moderno, pero con varias llamadas encadenadas el código crece hacia la derecha y el manejo de errores se separa de la lógica.
+- **`async`/`await`** escribe el flujo como si fuera síncrono y permite usar un `try`/`catch` normal. Fragmento real de `js/almacen.js`:
+
+```js
+async function obtenerTodos(coleccion, parametros) {
+    const url = new URL(`${URL_API}/${coleccion}`);
+    if (parametros) {
+        url.search = new URLSearchParams(parametros).toString();
+    }
+
+    const respuesta = await fetch(url);
+    if (!respuesta.ok) {
+        throw new Error(`No se pudo leer "${coleccion}" (${respuesta.status}).`);
+    }
+    return await respuesta.json();
+}
+```
+
+### Qué protege el acceso simulado y qué no
+
+**Protege**: guarda en `sessionStorage` quién ha entrado (se borra al cerrar la pestaña), la cabecera y el menú muestran el nombre, y las acciones que piden sesión —editar o borrar cuentas— se rechazan con un aviso si no hay nadie logueado.
+
+**No protege**: no hay contraseña que comprobar (el enunciado la prohíbe), cualquiera puede llamar a la API directamente desde la consola, y el servidor no distingue a nadie: no comprueba quién hace cada petición.
+
+**En una app real** haría falta: contraseña **cifrada** (hash con bcrypt o Argon2), **tokens firmados** (JWT o sesión en el servidor) comprobados en cada petición, **HTTPS**, y que el permiso se valide en el backend y no solo escondiendo botones en el HTML.
+
+### Análisis de una petición real
+
+**Leer los gastos filtrados** (lo que hace el buscador de Kubos):
+
+| Parte | Contenido |
+|---|---|
+| URL | `GET http://localhost:3000/gastos?q=merc&_sort=fecha&_order=desc` |
+| Cuerpo | **Ninguno**: un `GET` no lleva cuerpo |
+| Respuesta | `200 OK` con `Content-Type: application/json` y un **array** de gastos, por ejemplo `[{ "id": 3, "concepto": "Mercadona", "importe": 24.5 }]`, que se convierte con `respuesta.json()` |
+
+- Lo que va en la **URL** es lo que se busca, filtra y ordena (`q`, `_sort`, `_order`, `_gte`, `_lte`).
+- El **cuerpo** solo lo llevan las peticiones que crean o cambian datos (`POST`/`PUT` con JSON en el cuerpo), como crear una cuenta.
+
+**Comparación con la ayuda**: `fetch('ayuda.txt')` también es un `GET`, pero a un fichero estático y **sin parámetros**; su respuesta es **texto plano**, por eso se lee con `respuesta.text()` en vez de `respuesta.json()`.
+
+### Cómo cumple el enunciado
+
+- `json-server@0.17.4` con `db.json` y el comando `npm run api`.
+- `js/almacen.js` con `fetch` y `async`/`await`.
+- Estados de carga, vacío y error en todos los listados.
+- `ayuda.txt` con `fetch` y `response.text()`.
+- Filtros en servidor con `URLSearchParams`, `q`, `_sort`, `_order`, `_gte` y `_lte`.
+- Acceso simulado con `sessionStorage` (sin contraseña) y una acción restringida sin sesión.
+- ESLint sin errores (`npx eslint .`).

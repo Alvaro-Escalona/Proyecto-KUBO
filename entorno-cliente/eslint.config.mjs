@@ -15,6 +15,7 @@ export default [
         sessionStorage: "readonly",
         console: "readonly",
         confirm: "readonly",
+        getComputedStyle: "readonly",
         // Variables y funciones que se comparten entre archivos
         // (se cargan unos .js antes que otros en el HTML).
         kubos: "readonly",
@@ -52,6 +53,7 @@ export default [
         haySesion: "readonly",
         guardarSesion: "readonly",
         cerrarSesion: "readonly",
+        actualizarCabecera: "readonly",
         // Sidebar (js/sidebar.js)
         abrirSidebar: "readonly",
         cerrarSidebar: "readonly",

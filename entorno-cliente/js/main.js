@@ -292,8 +292,12 @@ function crearFilaGasto(gasto) {
     return fila;
 }
 
+// contador para que una respuesta lenta no pinte encima de una más reciente
+let ultimaBusqueda = 0;
+
 // pintar los gastos que encajan con los filtros
 async function pintarGastos() {
+    const busqueda = ++ultimaBusqueda;
     const lista = document.querySelector('#lista-gastos');
     const vacio = document.querySelector('#sin-gastos');
     const estado = document.querySelector('#estado-gastos');
@@ -306,6 +310,11 @@ async function pintarGastos() {
     try {
         const gastos = await obtenerTodos('gastos', parametrosActuales());
 
+        // si mientras esperábamos se escribió otra cosa, no pintamos lo viejo
+        if (busqueda !== ultimaBusqueda) {
+            return;
+        }
+
         gastos.forEach(gasto => {
             lista.appendChild(crearFilaGasto(gasto));
         });
@@ -315,6 +324,9 @@ async function pintarGastos() {
             gastos.length === 1 ? '1 gasto' : `${gastos.length} gastos`;
         estado.hidden = true;
     } catch (error) {
+        if (busqueda !== ultimaBusqueda) {
+            return;
+        }
         estado.textContent = `No se pudieron cargar los gastos: ${error.message}`;
     }
 }

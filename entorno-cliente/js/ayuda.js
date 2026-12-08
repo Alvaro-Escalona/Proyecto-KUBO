@@ -1,5 +1,8 @@
 /* exported montarAyuda, cargarAyuda, abrirAyuda, cerrarAyuda */
 
+// quién tenía el foco antes de abrir la ayuda, para devolvérselo al cerrar
+let focoPrevioAyuda = null;
+
 // crear el modal de ayuda una sola vez (sirve para todas las páginas)
 function montarAyuda() {
     if (document.querySelector('#modal-ayuda')) {
@@ -52,18 +55,55 @@ function abrirAyuda() {
     if (!modal) {
         return;
     }
+    focoPrevioAyuda = document.activeElement;
     modal.hidden = false;
     modal.querySelector('.modal__cerrar').focus();
+}
+
+// ¿se ve de verdad el elemento? (con `display:none` o `visibility:hidden` no vale,
+// y tampoco vale si está dentro del menú lateral ya cerrado)
+function seVeElemento(elemento) {
+    if (!elemento || !document.contains(elemento)) {
+        return false;
+    }
+    if (elemento.offsetParent === null || getComputedStyle(elemento).visibility !== 'visible') {
+        return false;
+    }
+    const menu = elemento.closest('#sidebar');
+    return !menu || !menu.hidden;
 }
 
 // cerrar el modal de ayuda
 function cerrarAyuda() {
     const modal = document.querySelector('#modal-ayuda');
-    if (!modal) {
+    if (!modal || modal.hidden) {
         return;
     }
     modal.hidden = true;
+
+    // devolver el foco a donde estaba; si ese elemento quedó oculto
+    // (por ejemplo el botón de la sidebar, que se cierra con la ayuda),
+    // se enfoca el avatar de la cabecera
+    if (seVeElemento(focoPrevioAyuda)) {
+        focoPrevioAyuda.focus();
+        return;
+    }
+    const avatar = document.querySelector('.perfil');
+    if (avatar) {
+        avatar.focus();
+    }
 }
+
+// Escape cierra la ayuda si está abierta
+document.addEventListener('keydown', evento => {
+    if (evento.key !== 'Escape') {
+        return;
+    }
+    const modal = document.querySelector('#modal-ayuda');
+    if (modal && !modal.hidden) {
+        cerrarAyuda();
+    }
+});
 
 document.addEventListener('DOMContentLoaded', () => {
     montarAyuda();

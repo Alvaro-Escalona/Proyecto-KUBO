@@ -61,6 +61,7 @@ function pintarPieSidebar() {
         salir.addEventListener('click', () => {
             cerrarSesion();
             cerrarSidebar();
+            actualizarCabecera();
 
             const aviso = document.querySelector('#estado-acceso');
             if (aviso) {
