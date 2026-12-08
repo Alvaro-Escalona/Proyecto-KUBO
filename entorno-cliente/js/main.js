@@ -372,6 +372,17 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // botón que abre y cierra el desplegable de filtros
+    const botonFiltro = document.querySelector('#abrir-filtro');
+    if (botonFiltro) {
+        botonFiltro.addEventListener('click', () => {
+            const panel = document.querySelector('#panel-filtro');
+            const ahoraAbre = panel.hidden;
+            panel.hidden = !ahoraAbre;
+            botonFiltro.setAttribute('aria-expanded', String(ahoraAbre));
+        });
+    }
+
     // filtros de la página de kubos: al cambiar, se alterna la vista
     ['#buscar', '#filtro-kubo', '#importe-min', '#importe-max', '#orden'].forEach(selector => {
         const control = document.querySelector(selector);

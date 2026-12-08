@@ -73,43 +73,45 @@
       <p class="resumen__detalle" id="gastado-mes">de 500 € · 325 € gastados este mes</p>
     </section>
 
-    <section aria-labelledby="filtros-titulo">
-      <div class="seccion__cabecera">
-        <h2 class="seccion__titulo" id="filtros-titulo">Buscar y filtrar gastos</h2>
+    <button class="boton-buscar" id="abrir-filtro" type="button" aria-expanded="false" aria-controls="panel-filtro">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="M20 20l-3.6-3.6"/>
+      </svg>
+      Buscar gasto
+    </button>
+
+    <div class="filtros" id="panel-filtro" hidden>
+      <div class="campo">
+        <label class="campo__etiqueta" for="buscar">Buscar por concepto</label>
+        <input class="campo__control" id="buscar" type="search" placeholder="Ej. Mercadona…">
       </div>
 
-      <div class="filtros">
-        <div class="campo">
-          <label class="campo__etiqueta" for="buscar">Buscar por concepto</label>
-          <input class="campo__control" id="buscar" type="search" placeholder="Ej. Mercadona…">
-        </div>
+      <div class="campo">
+        <label class="campo__etiqueta" for="filtro-kubo">Filtrar por kubo</label>
+        <select class="campo__control" id="filtro-kubo">
+          <option value="">Todos los kubos</option>
+        </select>
+      </div>
 
-        <div class="campo">
-          <label class="campo__etiqueta" for="filtro-kubo">Filtrar por kubo</label>
-          <select class="campo__control" id="filtro-kubo">
-            <option value="">Todos los kubos</option>
-          </select>
-        </div>
-
-        <div class="campo">
-          <label class="campo__etiqueta" for="importe-min">Importe entre</label>
-          <div class="filtros__fila">
-            <input class="campo__control" id="importe-min" type="number" min="0" step="0.01" placeholder="Mín.">
-            <input class="campo__control" id="importe-max" type="number" min="0" step="0.01" placeholder="Máx.">
-          </div>
-        </div>
-
-        <div class="campo">
-          <label class="campo__etiqueta" for="orden">Ordenar por</label>
-          <select class="campo__control" id="orden">
-            <option value="fecha:desc">Fecha (más reciente)</option>
-            <option value="fecha:asc">Fecha (más antigua)</option>
-            <option value="importe:desc">Importe (mayor a menor)</option>
-            <option value="importe:asc">Importe (menor a mayor)</option>
-          </select>
+      <div class="campo">
+        <label class="campo__etiqueta" for="importe-min">Importe entre</label>
+        <div class="filtros__fila">
+          <input class="campo__control" id="importe-min" type="number" min="0" step="0.01" placeholder="Mín.">
+          <input class="campo__control" id="importe-max" type="number" min="0" step="0.01" placeholder="Máx.">
         </div>
       </div>
-    </section>
+
+      <div class="campo">
+        <label class="campo__etiqueta" for="orden">Ordenar por</label>
+        <select class="campo__control" id="orden">
+          <option value="fecha:desc">Fecha (más reciente)</option>
+          <option value="fecha:asc">Fecha (más antigua)</option>
+          <option value="importe:desc">Importe (mayor a menor)</option>
+          <option value="importe:asc">Importe (menor a mayor)</option>
+        </select>
+      </div>
+    </div>
 
     <div id="vista-kubos">
       <section aria-labelledby="kubos-titulo">
