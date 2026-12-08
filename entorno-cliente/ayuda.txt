@@ -1,0 +1,28 @@
+GUÍA RÁPIDA DE KUBO
+===================
+
+KUBO te ayuda a controlar tu dinero respondiendo a una pregunta:
+¿cuánto puedo gastar esta semana sin dejar de ahorrar?
+
+CÓMO EMPEZAR
+------------
+1. Crea tu cuenta desde el avatar de la cabecera (arriba a la izquierda).
+2. KUBO reparte tu presupuesto del mes entre las 4 semanas.
+3. Apunta tus gastos y asígnalos a un kubo (Comida, Ocio, Transporte...).
+
+TUS KUBOS
+---------
+- Cada kubo tiene un presupuesto mensual.
+- La barra de cada tarjeta muestra cuánto llevas gastado.
+- En la portada ves el límite semanal; en Kubos, el del mes completo.
+
+APUNTAR UN GASTO
+----------------
+- Entra en Registro, elige el kubo, pon el importe y guarda.
+- Puedes ver todos los gastos de un kubo en su ficha (pulsa la tarjeta).
+
+CONSEJOS
+--------
+- Revisa la página Revisión para comparar lo previsto con lo real.
+- En Mi mes puedes ajustar tus ingresos, gastos fijos y objetivo de ahorro.
+- Todo lo que apuntas se guarda en tu navegador, así que aguanta al recargar.

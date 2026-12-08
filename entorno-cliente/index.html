@@ -81,7 +81,7 @@
         <a class="accion" href="kubos.html">Ver todo</a>
       </div>
       <div class="kubos-scroll" id="kubos-portada" role="region" aria-label="Tus kubos" tabindex="0">
-        <!-- El listado se genera en js/main.js a partir de js/datos.js -->
+        <!-- El listado se genera en js/main.js desde la API -->
       </div>
     </section>
 
@@ -106,6 +106,13 @@
       </svg>
       Registrar gasto
     </a>
+
+    <section class="ayuda" aria-labelledby="ayuda-titulo">
+      <div class="seccion__cabecera">
+        <h2 class="seccion__titulo" id="ayuda-titulo">Ayuda</h2>
+      </div>
+      <pre id="ayuda-texto" class="ayuda__texto">Cargando la ayuda…</pre>
+    </section>
   </main>
 
   <nav class="barra-nav" aria-label="Navegación principal">
@@ -156,7 +163,7 @@
       </li>
     </ul>
   </nav>
-  <script src="js/datos.js"></script>
+  <script src="js/almacen.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/main.js"></script></body>
 </html>

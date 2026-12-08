@@ -52,7 +52,7 @@ function limpiarHTML(contenedor) {
 }
 
 // crear la tarjeta de un kubo
-function crearTarjetaKubo(kubo, registros, enlace, semanal) {
+function crearTarjetaKubo(kubo, registros, enlace, semanal, resumen) {
     let gastado;
     let tope;
     if (semanal) {

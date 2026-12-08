@@ -751,3 +751,16 @@ main {
   background: var(--color-surface-variant);
   border-radius: var(--radius-card);
 }
+
+/* Guía de ayuda (texto plano cargado desde ayuda.txt) */
+.ayuda__texto {
+  margin: 0;
+  padding: 1rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  color: var(--color-on-surface);
+  background: var(--color-surface-variant);
+  border-radius: var(--radius-card);
+}
