@@ -72,6 +72,17 @@ async function pintarKubos() {
     try {
         const { kubos, registros, resumen, kubosConFecha } = await cargarDatos();
 
+        // guardar los nombres y rellenar el desplegable del filtro por kubo
+        const select = document.querySelector('#filtro-kubo');
+        select.length = 1;
+        kubos.forEach(kubo => {
+            nombresKubos[kubo.id] = kubo.nombre;
+            const opcion = document.createElement('option');
+            opcion.value = kubo.id;
+            opcion.textContent = kubo.nombre;
+            select.appendChild(opcion);
+        });
+
         let presupuestoTotal = 0;
         kubos.forEach(kubo => {
             presupuestoTotal += kubo.presupuesto;
@@ -235,6 +246,120 @@ function cerrarAyuda() {
     document.querySelector('#abrir-ayuda').focus();
 }
 
+// para traducir el kuboId de cada gasto a su nombre
+let nombresKubos = {};
+
+// ¿hay algún filtro activo? (texto, kubo o importe)
+function hayFiltroActivo() {
+    return document.querySelector('#buscar').value.trim() !== '' ||
+        document.querySelector('#filtro-kubo').value !== '' ||
+        document.querySelector('#importe-min').value !== '' ||
+        document.querySelector('#importe-max').value !== '';
+}
+
+// montar los parámetros de búsqueda/filtro/orden para la API
+function parametrosActuales() {
+    const parametros = {};
+
+    const buscar = document.querySelector('#buscar').value.trim();
+    if (buscar !== '') {
+        parametros.q = buscar;
+    }
+
+    const kubo = document.querySelector('#filtro-kubo').value;
+    if (kubo !== '') {
+        parametros.kuboId = kubo;
+    }
+
+    const minimo = document.querySelector('#importe-min').value;
+    if (minimo !== '') {
+        parametros.importe_gte = minimo;
+    }
+
+    const maximo = document.querySelector('#importe-max').value;
+    if (maximo !== '') {
+        parametros.importe_lte = maximo;
+    }
+
+    const [campo, orden] = document.querySelector('#orden').value.split(':');
+    parametros._sort = campo;
+    parametros._order = orden;
+
+    return parametros;
+}
+
+// crear la fila de un gasto: concepto, importe, fecha y a qué kubo pertenece
+function crearFilaGasto(gasto) {
+    const fila = document.createElement('li');
+    fila.className = 'tarjeta-dato';
+
+    const cabecera = document.createElement('div');
+    cabecera.className = 'tarjeta-dato__cabecera';
+
+    const concepto = document.createElement('p');
+    concepto.className = 'tarjeta-dato__titulo';
+    concepto.textContent = gasto.concepto;
+
+    const importe = document.createElement('p');
+    importe.className = 'tarjeta-dato__fecha';
+    importe.textContent = `-${formatearEuros(gasto.importe)}`;
+
+    cabecera.appendChild(concepto);
+    cabecera.appendChild(importe);
+
+    const kubo = document.createElement('p');
+    kubo.className = 'tarjeta-dato__texto';
+    kubo.textContent = `Kubo: ${nombresKubos[gasto.kuboId] || gasto.kuboId}`;
+
+    const fecha = document.createElement('p');
+    fecha.className = 'tarjeta-dato__texto';
+    fecha.textContent = `Fecha: ${formatearFecha(gasto.fecha)}`;
+
+    fila.appendChild(cabecera);
+    fila.appendChild(kubo);
+    fila.appendChild(fecha);
+
+    return fila;
+}
+
+// pintar los gastos que encajan con los filtros
+async function pintarGastos() {
+    const lista = document.querySelector('#lista-gastos');
+    const vacio = document.querySelector('#sin-gastos');
+    const estado = document.querySelector('#estado-gastos');
+
+    lista.textContent = '';
+    vacio.hidden = true;
+    estado.textContent = 'Cargando…';
+    estado.hidden = false;
+
+    try {
+        const gastos = await obtenerTodos('gastos', parametrosActuales());
+
+        gastos.forEach(gasto => {
+            lista.appendChild(crearFilaGasto(gasto));
+        });
+
+        vacio.hidden = gastos.length > 0;
+        document.querySelector('#contador-gastos').textContent =
+            gastos.length === 1 ? '1 gasto' : `${gastos.length} gastos`;
+        estado.hidden = true;
+    } catch (error) {
+        estado.textContent = `No se pudieron cargar los gastos: ${error.message}`;
+    }
+}
+
+// alternar entre la vista de kubos y la de gastos filtrados
+function alternarVista() {
+    const filtrando = hayFiltroActivo();
+    document.querySelector('#vista-kubos').hidden = filtrando;
+    document.querySelector('#vista-gastos').hidden = !filtrando;
+
+    if (filtrando) {
+        pintarGastos();
+    }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     cargarAyuda();
 
@@ -246,6 +371,15 @@ document.addEventListener('DOMContentLoaded', () => {
             boton.addEventListener('click', cerrarAyuda);
         });
     }
+
+    // filtros de la página de kubos: al cambiar, se alterna la vista
+    ['#buscar', '#filtro-kubo', '#importe-min', '#importe-max', '#orden'].forEach(selector => {
+        const control = document.querySelector(selector);
+        if (control) {
+            control.addEventListener('input', alternarVista);
+            control.addEventListener('change', alternarVista);
+        }
+    });
 
     if (document.querySelector('#kubos-portada')) {
         pintarPortada();

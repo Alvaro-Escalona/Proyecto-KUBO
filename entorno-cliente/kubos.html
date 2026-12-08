@@ -73,27 +73,77 @@
       <p class="resumen__detalle" id="gastado-mes">de 500 € · 325 € gastados este mes</p>
     </section>
 
-    <a class="boton" href="gastos.html">Ver todos los gastos</a>
-
-    <section aria-labelledby="kubos-titulo">
+    <section aria-labelledby="filtros-titulo">
       <div class="seccion__cabecera">
-        <h2 class="seccion__titulo" id="kubos-titulo">Tus kubos</h2>
-        <button class="accion" type="button" title="Disponible en un próximo hito">+ Nuevo Kubo</button>
+        <h2 class="seccion__titulo" id="filtros-titulo">Buscar y filtrar gastos</h2>
       </div>
-      <div id="lista-kubos">
-        <!-- El listado se genera en js/main.js desde la API -->
+
+      <div class="filtros">
+        <div class="campo">
+          <label class="campo__etiqueta" for="buscar">Buscar por concepto</label>
+          <input class="campo__control" id="buscar" type="search" placeholder="Ej. Mercadona…">
+        </div>
+
+        <div class="campo">
+          <label class="campo__etiqueta" for="filtro-kubo">Filtrar por kubo</label>
+          <select class="campo__control" id="filtro-kubo">
+            <option value="">Todos los kubos</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label class="campo__etiqueta" for="importe-min">Importe entre</label>
+          <div class="filtros__fila">
+            <input class="campo__control" id="importe-min" type="number" min="0" step="0.01" placeholder="Mín.">
+            <input class="campo__control" id="importe-max" type="number" min="0" step="0.01" placeholder="Máx.">
+          </div>
+        </div>
+
+        <div class="campo">
+          <label class="campo__etiqueta" for="orden">Ordenar por</label>
+          <select class="campo__control" id="orden">
+            <option value="fecha:desc">Fecha (más reciente)</option>
+            <option value="fecha:asc">Fecha (más antigua)</option>
+            <option value="importe:desc">Importe (mayor a menor)</option>
+            <option value="importe:asc">Importe (menor a mayor)</option>
+          </select>
+        </div>
       </div>
     </section>
 
-    <section aria-labelledby="fecha-titulo">
-      <div class="seccion__cabecera">
-        <h2 class="seccion__titulo" id="fecha-titulo">Kubos con fecha</h2>
-        <button class="accion" type="button" title="Disponible en un próximo hito">+ Apartar Kubo</button>
-      </div>
-      <div id="lista-fecha">
-        <!-- Los kubos con fecha se generan en js/main.js desde la API -->
-      </div>
-    </section>
+    <div id="vista-kubos">
+      <section aria-labelledby="kubos-titulo">
+        <div class="seccion__cabecera">
+          <h2 class="seccion__titulo" id="kubos-titulo">Tus kubos</h2>
+          <button class="accion" type="button" title="Disponible en un próximo hito">+ Nuevo Kubo</button>
+        </div>
+        <div id="lista-kubos">
+          <!-- El listado se genera en js/main.js desde la API -->
+        </div>
+      </section>
+
+      <section aria-labelledby="fecha-titulo">
+        <div class="seccion__cabecera">
+          <h2 class="seccion__titulo" id="fecha-titulo">Kubos con fecha</h2>
+          <button class="accion" type="button" title="Disponible en un próximo hito">+ Apartar Kubo</button>
+        </div>
+        <div id="lista-fecha">
+          <!-- Los kubos con fecha se generan en js/main.js desde la API -->
+        </div>
+      </section>
+    </div>
+
+    <div id="vista-gastos" hidden>
+      <section aria-labelledby="gastos-titulo">
+        <div class="seccion__cabecera">
+          <h2 class="seccion__titulo" id="gastos-titulo">Gastos encontrados</h2>
+          <p class="campo__ayuda" id="contador-gastos">0 gastos</p>
+        </div>
+        <ul class="lista-datos" id="lista-gastos"></ul>
+        <p class="aviso" id="sin-gastos">No hay gastos que coincidan.</p>
+        <p class="aviso" id="estado-gastos" role="status" aria-live="polite" hidden></p>
+      </section>
+    </div>
   </main>
 
   <nav class="barra-nav" aria-label="Navegación principal">

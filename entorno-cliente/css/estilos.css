@@ -256,6 +256,13 @@ main {
   overscroll-behavior: contain;
 }
 
+/* Bloques de la página Kubos: kubos (por defecto) o gastos (con filtro) */
+#vista-kubos,
+#vista-gastos {
+  display: grid;
+  gap: 0.625rem;
+}
+
 /* Listados de la página Kubos */
 #lista-kubos,
 #lista-fecha {
