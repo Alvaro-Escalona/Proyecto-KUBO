@@ -219,6 +219,10 @@ function terminarEdicionUsuario() {
     document.querySelector('#modo-formulario').textContent = 'Nueva cuenta';
     document.querySelector('#estado-usuarios').hidden = true;
 
+    // al crear sí se pide contraseña
+    document.querySelector('#campo-password').hidden = false;
+    document.querySelector('#campo-repetir').hidden = false;
+
     CAMPOS_USUARIO.forEach(id => quitarErrorUsuario(campoUsuario(id)));
 }
 
@@ -245,6 +249,10 @@ async function editarUsuario(id) {
         document.querySelector('#boton-cancelar').hidden = false;
         document.querySelector('#modo-formulario').textContent = `Editando @${usuario.usuario}`;
         document.querySelector('#estado-usuarios').hidden = true;
+
+        // al editar no se pide contraseña
+        document.querySelector('#campo-password').hidden = true;
+        document.querySelector('#campo-repetir').hidden = true;
 
         CAMPOS_USUARIO.forEach(idCampo => quitarErrorUsuario(campoUsuario(idCampo)));
 
@@ -284,6 +292,12 @@ async function borrarUsuario(id) {
 async function accionListaUsuarios(evento) {
     const boton = evento.target.closest('[data-accion]');
     if (!boton) {
+        return;
+    }
+
+    // editar y borrar cuentas solo con sesión iniciada
+    if (!haySesion()) {
+        anunciarUsuario('Inicia sesión para editar o borrar cuentas.');
         return;
     }
 

@@ -64,6 +64,9 @@
     <div class="cabecera__datos">
       <span class="cabecera__titulo">Registrarse</span>
     </div>
+    <div class="cabecera__sesion" id="cabecera-sesion">
+      <!-- Lo pinta js/sesion.js -->
+    </div>
   </header>
 
   <main>
@@ -107,14 +110,14 @@
           <p class="campo__error" id="error-nacimiento" aria-live="polite"></p>
         </div>
 
-        <div class="campo">
+        <div class="campo" id="campo-password">
           <label class="campo__etiqueta" for="password">Contraseña</label>
           <input class="campo__control" id="password" name="password" type="password" required minlength="8" autocomplete="new-password" aria-describedby="ayuda-password error-password">
           <p class="campo__ayuda" id="ayuda-password">Mínimo 8 caracteres, una mayúscula y un número. No guardamos la contraseña.</p>
           <p class="campo__error" id="error-password" aria-live="polite"></p>
         </div>
 
-        <div class="campo">
+        <div class="campo" id="campo-repetir">
           <label class="campo__etiqueta" for="repetir">Repetir contraseña</label>
           <input class="campo__control" id="repetir" name="repetir" type="password" required autocomplete="new-password" aria-describedby="error-repetir">
           <p class="campo__error" id="error-repetir" aria-live="polite"></p>
@@ -209,6 +212,7 @@
     </ul>
   </nav>
 
+  <script src="js/sesion.js"></script>
   <script src="js/almacen.js"></script>
   <script src="js/validacion.js"></script>
   <script src="js/usuarios.js"></script>

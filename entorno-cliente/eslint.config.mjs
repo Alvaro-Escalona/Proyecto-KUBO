@@ -12,6 +12,7 @@ export default [
         fetch: "readonly",
         Promise: "readonly",
         localStorage: "readonly",
+        sessionStorage: "readonly",
         console: "readonly",
         confirm: "readonly",
         // Variables y funciones que se comparten entre archivos
@@ -45,7 +46,13 @@ export default [
         validarTelefono: "readonly",
         validarMotivo: "readonly",
         validarMensaje: "readonly",
-        calcularEdad: "readonly"
+        calcularEdad: "readonly",
+        // Sesión (js/sesion.js)
+        leerSesion: "readonly",
+        haySesion: "readonly",
+        guardarSesion: "readonly",
+        cerrarSesion: "readonly",
+        actualizarCabecera: "readonly"
       }
     },
     rules: {

@@ -155,6 +155,42 @@ p {
   vertical-align: 0.0625rem;
 }
 
+/* Sesión en la cabecera: nombre + salir, o enlace para entrar */
+.cabecera__sesion {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 0.5rem;
+}
+
+.cabecera__usuario {
+  max-inline-size: 6rem;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cabecera__salir,
+.cabecera__enlace {
+  padding: 0.25rem 0.625rem;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-on-primary);
+  background: none;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.cabecera__salir:hover,
+.cabecera__enlace:hover {
+  background: rgb(255 255 255 / 15%);
+}
+
 /* --------------------------------------------------------------------------
    Contenido
    -------------------------------------------------------------------------- */
