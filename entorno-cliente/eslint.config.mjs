@@ -21,6 +21,7 @@ export default [
         resumen: "readonly",
         kubosConFecha: "readonly",
         formatearEuros: "readonly",
+        formatearFecha: "readonly",
         limpiarHTML: "readonly",
         numeroSemana: "readonly",
         crearTarjetaKubo: "readonly",

@@ -764,3 +764,20 @@ main {
   background: var(--color-surface-variant);
   border-radius: var(--radius-card);
 }
+
+/* Filtros de la lista de gastos */
+.filtros {
+  display: grid;
+  gap: 1rem;
+  margin-block-end: 1rem;
+}
+
+.filtros__fila {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.filtros__fila .campo__control {
+  flex: 1;
+  min-inline-size: 0;
+}
