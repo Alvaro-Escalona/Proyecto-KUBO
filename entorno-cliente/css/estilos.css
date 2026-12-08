@@ -785,6 +785,26 @@ main {
   background: rgb(0 0 0 / 55%);
 }
 
+/* Icono de ayuda (botón discreto con "?") */
+.icono-ayuda {
+  display: grid;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  margin-block-start: 1rem;
+  padding: 0;
+  color: var(--color-on-surface-variant);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.icono-ayuda svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
 .modal__caja {
   position: relative;
   inline-size: 100%;
