@@ -3,11 +3,23 @@
 // dirección de la API falsa (json-server)
 const URL_API = 'http://localhost:3000';
 
+// convertir los parámetros a texto de URL.
+// Un mismo campo puede repetirse: si el valor es un array (por ejemplo,
+// varios kuboId), la URL los repite y json-server los une con «o»
+function montarConsulta(parametros) {
+    const consulta = new URLSearchParams();
+    Object.entries(parametros).forEach(([clave, valor]) => {
+        const valores = Array.isArray(valor) ? valor : [valor];
+        valores.forEach(item => consulta.append(clave, item));
+    });
+    return consulta.toString();
+}
+
 // leer una colección entera (parámetros opcional: búsqueda, filtro, orden…)
 async function obtenerTodos(coleccion, parametros) {
     const url = new URL(`${URL_API}/${coleccion}`);
     if (parametros) {
-        url.search = new URLSearchParams(parametros).toString();
+        url.search = montarConsulta(parametros);
     }
 
     const respuesta = await fetch(url);

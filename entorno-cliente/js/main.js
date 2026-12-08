@@ -72,15 +72,26 @@ async function pintarKubos() {
     try {
         const { kubos, registros, resumen, kubosConFecha } = await cargarDatos();
 
-        // guardar los nombres y rellenar el desplegable del filtro por kubo
-        const select = document.querySelector('#filtro-kubo');
-        select.length = 1;
+        // guardar los nombres y rellenar las casillas del filtro por kubo
+        const cajaKubos = document.querySelector('#filtro-kubo');
+        limpiarHTML(cajaKubos);
         kubos.forEach(kubo => {
             nombresKubos[kubo.id] = kubo.nombre;
-            const opcion = document.createElement('option');
-            opcion.value = kubo.id;
-            opcion.textContent = kubo.nombre;
-            select.appendChild(opcion);
+
+            const etiqueta = document.createElement('label');
+            etiqueta.className = 'eleccion';
+
+            const casilla = document.createElement('input');
+            casilla.className = 'eleccion__control';
+            casilla.type = 'checkbox';
+            casilla.value = kubo.id;
+
+            const texto = document.createElement('span');
+            texto.textContent = kubo.nombre;
+
+            etiqueta.appendChild(casilla);
+            etiqueta.appendChild(texto);
+            cajaKubos.appendChild(etiqueta);
         });
 
         let presupuestoTotal = 0;
@@ -219,10 +230,16 @@ function rangoSemana(semana) {
 // para traducir el kuboId de cada gasto a su nombre
 let nombresKubos = {};
 
-// ¿hay algún filtro activo? (texto, kubo o importe)
+// los kubos marcados en el filtro (puede haber varios a la vez)
+function kubosMarcados() {
+    const casillas = document.querySelectorAll('#filtro-kubo input:checked');
+    return Array.from(casillas, casilla => casilla.value);
+}
+
+// ¿hay algún filtro activo? (texto, kubos o importe)
 function hayFiltroActivo() {
     return document.querySelector('#buscar').value.trim() !== '' ||
-        document.querySelector('#filtro-kubo').value !== '' ||
+        kubosMarcados().length > 0 ||
         document.querySelector('#importe-min').value !== '' ||
         document.querySelector('#importe-max').value !== '';
 }
@@ -236,9 +253,10 @@ function parametrosActuales() {
         parametros.q = buscar;
     }
 
-    const kubo = document.querySelector('#filtro-kubo').value;
-    if (kubo !== '') {
-        parametros.kuboId = kubo;
+    const kubosFiltrados = kubosMarcados();
+    if (kubosFiltrados.length > 0) {
+        // un array repite el parámetro en la URL: kuboId=a&kuboId=b (OR en el servidor)
+        parametros.kuboId = kubosFiltrados;
     }
 
     const minimo = document.querySelector('#importe-min').value;
@@ -258,7 +276,8 @@ function parametrosActuales() {
     return parametros;
 }
 
-// crear la fila de un gasto: concepto, importe, fecha y a qué kubo pertenece
+// crear la fila de un gasto: a la izquierda el concepto y su kubo,
+// a la derecha el importe y, debajo, la fecha (así la tarjeta es más baja)
 function crearFilaGasto(gasto) {
     const fila = document.createElement('li');
     fila.className = 'tarjeta-dato';
@@ -266,28 +285,37 @@ function crearFilaGasto(gasto) {
     const cabecera = document.createElement('div');
     cabecera.className = 'tarjeta-dato__cabecera';
 
+    const principal = document.createElement('div');
+    principal.className = 'tarjeta-dato__principal';
+
     const concepto = document.createElement('p');
     concepto.className = 'tarjeta-dato__titulo';
     concepto.textContent = gasto.concepto;
-
-    const importe = document.createElement('p');
-    importe.className = 'tarjeta-dato__fecha';
-    importe.textContent = `-${formatearEuros(gasto.importe)}`;
-
-    cabecera.appendChild(concepto);
-    cabecera.appendChild(importe);
 
     const kubo = document.createElement('p');
     kubo.className = 'tarjeta-dato__texto';
     kubo.textContent = `Kubo: ${nombresKubos[gasto.kuboId] || gasto.kuboId}`;
 
-    const fecha = document.createElement('p');
-    fecha.className = 'tarjeta-dato__texto';
-    fecha.textContent = `Fecha: ${formatearFecha(gasto.fecha)}`;
+    principal.appendChild(concepto);
+    principal.appendChild(kubo);
 
+    const lado = document.createElement('div');
+    lado.className = 'tarjeta-dato__lado';
+
+    const importe = document.createElement('p');
+    importe.className = 'tarjeta-dato__cantidad';
+    importe.textContent = `-${formatearEuros(gasto.importe)}`;
+
+    const fecha = document.createElement('p');
+    fecha.className = 'tarjeta-dato__fecha';
+    fecha.textContent = formatearFecha(gasto.fecha);
+
+    lado.appendChild(importe);
+    lado.appendChild(fecha);
+
+    cabecera.appendChild(principal);
+    cabecera.appendChild(lado);
     fila.appendChild(cabecera);
-    fila.appendChild(kubo);
-    fila.appendChild(fecha);
 
     return fila;
 }

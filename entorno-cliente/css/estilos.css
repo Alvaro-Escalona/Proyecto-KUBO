@@ -784,6 +784,24 @@ main {
   color: var(--color-on-surface-variant);
 }
 
+/* Columnas de la tarjeta de un gasto: a la izquierda el concepto y el kubo,
+   a la derecha el importe y, debajo, la fecha (gasta menos altura) */
+.tarjeta-dato__principal {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.tarjeta-dato__lado {
+  display: grid;
+  gap: 0.125rem;
+  text-align: end;
+}
+
+.tarjeta-dato__cantidad {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
 /* --------------------------------------------------------------------------
    Pantallas pendientes de hito
    -------------------------------------------------------------------------- */
@@ -1044,4 +1062,11 @@ main {
 .filtros__fila .campo__control {
   flex: 1;
   min-inline-size: 0;
+}
+
+/* Casillas del filtro por kubo: dos columnas para que quepan los diez */
+.filtros__kubos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 0.75rem;
 }

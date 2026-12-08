@@ -91,10 +91,10 @@
       </div>
 
       <div class="campo">
-        <label class="campo__etiqueta" for="filtro-kubo">Filtrar por kubo</label>
-        <select class="campo__control" id="filtro-kubo">
-          <option value="">Todos los kubos</option>
-        </select>
+        <p class="campo__etiqueta" id="etiqueta-kubo">Filtrar por kubo (puedes marcar varios)</p>
+        <div class="filtros__kubos" id="filtro-kubo" role="group" aria-labelledby="etiqueta-kubo">
+          <!-- Lo rellena js/main.js: una casilla por kubo -->
+        </div>
       </div>
 
       <div class="campo">
