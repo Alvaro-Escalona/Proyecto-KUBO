@@ -222,7 +222,7 @@ Los parámetros se montan en `parametrosActuales()` (con la ayuda de `hayFiltroA
 async function obtenerTodos(coleccion, parametros) {
     const url = new URL(`${URL_API}/${coleccion}`);
     if (parametros) {
-        url.search = new URLSearchParams(parametros).toString();
+        url.search = montarConsulta(parametros);
     }
 
     const respuesta = await fetch(url);
