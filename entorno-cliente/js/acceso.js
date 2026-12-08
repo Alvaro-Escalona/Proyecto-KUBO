@@ -89,7 +89,6 @@ async function enviarAcceso(evento) {
         }
 
         guardarSesion(encontrados[0]);
-        actualizarCabecera();
         anunciarAcceso(`Hola, ${encontrados[0].nombre}. Sesión iniciada.`);
     } catch (error) {
         anunciarAcceso(`No se pudo comprobar el acceso: ${error.message}`);

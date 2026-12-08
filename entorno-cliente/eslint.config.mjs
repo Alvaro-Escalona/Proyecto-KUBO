@@ -52,7 +52,6 @@ export default [
         haySesion: "readonly",
         guardarSesion: "readonly",
         cerrarSesion: "readonly",
-        actualizarCabecera: "readonly",
         // Sidebar (js/sidebar.js)
         abrirSidebar: "readonly",
         cerrarSidebar: "readonly",
