@@ -188,14 +188,13 @@ Los filtros viajan en la URL y los aplica **json-server** (no se filtra en el na
 | Qué | Cómo |
 |---|---|
 | Búsqueda por concepto | `q=<texto>` |
-| Filtrar por kubo | `kuboId=<id>` |
+| Filtrar por kubo | `kuboId=<id>` · se puede **repetir** para elegir varios: `kuboId=comida&kuboId=ocio` (json-server los une con «o») |
 | Importe entre | `importe_gte=<mín>` y `importe_lte=<máx>` |
 | Orden | `_sort=<campo>` y `_order=asc` o `desc` |
 
-En `js/main.js` hay dos formas de construir esos parámetros:
+El filtro por kubo es un **grupo de casillas**: se pueden marcar varios a la vez (ninguna marcada = todos los kubos).
 
-- **Parámetros fijos** (`montarParametros()`), para el listado principal.
-- **Parámetros de la URL** (`leerParametros()`), para compartir un enlace con los filtros ya aplicados.
+Los parámetros se montan en `parametrosActuales()` (con la ayuda de `hayFiltroActivo()` y `kubosMarcados()`), y `js/almacen.js` los pasa a la URL con `montarConsulta()`: si el valor es un array, repite la clave en lugar de unirlo con comas.
 
 ### Acceso simulado
 
