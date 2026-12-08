@@ -107,13 +107,19 @@
       Registrar gasto
     </a>
 
-    <section class="ayuda" aria-labelledby="ayuda-titulo">
-      <div class="seccion__cabecera">
-        <h2 class="seccion__titulo" id="ayuda-titulo">Ayuda</h2>
+    <button class="boton boton--secundario" id="abrir-ayuda" type="button">Ver ayuda</button>
+  </main>
+
+  <div class="modal" id="modal-ayuda" hidden>
+    <div class="modal__fondo" data-cerrar-ayuda></div>
+    <div class="modal__caja" role="dialog" aria-modal="true" aria-labelledby="ayuda-titulo">
+      <div class="modal__cabecera">
+        <h2 class="modal__titulo" id="ayuda-titulo">Ayuda</h2>
+        <button class="modal__cerrar" type="button" data-cerrar-ayuda aria-label="Cerrar la ayuda">&times;</button>
       </div>
       <pre id="ayuda-texto" class="ayuda__texto">Cargando la ayuda…</pre>
-    </section>
-  </main>
+    </div>
+  </div>
 
   <nav class="barra-nav" aria-label="Navegación principal">
     <ul class="barra-nav__lista">
