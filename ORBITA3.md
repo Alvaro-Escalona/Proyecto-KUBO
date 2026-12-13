@@ -7,7 +7,7 @@ La aplicación está en la carpeta `kubo-movil/`. Hay un HTML por pantalla y el 
 | Qué | Enlace |
 |---|---|
 | Aplicación publicada | https://alvaro-escalona.github.io/Proyecto-KUBO/ |
-| Página de componentes | `kubo-movil/componentes.html` |
+| Página de componentes | https://alvaro-escalona.github.io/Proyecto-KUBO/componentes.html |
 | Archivo de Figma (versión "Entrega Órbita 2") | https://www.figma.com/design/t62XaGPAkY53erL4yUVV4G/Interfaz-web-del-proyecto |
 
 ## Decisiones
