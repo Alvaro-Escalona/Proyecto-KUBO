@@ -1,0 +1,998 @@
+// Formulario · campos de las pantallas de acceso (mockup Iniciar sesión 347:2142)
+
+// Bloque de título de acceso: marca KUBO + título, centrados (326 px, desde y=70)
+.titulo-bloque {
+  inline-size: min(100%, 20.375rem); /* 326 px */
+  margin-inline: auto;
+  margin-block-end: var(--space-field-block); /* 6 px: con el gap 16 del stack suma 22 hasta el primer campo */
+  text-align: center;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+}
+
+// Campo · píldora de 76 px con el texto dentro (la etiqueta va oculta y se repite como placeholder)
+.field {
+  display: flex;
+  align-items: center;
+  block-size: 4.75rem; /* 76 px */
+  margin-block-start: var(--space-checkbox-gap); /* 22 px antes de cada campo */
+  padding-inline: 1.6875rem; /* 27 px */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button); /* 38 px */
+  background-color: var(--color-surface-variant);
+
+  &:focus-within {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+// Primer campo del formulario: su hueco (22 px) ya lo da el título con el stack, sin margen extra
+.field--primero {
+  margin-block-start: 0;
+}
+
+// Campo en error: borde y subrayado en color/error, con su mensaje debajo
+.field--error {
+  border-color: var(--color-error);
+
+  .input {
+    border-block-end-color: var(--color-error);
+  }
+}
+
+// Mismo estado cuando lo marca la validación con aria-invalid="true" en el control
+// (así el JS no tiene que tocar clases) y estado desactivado de los campos
+.field:has(.input[aria-invalid="true"]) {
+  border-color: var(--color-error);
+}
+
+.input[aria-invalid="true"] {
+  border-block-end-color: var(--color-error);
+}
+
+.input:disabled,
+.campo__entrada:disabled {
+  color: var(--color-on-surface-variant);
+  cursor: not-allowed;
+}
+
+.field__error {
+  margin-block-start: var(--space-field-block); /* 6 px */
+  margin-inline: var(--space-4); /* 16 px, alineado con el texto del campo */
+  margin-block-end: 0;
+  color: var(--color-error);
+  font-size: var(--font-size-body-sm); /* 14 px */
+  line-height: var(--font-line-body-sm); /* 20 px */
+}
+
+// Entrada: texto tecleado en on-surface, placeholder en on-surface-variant, subrayado fino como en Figma
+.input {
+  flex: 1;
+  min-inline-size: 0;
+  border: 0;
+  border-block-end: 1px solid var(--color-on-surface);
+  background-color: transparent;
+  color: var(--color-on-surface);
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-number); /* 32 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-number); /* 40 px */
+
+  &::placeholder {
+    color: var(--color-on-surface-variant);
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+// Entrada de pregunta: frases largas como guía, a 24 px para que quepan en la píldora
+.input--pregunta {
+  font-size: var(--font-size-24); /* 24 px */
+  line-height: var(--font-line-32); /* 32 px */
+}
+
+// Resumen bajo un campo selector (Apartar: plan de la fecha elegida)
+.campo-resumen {
+  margin-block-start: var(--space-2); /* 8 px */
+  margin-block-end: 0;
+  font-size: var(--font-size-body-sm); /* 14 px */
+  line-height: var(--font-line-body-sm); /* 20 px */
+  color: var(--color-on-surface-variant);
+}
+
+// Sufijo € fijo tras la entrada: el importe se escribe solo con el número y el símbolo no se borra
+.field__sufijo {
+  flex-shrink: 0;
+  margin-inline-start: var(--space-1); /* 4 px */
+  color: var(--color-on-surface-variant);
+  font-size: var(--font-size-number); /* 32 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-number); /* 40 px */
+}
+
+.campo__sufijo {
+  flex-shrink: 0;
+  margin-inline-start: var(--space-1); /* 4 px */
+  color: var(--color-on-surface-variant);
+  font-size: var(--font-size-title-2); /* 20 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-title-2); /* 28 px */
+}
+
+// Enlace bajo los campos («¿Has olvidado tu contraseña?»): a 8 px del campo y sangrado 16
+.formulario__enlace {
+  margin-block-start: var(--space-2); /* 8 px tras el campo; la caja ya mide 24 px por el interlineado heredado */
+  margin-block-end: 0;
+  margin-inline: 0;
+  padding-inline: var(--space-4); /* 16 px: el texto empieza en x=32 */
+}
+
+// Casilla · fila «Recuérdame»: caja de 38 + gap 24 + texto 32/40
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6); /* 24 px */
+  margin-block-start: 1.0625rem; /* 17 px tras el enlace */
+  color: var(--color-on-background);
+  font-size: var(--font-size-number); /* 32 px */
+  font-weight: var(--font-weight-regular);
+  line-height: var(--font-line-number); /* 40 px */
+  cursor: pointer;
+}
+
+// Control: cuadrado de 8 px de radio, fondo color/border y borde en valor-destacado (como en Figma)
+// Marcada (variante 2 de Figma): fondo surface y check relleno en valor-destacado (máscara con currentColor)
+.choice__control {
+  position: relative;
+  flex-shrink: 0;
+  inline-size: 2.375rem; /* 38 px */
+  block-size: 2.375rem;
+  margin: 0;
+  appearance: none;
+  border: 1px solid var(--color-valor-destacado);
+  border-radius: var(--radius-md); /* 8 px */
+  background-color: var(--color-border);
+  cursor: pointer;
+
+  &:checked {
+    background-color: var(--color-surface);
+
+    // Tick dibujado con bordes (sin imagen externa: la máscara con check.svg
+    // no se pintaba en todos los navegadores y la casilla marcada se veía vacía)
+    &::after {
+      content: "";
+      position: absolute;
+      inset-inline-start: 50%;
+      inset-block-start: 42%; /* el giro baja el vértice: se compensa subiendo el centro */
+      inline-size: 1rem; /* 16 px: brazo largo */
+      block-size: 0.5rem; /* 8 px: brazo corto */
+      border-inline-end: 3px solid var(--color-valor-destacado);
+      border-block-end: 3px solid var(--color-valor-destacado);
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+// Casilla pequeña de 28 px (tarjeta Aprende de Revisión)
+.choice__control--sm {
+  inline-size: 1.75rem; /* 28 px */
+  block-size: 1.75rem;
+
+  &:checked::after {
+    inline-size: 0.8125rem; /* 13 px */
+    block-size: 0.4375rem; /* 7 px */
+  }
+}
+
+// Casilla pequeña con texto de 20 px (Registrarse: términos y notificaciones, a 22 px entre filas)
+.choice--pequena {
+  margin-block-start: 0;
+  font-size: var(--font-size-title-2); /* 20 px */
+  line-height: var(--font-line-title-2); /* 28 px */
+}
+
+.preferencias {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-checkbox-gap); /* 22 px */
+  margin-block-start: 2rem; /* 32 px tras el último campo */
+  padding: 0;
+  border: 0;
+}
+
+// Botón de envío tras las casillas: 32 px de aire
+.formulario__enviar {
+  margin-block-start: 2rem; /* 32 px */
+}
+
+// Enlace inferior centrado («¿Ya tienes cuenta?» en dos líneas)
+.formulario__cuenta {
+  margin-block-start: 2rem; /* 32 px */
+  margin-block-end: 0;
+  text-align: center;
+
+  .link {
+    line-height: var(--font-line-title-2); /* 28 px */
+  }
+}
+
+// Botón de envío: 15 px tras la fila de la casilla
+.formulario__submit {
+  margin-block-start: 0.9375rem; /* 15 px */
+}
+
+// Separador «o»: líneas de 168 px y la o centrada en 40 px negrita (gap 12)
+.formulario__separador {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3); /* 12 px */
+  margin: 0;
+  margin-block-start: var(--space-checkbox-gap); /* 22 px sobre la o */
+  margin-block-end: var(--space-checkbox-gap); /* 22 px bajo la o, hasta el botón social */
+  color: var(--color-on-background);
+  font-size: var(--font-size-40); /* 40 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-48); /* 48 px */
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+    border-block-start: 1px solid var(--color-on-background);
+  }
+}
+
+// Segundo botón social: 24 px bajo el primero
+.formulario__social {
+  margin-block-start: var(--space-6); /* 24 px */
+}
+
+// Formulario de registro · columna del gasto: pregunta, selector, importe, campo, teclado y botón
+.formulario-registro {
+  display: flex;
+  flex-direction: column;
+}
+
+// Selector de Kubo · tarjetas radio de 116 × 112 (la elegida se marca con borde secondary)
+.selector-kubos {
+  display: flex;
+  gap: var(--space-4); /* 16 px */
+  margin: 0;
+  margin-block-start: 1.125rem; /* 18 px bajo la pregunta */
+  padding: 0;
+  border: 0;
+  overflow-x: auto; /* la fila nunca ensancha la página: el resto desliza dentro */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.selector-kubo {
+  position: relative;
+  display: flex;
+  flex: 1 0 0; /* la base de cada tarjeta la manda escritorio (sus reglas en _desktop) */
+  min-inline-size: 0;
+  overflow: hidden;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1); /* 4 px */
+  block-size: 7rem; /* 112 px */
+  padding: var(--space-keypad-gap); /* 10 px */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card); /* 20 px */
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  text-align: center;
+  cursor: pointer;
+
+  &:has(.selector-kubo__control:checked) {
+    border-color: var(--color-secondary);
+  }
+
+  &:focus-within {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.selector-kubo__grupo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2); /* 8 px entre icono y nombre */
+}
+
+.selector-kubo__nombre {
+  font-size: var(--font-size-title-2); /* 20 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-body-sm); /* 20 px */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.selector-kubo__libres {
+  font-size: var(--font-size-body-sm); /* 14 px */
+  line-height: 0.5rem; /* 8 px: caja recortada del mockup */
+  color: var(--color-on-surface-variant);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// Solo móvil (<36 rem): el selector es una fila con scroll horizontal con
+// 3 tarjetas visibles y el resto deslizando dentro, sin barra visible, como
+// en escritorio. Sin esto, la fila desborda la página y la desplaza a la izquierda.
+// (En ventana estrecha de escritorio mandan las reglas de _desktop, con más especificidad.
+//  El tope es un porcentaje sin divisiones en el calc: hay navegadores que no las aceptan
+//  y la declaración entera se perdería, dejando la fila sin contener)
+// El panel puede encoger por debajo del contenido de la fila siempre: sin esto,
+// el mínimo de la fila (~1160px) ensancha toda la página y se ve diminuta
+.formulario-registro,
+.registro-panel--kubos {
+  min-inline-size: 0;
+}
+
+@media (max-width: 36rem) {
+  // El panel puede encoger por debajo del contenido de la fila: sin esto, el
+  // mínimo de la fila ensancha toda la página y se ve diminuta arriba a la izquierda
+  .formulario-registro,
+  .registro-panel--kubos {
+    min-inline-size: 0;
+  }
+
+  .selector-kubos {
+    flex-wrap: nowrap;
+    overscroll-behavior-inline: contain;
+  }
+
+  // Como el mockup móvil: tres tarjetas por pantalla y el resto en scroll horizontal
+  .selector-kubo {
+    flex: 0 0 calc(33.333% - 11px);
+  }
+}
+
+// Importe en edición · cifra Young Serif de 64 px: entera en on-surface-accent (navy en claro, blanco en oscuro), resto en secondary
+.importe {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  inline-size: 18.125rem; /* 290 px */
+  min-block-size: 6.875rem; /* 110 px (crece si el concepto ocupa más de una línea) */
+  margin-inline: auto;
+  margin-block-start: var(--space-6); /* 24 px tras el selector */
+  text-align: center;
+}
+
+.importe__cifra {
+  margin: 0;
+  font-family: var(--font-family-number);
+  font-size: var(--font-size-64); /* 64 px */
+  line-height: 3rem; /* 48 px: alto de la caja en el mockup */
+  font-weight: var(--font-weight-regular);
+  color: var(--color-on-surface-accent);
+}
+
+.importe__resto {
+  color: var(--color-secondary);
+}
+
+.importe__concepto {
+  margin: 0;
+  font-size: var(--font-size-24); /* 24 px */
+  line-height: var(--font-line-32); /* 32 px */
+  color: var(--color-on-background);
+}
+
+// Campo de concepto · píldora baja de 37 px con el «+» a la derecha (hover/foco: borde secondary)
+.campo {
+  display: flex;
+  align-items: center;
+  block-size: 2.3125rem; /* 37 px */
+  margin-block-start: var(--space-2); /* 8 px tras el importe */
+  padding-inline-start: var(--space-nav-item-block); /* 9 px */
+  padding-inline-end: 1.0625rem; /* 17 px */
+  border: 1px solid var(--color-border);
+  border-radius: 0.8125rem; /* 13 px */
+  background-color: var(--color-surface);
+  color: var(--color-on-surface-variant);
+
+  &:hover,
+  &:focus-within {
+    border-color: var(--color-secondary);
+  }
+
+  &:has(.campo__entrada[aria-invalid="true"]) {
+    border-color: var(--color-error);
+  }
+}
+
+.campo__entrada {
+  flex: 1;
+  min-inline-size: 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--color-on-surface);
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-title-2); /* 20 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-title-2); /* 28 px */
+
+  &::placeholder {
+    color: var(--color-on-surface-variant);
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &[aria-invalid="true"] {
+    border-block-end: 1px solid var(--color-error);
+  }
+}
+
+// «+» decorativo del campo (16 px, en currentColor)
+.campo__icono {
+  flex-shrink: 0;
+  inline-size: 1rem; /* 16 px */
+  block-size: 1rem;
+  background-color: currentColor;
+  -webkit-mask-image: url("../img/icon-plus.svg");
+  mask-image: url("../img/icon-plus.svg");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+// Botón de guardar el gasto: 24 px tras el teclado
+.formulario__guardar {
+  margin-block-start: var(--space-6); /* 24 px */
+}
+
+// — Crear y Apartar Kubo —
+
+// Enlace «< Volver» de 44 px con el texto recortado abajo (mockups de Crear/Apartar)
+.volver {
+  display: flex;
+  align-items: center;
+  block-size: 2.75rem; /* 44 px */
+  color: var(--color-on-background);
+  font-size: var(--font-size-body-sm); /* 14 px */
+  line-height: 0.5rem; /* 8 px: caja recortada */
+  text-decoration: none;
+}
+
+// Formulario de kubo nuevo o con fecha: columna con huecos de 12 px entre bloques
+.formulario-crear {
+  display: flex;
+  flex-direction: column;
+
+  .campo {
+    margin-block-start: var(--space-3); /* 12 px tras su etiqueta */
+  }
+
+  .campo-valor {
+    margin-block-start: var(--space-3); /* 12 px tras su etiqueta */
+  }
+
+  .button--guardar {
+    margin-block-start: var(--space-checkbox-gap); /* 22 px */
+  }
+}
+
+// Hueco del botón Guardar en cada pantalla (antes inline; se conserva el valor del mockup)
+.pagina--crear .button--guardar {
+  margin-block-start: var(--space-4); /* 16 px */
+}
+
+.pagina--apartar .button--guardar {
+  margin-block-start: var(--space-3); /* 12 px */
+}
+
+.formulario-crear .bloque-crear {
+  margin-block-start: var(--space-3); /* 12 px (con prioridad sobre el margin: 0 de .text) */
+}
+
+// Cargando sesión · bienvenida centrada a mitad de pantalla, línea y spinner girando
+.cargando-titulo {
+  margin-block-start: 32.8125rem; /* 525 px */
+  margin-block-end: 0;
+  font-size: var(--font-size-36); /* 36 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-42); /* 42 px */
+  color: var(--color-on-background);
+  text-align: center;
+}
+
+// Foto de perfil sobre el título de Cargando (misma imagen que la topbar, grande como en la referencia)
+.cargando__avatar {
+  display: block;
+  inline-size: 17.5rem; /* 280 px */
+  block-size: 17.5rem;
+  margin-block-start: 13.8125rem; /* 221 px: el título sigue en y=525 */
+  margin-inline: auto;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+}
+
+.cargando-titulo--con-foto {
+  margin-block-start: var(--space-6); /* 24 px bajo la foto */
+}
+
+// Sin foto de perfil: el grupo se centra en la pantalla (título a mitad) en vez de ir bajo la foto
+.cargando--sin-foto .cargando__avatar {
+  display: none;
+}
+
+.cargando--sin-foto .cargando-titulo {
+  margin-block-start: 21.84375rem; /* 349,5 px: el grupo título+línea+spinner queda centrado en 917 */
+}
+
+.cargando-linea {
+  inline-size: 20.75rem; /* 332 px */
+  margin-block-start: 2.3125rem; /* 37 px */
+  margin-inline: auto;
+  border-block-start: 1px solid var(--color-border);
+}
+
+.cargando__icono {
+  display: block;
+  inline-size: 4.6875rem; /* 75 px */
+  block-size: 4.6875rem;
+  margin-block-start: 4.0625rem; /* 65 px */
+  margin-inline: auto;
+  animation: girar 1.2s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .cargando__icono {
+    filter: invert(1); /* el arco negro del icono pasa a blanco sobre el fondo oscuro */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cargando__icono {
+    animation: none;
+  }
+}
+
+// Cabecera de bienvenida · «Bienvenido a» en 48/56 y KUBO en 128, centrados (pantalla Registrar)
+.cabecera-bienvenida {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-px-1); /* 1 px */
+  margin: 0;
+  color: var(--color-on-background);
+  text-align: center;
+}
+
+.cabecera-bienvenida__intro {
+  inline-size: 14.6875rem; /* 235 px: «a» salta a la segunda línea centrada */
+  font-size: var(--font-size-48); /* 48 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-56); /* 56 px */
+}
+
+.cabecera-bienvenida__marca {
+  font-size: var(--font-size-128); /* 128 px */
+  font-weight: var(--font-weight-bold);
+  line-height: 9.4375rem; /* 151 px: caja del mockup */
+}
+
+// Cabecera de pregunta · KUBO en 128/136 con la pregunta en 48/56 debajo, centrados (y=186)
+.cabecera-pregunta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-block-start: 11.625rem; /* 186 px */
+  text-align: center;
+  color: var(--color-on-background);
+}
+
+.cabecera-pregunta__marca {
+  font-size: var(--font-size-128); /* 128 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-136); /* 136 px */
+}
+
+.cabecera-pregunta__texto {
+  inline-size: 20.5rem; /* 328 px */
+  margin-block-start: var(--space-px-1); /* 1 px */
+  font-size: var(--font-size-48); /* 48 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-56); /* 56 px */
+}
+
+// Formulario de pregunta: el campo va 26 px bajo la cabecera y el botón, 48 px bajo el campo
+.formulario--pregunta {
+  margin-block-start: 1.625rem; /* 26 px */
+
+  .button--empezar {
+    margin-block-start: 3rem; /* 48 px */
+  }
+}
+
+// Pasos del registro · cinco puntos arriba a la derecha (el actual en on-background, el resto en track)
+.pasos {
+  position: absolute;
+  top: 1.3125rem; /* 21 px */
+  inset-inline-end: var(--space-4); /* 16 px */
+  display: flex;
+  gap: var(--space-keypad-gap); /* 10 px */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// En el catálogo de componentes los pasos se enseñan en flujo, sin posicionarlos
+.pasos--estatico {
+  position: static;
+}
+
+.pasos__punto {
+  inline-size: 0.625rem; /* 10 px */
+  block-size: 0.625rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-track);
+}
+
+.pasos__punto--actual {
+  background-color: var(--color-valor-destacado); /* navy en claro, dorado en oscuro: marca la pantalla actual */
+}
+
+// Cabecera de bienvenida bajada al centro de la pantalla Nombre (empieza en y=197)
+.cabecera-bienvenida--nombre {
+  margin-block-start: 12.3125rem; /* 197 px */
+}
+
+// Formulario de Nombre: el campo va 2 px bajo la cabecera
+.formulario--nombre {
+  margin-block-start: 0.125rem; /* 2 px */
+}
+
+// Opciones de la pantalla Registrar: botones a 24 px, separador «o» y sociales a 22/24 px
+.registro-opciones {
+  display: flex;
+  flex-direction: column;
+  margin-block-start: var(--space-nav-item-block); /* 9 px + los 16 del stack = 25 px bajo la cabecera */
+}
+
+.registro-opciones__segundo {
+  margin-block-start: var(--space-6); /* 24 px */
+}
+
+// Campo de nombre de kubo (Crear): 47 px sobre surface
+.campo--nombre {
+  block-size: 2.9375rem; /* 47 px */
+  background-color: var(--color-surface);
+}
+
+// Campo alto de texto libre (Apartar: «¿Para qué es?»): 46 px sobre surface-variant
+.campo--alto {
+  block-size: 2.875rem; /* 46 px */
+  background-color: var(--color-surface-variant);
+}
+
+// Campo de valor · píldora con cifra a la izquierda (Young Serif 24) y acción a la derecha
+.campo-valor {
+  display: flex;
+  inline-size: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2); /* 8 px */
+  padding-block: var(--space-chip-gap); /* 5 px */
+  padding-inline: var(--space-nav-item-block); /* 9 px */
+  border: 1px solid var(--color-border);
+  border-radius: 0.8125rem; /* 13 px */
+  background-color: var(--color-surface);
+  color: var(--color-on-surface-variant);
+
+  &:hover,
+  &:focus-within {
+    border-color: var(--color-secondary);
+  }
+}
+
+.campo-valor--alto {
+  block-size: 3.5rem; /* 56 px (tope de Crear Kubo) */
+}
+
+.campo-valor--media {
+  block-size: 2.875rem; /* 46 px (fecha y origen de Apartar Kubo) */
+}
+
+.campo-valor--variante {
+  background-color: var(--color-surface-variant);
+}
+
+.campo-valor__entrada {
+  flex: 1;
+  min-inline-size: 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--color-on-surface-variant);
+  font-family: var(--font-family-number);
+  font-size: var(--font-size-24); /* 24 px */
+  line-height: var(--font-line-32); /* 32 px */
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.campo-valor__texto {
+  font-size: var(--font-size-title-2); /* 20 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-title-2); /* 28 px */
+  white-space: nowrap;
+}
+
+// Desplegable · lista propia estilizada bajo el campo (nada de la lista nativa del sistema)
+.desplegable {
+  position: relative;
+}
+
+.desplegable__lista {
+  position: absolute;
+  z-index: 20;
+  inset-block-start: calc(100% + var(--space-2)); /* 8 px */
+  inset-inline: 0;
+  max-block-size: 15rem; /* 240 px */
+  overflow-y: auto;
+  margin: 0;
+  padding: var(--space-2); /* 8 px */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card); /* 20 px */
+  background-color: var(--color-surface);
+  box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--color-navy-900) 25%, transparent);
+  list-style: none;
+}
+
+.desplegable__opcion {
+  display: block;
+  inline-size: 100%;
+  padding: var(--space-2) var(--space-3); /* 8 px / 12 px */
+  border: 0;
+  border-radius: var(--radius-lg); /* 16 px */
+  background-color: transparent;
+  color: var(--color-on-surface);
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-body); /* 16 px */
+  line-height: var(--font-line-body); /* 24 px */
+  text-align: start;
+  cursor: pointer;
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--color-secondary) 18%, var(--color-surface)); /* dorado suave al pasar el ratón */
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.desplegable__opcion--seleccionada {
+  background-color: color-mix(in srgb, var(--color-secondary) 55%, var(--color-surface)); /* dorado marcado: la elegida se ve de un vistazo */
+  font-weight: var(--font-weight-bold);
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--color-secondary) 55%, var(--color-surface));
+  }
+}
+
+// Desplegable dentro de un campo-valor (periodo del tope en Crear Kubo): la lista
+// se ancla al borde derecho del botón y tiene ancho mínimo para que quepan las opciones
+.campo-valor .desplegable__lista {
+  min-inline-size: 10rem;
+  inset-inline-start: auto;
+}
+
+.campo-resumen strong {
+  color: var(--color-on-surface);
+}
+
+.campo-valor__accion {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  padding: 0 var(--space-2); /* 8 px */
+  border: 0;
+  background-color: transparent;
+  color: var(--color-on-surface);
+  font-size: var(--font-size-body-sm); /* 14 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-body); /* 24 px */
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+// Chips de categoría (Crear Kubo): pastillas radio; la elegida lleva el borde en secondary
+.chips-categoria {
+  display: flex;
+  gap: var(--space-1); /* 4 px */
+  margin-block-start: var(--space-3); /* 12 px */
+}
+
+.chip-categoria {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 0; /* la pastilla mide 26 px: texto de 24 + borde */
+  padding-inline: var(--space-keypad-gap); /* 10 px */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg); /* 16 px */
+  background-color: var(--color-surface);
+  color: var(--color-on-background);
+  font-size: var(--font-size-body-sm); /* 14 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-body); /* 24 px */
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:has(input:checked) {
+    border-color: var(--color-secondary);
+  }
+
+  &:hover {
+    border-color: var(--color-secondary);
+    background-color: color-mix(in srgb, var(--color-secondary) 12%, var(--color-surface));
+  }
+
+  &:has(input:focus-visible) {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
+  }
+}
+
+// Rejilla de iconos · botones de 44 × 44 para elegir el icono del kubo (la elegida, borde secondary)
+.selector-iconos {
+  display: grid;
+  grid-template-columns: repeat(4, 2.75rem); /* 44 px */
+  gap: 0.875rem var(--space-px-18); /* 14 px entre filas, 18 px entre columnas */
+  margin-block-start: var(--space-3); /* 12 px */
+}
+
+.selector-icono {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.75rem; /* 44 px */
+  block-size: 2.75rem;
+  padding: 0.375rem; /* 6 px */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md); /* 8 px */
+  background-color: var(--color-surface);
+  cursor: pointer;
+
+  &:has(input:checked) {
+    border-color: var(--color-secondary);
+  }
+
+  &:hover {
+    border-color: var(--color-secondary);
+    background-color: color-mix(in srgb, var(--color-secondary) 12%, var(--color-surface));
+  }
+
+  &:has(input:focus-visible) {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
+  }
+}
+
+.selector-icono__imagen {
+  display: block;
+  flex-shrink: 0;
+  inline-size: 2rem; /* 32 px */
+  block-size: 2rem;
+}
+
+// Nota de campo · frase informativa sobre fondo cyan (claro en claro, oscuro en oscuro)
+.nota-campo {
+  display: flex;
+  align-items: center;
+  block-size: 3.375rem; /* 54 px */
+  padding-inline: var(--space-px-14); /* 14 px */
+  border-radius: var(--radius-card); /* 20 px */
+  background-color: light-dark(var(--color-cyan-50), var(--color-cyan-800));
+  color: var(--color-on-background);
+}
+
+// Cabecera de pregunta bajada para Explicación (KUBO empieza en y=128)
+.cabecera-pregunta--explicacion {
+  margin-block-start: 8rem; /* 128 px */
+}
+
+// Tarjeta de la frase de Explicación: superficie con borde, radio 40 y texto centrado en 294 px
+.tarjeta-explicacion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 12.6875rem; /* 203 px */
+  margin-block-start: 3.5rem; /* 56 px */
+  padding-inline: var(--space-px-14); /* 14 px */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-40); /* 40 px */
+  background-color: var(--color-surface);
+}
+
+.tarjeta-explicacion__texto {
+  inline-size: 18.375rem; /* 294 px */
+  margin: 0;
+  font-size: var(--font-size-number); /* 32 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-number); /* 40 px */
+  color: var(--color-on-surface);
+  text-align: center;
+}
+
+// Línea «Sin banco · Sin apuntarlo todo · Sin complicaciones» en 32/40 centrada
+.explicacion-sin-banco {
+  margin-block-start: 5.3125rem; /* 85 px */
+  margin-block-end: 0;
+  font-size: var(--font-size-number); /* 32 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-number); /* 40 px */
+  color: var(--color-on-background);
+  text-align: center;
+}
+
+// Botón cancelar · pastilla con borde bajo el CTA dorado (48 px)
+.boton-cancelar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 3rem; /* 48 px */
+  margin-block-start: var(--space-3); /* 12 px */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-body); /* 16 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-body); /* 24 px */
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--color-secondary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}

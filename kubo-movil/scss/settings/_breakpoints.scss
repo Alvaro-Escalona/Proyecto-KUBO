@@ -1,5 +1,9 @@
-// Breakpoints en rem: el punto en que el diseño empieza a romperse
+// Breakpoint principal en rem: el punto en que el diseño móvil empieza a romperse.
+// 36 rem (576 px) activa el shell web (sidebar + topbar) también sin puntero fino;
+// por debajo de ahí manda el diseño móvil. Entre 576 y 1150 px el bloque de
+// componentes/_desktop aplica ajustes intermedios (apilado) para que la web se
+// encoja sin saltar al móvil. Por eso el mapa solo tiene md: los cortes de 54/72/90/120
+// rem de _desktop son ajustes de página, no breakpoints de la app, y quedan allí.
 $breakpoints: (
-  "md": 48rem,
-  "lg": 64rem,
+  "md": 36rem,
 );

@@ -4,20 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
+  <meta http-equiv="refresh" content="6;url=pregunta-ingreso.html">
   <title>Explicación · KUBO</title>
   <meta name="description" content="KUBO: una forma más tranquila de organizar tu dinero.">
   <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
   <a class="u-skip-link" href="#main">Saltar al contenido</a>
-  <header class="site-header">
-    <a class="site-header__brand" href="index.html">KUBO</a>
+
+  <header class="back-link">
+    <a class="back-link__enlace" href="pregunta-ahorro.html" aria-label="Volver"><span class="back-link__icono" aria-hidden="true"></span></a>
   </header>
-  
-  <main id="main" class="o-container o-stack">
-    <h1>Explicación</h1>
-    <p class="text text--heading-1">La app que te dice cuánto puedes gastar esta semana sin dejar de ahorrar.</p>
-    <p class="text text--body">Sin banco · Sin apuntarlo todo · Sin complicaciones</p>
+
+  <ol class="pasos" aria-label="Progreso del registro">
+    <li class="pasos__punto"></li>
+    <li class="pasos__punto pasos__punto--actual" aria-current="step"></li>
+    <li class="pasos__punto"></li>
+    <li class="pasos__punto"></li>
+    <li class="pasos__punto"></li>
+  </ol>
+
+  <main id="main" class="o-container auth-pagina">
+    <h1 class="cabecera-pregunta cabecera-pregunta--explicacion"><span class="cabecera-pregunta__marca">KUBO</span></h1>
+    <section class="tarjeta-explicacion" aria-label="La app que te dice cuánto puedes gastar esta semana sin dejar de ahorrar">
+      <p class="tarjeta-explicacion__texto">La app que te dice cuánto puedes gastar esta semana sin dejar de ahorrar.</p>
+    </section>
+    <p class="explicacion-sin-banco">Sin banco<br>Sin apuntarlo todo Sin complicaciones</p>
   </main>
 </body>
 </html>

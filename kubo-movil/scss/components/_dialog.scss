@@ -1,0 +1,680 @@
+// Diálogo · ventana emergente nativa (<dialog>) para editar datos (Mi mes)
+// Se abre con botones [data-dialog] y se cierra con Esc, la × o Cancelar (method="dialog")
+
+dialog.dialogo {
+  inline-size: min(92vw, 23.75rem); /* 380 px */
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--color-on-surface);
+
+  &::backdrop {
+    background-color: color-mix(in srgb, var(--color-navy-900) 60%, transparent);
+  }
+}
+
+// En el catálogo se enseña en estático, sin modal
+dialog.dialogo--ejemplo {
+  position: static;
+  margin: 0;
+}
+
+.dialogo__panel {
+  max-block-size: 88vh;
+  overflow-y: auto;
+  padding: var(--space-6); /* 24 px */
+  border-radius: var(--radius-card); /* 20 px */
+  background-color: var(--color-surface);
+  box-shadow: 0 0.5rem 2rem color-mix(in srgb, var(--color-navy-900) 35%, transparent);
+}
+
+.dialogo__cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4); /* 16 px */
+}
+
+.dialogo__titulo {
+  margin: 0;
+  font-size: var(--font-size-title-2); /* 20 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-title-2); /* 28 px */
+}
+
+// Botón de cierre (× con el icono «+» girado 45°)
+.dialogo__cerrar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.25rem; /* 36 px */
+  block-size: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  color: var(--color-on-surface-variant);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--color-surface-variant);
+    color: var(--color-on-surface);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+// X de cerrar: SVG en línea en el HTML (stroke=currentColor), sin máscara externa
+// (la máscara con icon-plus.svg no se pintaba en todos los navegadores)
+.dialogo__cerrar-icono {
+  inline-size: 1.25rem; /* 20 px */
+  block-size: 1.25rem;
+}
+
+// Campos dentro del diálogo: a 16 px del título (no los 22 del formulario de acceso)
+.dialogo .field {
+  margin-block-start: var(--space-4);
+}
+
+.dialogo__ayuda {
+  margin-block-start: var(--space-2); /* 8 px */
+  margin-block-end: 0;
+  font-size: var(--font-size-body-sm); /* 14 px */
+  line-height: var(--font-line-body-sm); /* 20 px */
+  color: var(--color-on-surface-variant);
+}
+
+// Aviso de saldo insuficiente (diálogo de origen en Apartar Kubo)
+.dialogo__aviso {
+  margin-block-start: var(--space-4); /* 16 px */
+  margin-block-end: 0;
+  font-size: var(--font-size-body); /* 16 px */
+  line-height: var(--font-line-body); /* 24 px */
+  color: var(--color-on-surface);
+}
+
+.dialogo__acciones {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3); /* 12 px */
+  margin-block-start: var(--space-6); /* 24 px */
+}
+
+// Cancelar: botón plano de texto
+.dialogo__cancelar {
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  color: var(--color-on-surface-variant);
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-title-2); /* 20 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-title-2); /* 28 px */
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-on-surface);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+// Guardar: CTA dorado
+.dialogo__guardar {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 3.5rem; /* 56 px */
+  padding-inline: var(--space-6); /* 24 px */
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  background-color: var(--color-secondary);
+  color: var(--color-on-secondary);
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-40); /* 40 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-48); /* 48 px */
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--color-gold-600);
+  }
+
+  &:active {
+    background-color: var(--color-gold-700);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+// Confirmar: versión pequeña del dorado para el diálogo de fecha (48 px, texto 24 px)
+.dialogo__guardar--confirmar {
+  block-size: 3rem; /* 48 px */
+  font-size: var(--font-size-24); /* 24 px */
+  line-height: var(--font-line-32); /* 32 px */
+}
+
+// Fila de gasto fijo editable: nombre (campo de concepto), importe y botón de borrar
+.gasto {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2); /* 8 px */
+  margin-block-start: var(--space-2); /* 8 px */
+
+  .campo {
+    margin-block-start: 0;
+  }
+}
+
+.gasto__nombre {
+  flex: 1;
+  min-inline-size: 0; /* el nombre encoge en vez de empujar la fila fuera del panel */
+}
+
+.gasto__importe {
+  flex-shrink: 0;
+  inline-size: 6.875rem; /* 110 px */
+}
+
+.gasto__borrar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.25rem; /* 36 px */
+  block-size: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  color: light-dark(var(--color-on-error-claro), var(--color-on-error)); /* oscuro sobre claro, rojo brillante sobre oscuro */
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--color-surface-variant);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.gasto__borrar-icono {
+  inline-size: 1.5rem; /* 24 px */
+  block-size: 1.5rem;
+  background-color: currentColor;
+  -webkit-mask-image: url("../img/borrar.svg");
+  mask-image: url("../img/borrar.svg");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+// Botón de añadir gasto: dorado compacto a la altura del campo (37 px)
+.dialogo__anadir {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  block-size: 2.3125rem; /* 37 px */
+  padding-inline: var(--space-3); /* 12 px */
+  border: 1px solid transparent;
+  border-radius: 0.8125rem; /* 13 px */
+  background-color: var(--color-secondary);
+  color: var(--color-on-secondary);
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-title-2); /* 20 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-title-2); /* 28 px */
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--color-gold-600);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+// Sugerencias de gastos: pastillas para añadirlos con un toque
+.dialogo__sugerencias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2); /* 8 px */
+  margin-block-start: var(--space-2); /* 8 px */
+}
+
+.dialogo__chip {
+  padding: var(--space-field-block) var(--space-3); /* 6 px / 12 px */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-body-sm); /* 14 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-body-sm); /* 20 px */
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--color-secondary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.dialogo__total {
+  margin-block-start: var(--space-4); /* 16 px */
+  margin-block-end: 0;
+  font-size: var(--font-size-title-2); /* 20 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-title-2); /* 28 px */
+}
+
+// Historial de kubos apartados (Mi mes): los apartados agrupados por meses,
+// como el historial por semanas del detalle de un kubo pero por meses
+.dialogo--historial {
+  inline-size: min(92vw, 34rem); /* más ancho que el resto de diálogos: entran nombre, importe y día */
+}
+
+.historial-mes {
+  margin-block-start: var(--space-5);
+
+  &:first-child {
+    margin-block-start: var(--space-4);
+  }
+}
+
+.historial-mes__titulo {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-body-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-body-sm);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-on-surface-variant);
+}
+
+.historial-mes__lista {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.historial-apartado {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-variant);
+
+  .card__icon {
+    flex-shrink: 0;
+  }
+}
+
+.historial-apartado__nombre {
+  flex: 1;
+  min-inline-size: 0;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-body);
+  overflow-wrap: anywhere;
+}
+
+.historial-apartado__importe {
+  font-family: var(--font-family-number);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-body);
+  white-space: nowrap;
+}
+
+.historial-apartado__dia {
+  font-size: var(--font-size-body-sm);
+  line-height: var(--font-line-body-sm);
+  color: var(--color-on-surface-variant);
+  white-space: nowrap;
+}
+
+// Mini-calendario · rejilla de días del diálogo de fecha (Apartar Kubo)
+.calendario {
+  margin-block-start: var(--space-4); /* 16 px */
+}
+
+.calendario__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.calendario__mes {
+  margin: 0;
+  font-size: var(--font-size-title-2); /* 20 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-title-2); /* 28 px */
+  text-transform: capitalize;
+}
+
+.calendario__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.25rem; /* 36 px */
+  block-size: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  color: var(--color-on-surface);
+  font-size: var(--font-size-24); /* 24 px */
+  line-height: var(--font-line-32); /* 32 px */
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--color-surface-variant);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.calendario__semana,
+.calendario__rejilla {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-px-1); /* 1 px */
+}
+
+.calendario__semana {
+  margin-block-start: var(--space-3); /* 12 px */
+  color: var(--color-on-surface-variant);
+  font-size: var(--font-size-body-sm); /* 14 px */
+  line-height: var(--font-line-body-sm); /* 20 px */
+  text-align: center;
+}
+
+.calendario__rejilla {
+  margin-block-start: var(--space-px-1); /* 1 px */
+}
+
+.calendario__dia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 2.5rem; /* 40 px */
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  color: var(--color-on-surface);
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-body); /* 16 px */
+  line-height: var(--font-line-body); /* 24 px */
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-surface-variant);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    color: var(--color-on-surface-variant);
+    opacity: 0.45;
+    cursor: default;
+  }
+}
+
+.calendario__dia--hoy {
+  border-color: var(--color-secondary);
+}
+
+.calendario__dia--seleccionado {
+  background-color: var(--color-secondary);
+  color: var(--color-on-secondary);
+  font-weight: var(--font-weight-bold);
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-gold-600);
+  }
+}
+
+// Plan de apartado · opciones radio tras elegir la fecha (todo en ese mes o poco a poco)
+.plan {
+  margin-block-start: var(--space-6); /* 24 px */
+}
+
+.plan__titulo {
+  margin: 0;
+  font-size: var(--font-size-title-2); /* 20 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-title-2); /* 28 px */
+}
+
+.plan__opciones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2); /* 8 px */
+  margin-block-start: var(--space-2); /* 8 px */
+}
+
+.plan-opcion {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3); /* 12 px */
+  padding: var(--space-3); /* 12 px */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card); /* 20 px */
+  background-color: var(--color-surface);
+  cursor: pointer;
+
+  &:has(input:checked) {
+    border-color: var(--color-secondary);
+  }
+
+  &:focus-within {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.plan-opcion__control {
+  flex-shrink: 0;
+  inline-size: 1.25rem; /* 20 px */
+  block-size: 1.25rem;
+  margin: 0;
+  margin-block-start: var(--space-1); /* 4 px */
+  appearance: none;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  cursor: pointer;
+
+  &:checked {
+    border-color: var(--color-secondary);
+    background-color: var(--color-secondary);
+    box-shadow: inset 0 0 0 3px var(--color-surface);
+  }
+}
+
+.plan-opcion--con-meses {
+  display: block;
+}
+
+.plan-opcion__fila {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3); /* 12 px */
+  cursor: pointer;
+}
+
+// Pastillas cortas de mes («Dic 26», «Ene 27»…): el rango de 12 meses cabe en tres filas sin repetirse
+.plan-meses {
+  display: flex;
+  flex-wrap: wrap;
+
+  &[hidden] {
+    display: none;
+  }
+  gap: var(--space-2); /* 8 px */
+  margin-block-start: var(--space-3); /* 12 px */
+}
+
+.plan-mes {
+  padding: var(--space-field-block) var(--space-3); /* 6 px / 12 px */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-body-sm); /* 14 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-body-sm); /* 20 px */
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--color-secondary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.plan-mes--seleccionado {
+  border-color: var(--color-secondary);
+  background-color: var(--color-secondary);
+  color: var(--color-on-secondary);
+}
+
+.plan-opcion__titulo {
+  display: block;
+  font-size: var(--font-size-title-2); /* 20 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-title-2); /* 28 px */
+}
+
+.plan-opcion__desc {
+  display: block;
+  margin-block-start: var(--space-px-1); /* 1 px */
+  font-size: var(--font-size-body-sm); /* 14 px */
+  line-height: var(--font-line-body-sm); /* 20 px */
+  color: var(--color-on-surface-variant);
+}
+
+// Porcentaje del colchón · deslizador de 0 a 15 % (el máximo deja el 85 % libre para la semana)
+.porcentaje {
+  margin-block-start: var(--space-4); /* 16 px */
+}
+
+.porcentaje__cabecera {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3); /* 12 px */
+}
+
+.porcentaje__etiqueta {
+  font-size: var(--font-size-title-2); /* 20 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-title-2); /* 28 px */
+  color: var(--color-on-surface);
+}
+
+.porcentaje__valor {
+  font-size: var(--font-size-number); /* 32 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-number); /* 40 px */
+  color: var(--color-valor-destacado);
+}
+
+.porcentaje__slider {
+  inline-size: 100%;
+  block-size: 0.5rem; /* 8 px */
+  margin-block: var(--space-3) var(--space-2); /* 12 px / 8 px */
+  appearance: none;
+  border-radius: var(--radius-full);
+  background: linear-gradient(to right, var(--color-secondary) 0 var(--valor, 40%), var(--color-surface-variant) var(--valor, 40%) 100%);
+  cursor: pointer;
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    inline-size: 1.75rem; /* 28 px */
+    block-size: 1.75rem;
+    border: 2px solid var(--color-secondary);
+    border-radius: var(--radius-full);
+    background-color: var(--color-surface);
+    cursor: grab;
+  }
+
+  &::-moz-range-thumb {
+    inline-size: 1.5rem; /* 24 px */
+    block-size: 1.5rem;
+    border: 2px solid var(--color-secondary);
+    border-radius: var(--radius-full);
+    background-color: var(--color-surface);
+    cursor: grab;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.porcentaje__escala {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-size-body-sm); /* 14 px */
+  line-height: var(--font-line-body-sm); /* 20 px */
+  color: var(--color-on-surface-variant);
+}
+
+.porcentaje__apartado {
+  margin-block-start: var(--space-3); /* 12 px */
+  margin-block-end: 0;
+  font-size: var(--font-size-body); /* 16 px */
+  line-height: var(--font-line-body); /* 24 px */
+  color: var(--color-on-surface-variant);
+
+  strong {
+    color: var(--color-on-surface);
+  }
+}

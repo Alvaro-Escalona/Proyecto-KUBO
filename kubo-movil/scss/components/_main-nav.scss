@@ -1,0 +1,90 @@
+// Navegación principal inferior · barra fija (Figma 966:8180: 412 × 62, borde superior 1 px)
+.main-nav {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 40; /* por encima de las tarjetas al hacer scroll (el contenedor principal crea su propio contexto) */
+  background-color: var(--color-surface);
+  border-block-start: 1px solid var(--color-on-surface);
+}
+
+// En el catálogo (componentes.html) la barra se enseña en estático, sin fijar
+.main-nav--ejemplo {
+  position: static;
+}
+
+// Hueco para que el contenido no quede tapado por la barra fija (62 px)
+body:has(.main-nav) {
+  padding-block-end: 3.875rem; /* 62 px */
+}
+
+// Fila de ítems: 5 marcos de 44 px repartidos con 16 px a los bordes (16 + 5×44 + 4×40 + 16 = 412)
+.main-nav__list {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2); /* 8 px mínimo si la fila se parte */
+  margin: 0;
+  padding-block: 0.53125rem; /* 8,5 px arriba y abajo: 1 + 8,5 + 44 + 8,5 = 62 */
+  padding-inline: var(--space-4); /* 16 px */
+  list-style: none;
+}
+
+// Ítem: icono 24 + gap 8 + texto recortado a caja de 8 (44 px en total, más 4 px de colchón abajo)
+.main-nav__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2); /* 8 px entre icono y texto */
+  inline-size: 2.75rem; /* 44 px: el texto largo (Registro, Revisión) desborda centrado, como en Figma */
+  padding-block-end: var(--space-1); /* 4 px */
+  color: var(--color-on-surface);
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+// Icono: SVG en línea en el HTML (tramo currentColor, el color del enlace):
+// #1a1a1a en claro y blanco en oscuro, igual que la etiqueta. La versión anterior
+// usaba mask-image con un SVG externo, que no se pintaba en todos los navegadores.
+// Las clases --inicio/--kubos/…/--*-relleno se quedan en el HTML como marca de
+// qué icono es (relleno = página actual); el dibujo ya va en el propio SVG
+.main-nav__icon {
+  display: block;
+  flex-shrink: 0;
+  inline-size: 1.5rem; /* 24 px */
+  block-size: 1.5rem;
+}
+
+// Variante con botón · en el resto de páginas (no en Inicio ni en Registro) el ítem central
+// es un botón dorado de 86 × 62 que sobresale 14,5 px por encima de la barra (mockup KUBOS, Frame 93)
+.main-nav__item--registro {
+  position: relative;
+  inline-size: 5.375rem; /* 86 px: el hueco central es más ancho, los ítems se reparten igual */
+}
+
+.main-nav__link--registro {
+  position: absolute;
+  top: -1.5rem; /* -24 px desde el marco del ítem: el botón sube 14,5 px sobre el borde de la barra */
+  inset-inline-start: 0;
+  inline-size: 5.375rem; /* 86 px */
+  padding-block-start: var(--space-nav-item-block); /* 9 px */
+  padding-block-end: calc(var(--space-1) + var(--space-nav-item-block)); /* 13 px: 9 del botón + 4 del ítem (total 62) */
+  padding-inline: var(--space-nav-item-inline); /* 21 px */
+  border-radius: var(--radius-lg); /* 16 px */
+  background-color: var(--color-secondary);
+  color: var(--color-on-secondary);
+
+  &:hover {
+    background-color: var(--color-gold-600);
+  }
+}
+
+// Etiqueta: Abhaya 14 px regular; la caja de texto mide 8 px en Figma (texto recortado)
+.main-nav__text {
+  font-size: var(--font-size-body-sm); /* 14 px */
+  line-height: 0.5rem; /* 8 px: alto de la caja de texto en Figma */
+  white-space: nowrap;
+}

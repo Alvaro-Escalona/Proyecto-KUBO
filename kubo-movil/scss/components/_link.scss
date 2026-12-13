@@ -1,0 +1,19 @@
+// Enlace · átomo "Ver todo" de Figma (874:830): Regular 14/20, sin subrayado.
+// Estados de Figma: Predeterminada (on-background) y Variante2 = variable "color/Color"
+// de la colección Semánticos: Claro → cyan/500, Oscuro → gold/500 (= color/secondary).
+.link {
+  --link-color: var(--color-on-background);
+  --link-color-hover: light-dark(var(--color-cyan-500), var(--color-secondary));
+
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-body-sm); /* 14 px */
+  font-weight: var(--font-weight-regular);
+  line-height: var(--font-line-body-sm); /* 20 px */
+  color: var(--link-color);
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--link-color-hover);
+  }
+}

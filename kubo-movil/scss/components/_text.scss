@@ -1,0 +1,87 @@
+// Texto base: fuente de interfaz y cuerpo normal
+.text {
+  margin: 0;
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-body);
+  line-height: var(--font-line-body);
+  font-weight: var(--font-weight-regular);
+}
+
+// Marca KUBO de las pantallas de acceso: Abhaya negrita 128 px en caja de 99 px (centrada)
+.text--marca {
+  font-size: var(--font-size-128); /* 128 px */
+  line-height: 6.1875rem; /* 99 px: alto de la caja en el mockup */
+  font-weight: var(--font-weight-bold);
+}
+
+// Título de pantalla de acceso: Abhaya negrita 40 px en caja de 55 px (centrada)
+.text--titulo {
+  font-size: var(--font-size-40); /* 40 px */
+  line-height: 3.4375rem; /* 55 px: alto de la caja en el mockup */
+  font-weight: var(--font-weight-bold);
+}
+
+// Pregunta de pantalla: Abhaya regular 32/40 («¿En que Kubo va?» en Registro)
+.text--pregunta {
+  font-size: var(--font-size-number); /* 32 px */
+  line-height: var(--font-line-number); /* 40 px */
+  font-weight: var(--font-weight-regular);
+}
+
+// Cifra del ritmo semanal: Young Serif 64 px dorada en caja recortada de 48 px (Mi mes)
+.text--ritmo-cifra {
+  font-family: var(--font-family-number);
+  font-size: var(--font-size-64); /* 64 px */
+  line-height: 3rem; /* 48 px: alto de la caja en el mockup */
+  font-weight: var(--font-weight-regular);
+  color: var(--color-secondary);
+}
+
+// Cifra grande: Young Serif, 96 px, dorada (color/secondary en las dos cifras de Figma)
+.text--display {
+  font-family: var(--font-family-number);
+  font-size: var(--font-size-number-lg);
+  line-height: var(--font-line-number-lg);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-secondary);
+}
+
+// Titular de bienvenida: 28 px en negrita
+.text--heading-1 {
+  font-size: var(--font-size-title-1);
+  line-height: var(--font-line-title-1);
+  font-weight: var(--font-weight-bold);
+}
+
+// Título de sección: 20 px en negrita
+.text--heading-2 {
+  font-size: var(--font-size-title-2);
+  line-height: var(--font-line-title-2);
+  font-weight: var(--font-weight-bold);
+}
+
+// Cuerpo: 16 px
+.text--body {
+  font-size: var(--font-size-body);
+  line-height: var(--font-line-body);
+}
+
+// Texto principal: 14 px en negrita (estilo KUBO/Texto principal, 14/24)
+.text--principal {
+  font-size: var(--font-size-body-sm); /* 14 px */
+  line-height: var(--font-line-body); /* 24 px */
+  font-weight: var(--font-weight-bold);
+}
+
+// Título de semana del historial: 14 px negrita en caja recortada de 19 px
+.text--semana {
+  font-size: var(--font-size-body-sm); /* 14 px */
+  line-height: 1.1875rem; /* 19 px */
+  font-weight: var(--font-weight-bold);
+}
+
+// Texto pequeño: 14 px
+.text--caption {
+  font-size: var(--font-size-meta);
+  line-height: var(--font-line-meta);
+}

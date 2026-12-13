@@ -1,0 +1,26 @@
+// Fuentes propias con @font-face · WOFF2 auto-alojado en /fonts
+// Solo los pesos que se usan: Abhaya Libre 400/700 y Young Serif 400 (subset latin: español y €).
+// font-display: swap muestra el texto con la fuente de reserva mientras se descarga.
+@font-face {
+  font-family: "Abhaya Libre";
+  src: url("../fonts/abhaya-libre-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Abhaya Libre";
+  src: url("../fonts/abhaya-libre-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Young Serif";
+  src: url("../fonts/young-serif-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

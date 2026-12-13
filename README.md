@@ -17,6 +17,7 @@ El proyecto pertenece al módulo de Interfaces de 2.º DAW. Se diseña a partir 
 | Documento | Qué contiene |
 |---|---|
 | [**ORBITA2.md**](ORBITA2.md) | Resumen de la entrega de la Órbita 2: enlaces, dónde está cada cosa en Figma, lista de comprobación, decisiones, uso de IA y pendientes |
+| [**ORBITA3.md**](ORBITA3.md) | Resumen de la Órbita 3 (CSS terminado en `kubo-movil/`): decisiones Sass/ITCSS/BEM, tokens, modo oscuro, responsive y pendientes (JS de DWEC) |
 | [CHANGELOG.md](CHANGELOG.md) | Registro de cada uso de IA |
 | [Brief.md](Brief.md) | Enunciado del proyecto |
 

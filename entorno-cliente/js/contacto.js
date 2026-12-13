@@ -122,9 +122,9 @@ function leerRecordatorio() {
 }
 
 // guardar el nombre y el correo del último envío
-function guardarRecordatorio(nombre, email) {
+function guardarRecordatorio(nombre, email, telefono) {
     try {
-        localStorage.setItem(CLAVE_RECORDATORIO, JSON.stringify({ nombre: nombre, email: email }));
+        localStorage.setItem(CLAVE_RECORDATORIO, JSON.stringify({ nombre: nombre, email: email, telefono: telefono }));
     } catch (error) {
         console.error('No se pudo guardar el recordatorio.', error);
     }
@@ -137,14 +137,21 @@ function recordarUltimoEnvio() {
         return;
     }
 
+    let rellenados = 'el nombre y el correo';
     if (campoContacto('nombre').value === '' && ultimo.nombre) {
         campoContacto('nombre').value = ultimo.nombre;
     }
     if (campoContacto('email').value === '' && ultimo.email) {
         campoContacto('email').value = ultimo.email;
     }
+    if (campoContacto('telefono').value === '' && ultimo.telefono) {
+        campoContacto('telefono').value = ultimo.telefono;
+        rellenados = 'el nombre, el correo y el teléfono';
+    }
+
 
     document.querySelector('#recordatorio-nombre').textContent = ultimo.nombre || 'de nuevo';
+    document.querySelector('#recordatorio-campos').textContent = rellenados;
     document.querySelector('#recordatorio').hidden = false;
 }
 
@@ -159,8 +166,10 @@ function olvidarRecordatorio() {
     document.querySelector('#recordatorio').hidden = true;
     campoContacto('nombre').value = '';
     campoContacto('email').value = '';
+    campoContacto('telefono').value = '';
     quitarErrorContacto(campoContacto('nombre'));
     quitarErrorContacto(campoContacto('email'));
+    quitarErrorContacto(campoContacto('telefono'));
     anunciarContacto('Hemos borrado tus datos guardados.');
     campoContacto('nombre').focus();
 }
@@ -306,7 +315,7 @@ async function enviarFormularioContacto(evento) {
 
     try {
         await crear(COLECCION_MENSAJES, datos);
-        guardarRecordatorio(datos.nombre, datos.email);
+        guardarRecordatorio(datos.nombre, datos.email, datos.telefono);
 
         // vaciamos el formulario entero (la próxima vez lo rellena el localStorage)
         campoContacto('nombre').value = '';

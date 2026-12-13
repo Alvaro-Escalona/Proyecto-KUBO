@@ -10,38 +10,200 @@
 </head>
 <body>
   <a class="u-skip-link" href="#main">Saltar al contenido</a>
-  <header class="site-header">
-    <a class="site-header__brand" href="index.html">Revisión</a>
+
+  <header class="header">
+    <button class="header__perfil" type="button" id="abrir-sidebar" aria-haspopup="dialog" aria-expanded="false" aria-controls="sidebar" aria-label="Mi perfil">
+      <img class="header__avatar" src="img/avatar.png" alt="" width="33" height="33">
+    </button>
+    <button class="header__menu" type="button" id="abrir-menu-nav" aria-expanded="false" aria-controls="menu-nav"><span class="header__menu-icono" aria-hidden="true"></span>Menú</button>
+    <div class="header__datos">
+      <p class="header__semana">REVISIÓN</p>
+      <span class="header__punto" aria-hidden="true">·</span>
+      <p class="header__fecha">NOV</p>
+      <p class="header__fecha-web u-desktop-only">Miércoles 10 de septiembre · Nombre</p>
+    </div>
+    <nav class="menu-nav" id="menu-nav" aria-label="Principal">
+      <ul class="menu-nav__lista">
+      <li><a class="menu-nav__enlace" href="index.html">Inicio</a></li>
+      <li><a class="menu-nav__enlace" href="kubos.html">Kubos</a></li>
+      <li><a class="menu-nav__enlace" href="registrar-gasto.html">Registro</a></li>
+      <li><a class="menu-nav__enlace" href="revision.html" aria-current="page">Revisión</a></li>
+      <li><a class="menu-nav__enlace" href="mi-mes.html">Mi mes</a></li>
+      </ul>
+    </nav>
   </header>
-  <nav class="main-nav" aria-label="Principal">
+
+  <div class="sidebar-fondo" id="sidebar-fondo"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Menú de usuario">
+    <img class="sidebar__avatar" src="img/avatar.png" alt="" width="33" height="33">
+    <p class="sidebar__marca u-desktop-only">KUBO</p>
+    <p class="sidebar__presupuesto u-desktop-only">PRESUPUESTO · SEPTIEMBRE</p>
+    <nav class="sidebar__primaria u-desktop-only" aria-label="Principal">
+      <ul class="sidebar__primaria-lista">
+        <li><a class="sidebar__primaria-enlace" href="index.html">Inicio</a></li>
+        <li><a class="sidebar__primaria-enlace" href="kubos.html">Kubos</a></li>
+        <li><a class="sidebar__primaria-enlace" href="registrar-gasto.html">Registro</a></li>
+        <li><a class="sidebar__primaria-enlace" href="revision.html" aria-current="page">Revisión</a></li>
+        <li><a class="sidebar__primaria-enlace" href="mi-mes.html">Mi mes</a></li>
+      </ul>
+    </nav>
+    <nav class="sidebar__nav" aria-label="Cuenta">
+      <ul class="sidebar__lista">
+        <li class="sidebar__item--usuario"><a class="sidebar__enlace" href="registrarse.html">Usuario</a></li>
+        <li class="sidebar__item--ajustes"><a class="sidebar__enlace" href="#">Ajustes</a></li>
+        <li class="sidebar__modo"><span id="modo-etiqueta">Cambiar modo</span><button class="interruptor" id="interruptor-modo" type="button" role="switch" aria-checked="false" aria-labelledby="modo-etiqueta"><span class="interruptor__bola" aria-hidden="true"></span></button></li>
+      </ul>
+    </nav>
+        <article class="sidebar__ahorro u-desktop-only" aria-label="Colchón de imprevistos">
+      <p class="sidebar__ahorro-titulo">Colchón de imprevistos</p>
+      <p class="sidebar__ahorro-texto"><strong>70 €</strong> intacto este mes<br>Objetivo: 300 €</p>
+    </article>
+    <a class="sidebar__cerrar" href="registrar.html">Cerrar sesión</a>
+  </aside>
+
+
+  <nav class="main-nav main-nav--con-boton" aria-label="Principal">
     <ul class="main-nav__list" role="list">
-      <li><a class="main-nav__link" href="index.html" aria-current="page">Inicio</a></li>
-      <li><a class="main-nav__link" href="kubos.html">Kubos</a></li>
-      <li><a class="main-nav__link" href="registrar-gasto.html">Registro</a></li>
-      <li><a class="main-nav__link" href="revision.html">Revisión</a></li>
-      <li><a class="main-nav__link" href="mi-mes.html">Mi mes</a></li>
+      <li><a class="main-nav__link" href="index.html"><svg class="main-nav__icon main-nav__icon--inicio" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><path d="M11.891 4.28974C11.7951 4.19521 11.6801 4.12074 11.5533 4.07095C11.4264 4.02116 11.2903 3.9971 11.1534 4.00028C11.0165 4.00345 10.8818 4.03379 10.7575 4.0894C10.6333 4.14502 10.5221 4.22473 10.431 4.3236L4.254 11.0177C4.0904 11.195 3.99999 11.4244 4 11.6621V19.0325C4 19.2891 4.10536 19.5352 4.29289 19.7166C4.48043 19.8981 4.73478 20 5 20H8C8.26522 20 8.51957 19.8981 8.70711 19.7166C8.89464 19.5352 9 19.2891 9 19.0325V15.6463C9 15.3897 9.10536 15.1436 9.29289 14.9621C9.48043 14.7807 9.73478 14.6788 10 14.6788H13C13.2652 14.6788 13.5196 14.7807 13.7071 14.9621C13.8946 15.1436 14 15.3897 14 15.6463V19.0325C14 19.2891 14.1054 19.5352 14.2929 19.7166C14.4804 19.8981 14.7348 20 15 20H18C18.2652 20 18.5196 19.8981 18.7071 19.7166C18.8946 19.5352 19 19.2891 19 19.0325V11.6882C18.9997 11.4348 18.8966 11.1916 18.713 11.011L11.891 4.28974Z" stroke="currentColor"/></svg><span class="main-nav__text">Inicio</span></a></li>
+      <li><a class="main-nav__link" href="kubos.html"><svg class="main-nav__icon main-nav__icon--kubos" aria-hidden="true" focusable="false" viewBox="0 0 22.4997 21.4997" fill="none"><path d="M21.7497 17.9497C21.7497 19.4962 20.6302 20.7497 19.2497 20.7497C17.8692 20.7497 16.7497 19.4962 16.7497 17.9497C16.7497 16.5232 17.9032 15.0971 18.6427 14.3286C18.9797 13.9787 19.5197 13.9787 19.8567 14.3286C20.5967 15.0971 21.7497 16.5237 21.7497 17.9497ZM1.55868 3.14915C1.83068 2.75915 2.33068 2.65915 2.78868 2.78615C4.22918 3.18615 7.58018 4.14415 10.7537 5.24965C11.4717 5.49965 11.9187 6.24465 11.7212 6.97915C11.5237 7.71315 10.7632 8.13565 10.0162 7.99415C6.71368 7.36965 3.33118 6.52915 1.88268 6.15715C1.42268 6.03915 1.03968 5.70265 0.999679 5.22965C0.96821 4.86361 1.00001 4.49489 1.09368 4.13965C1.19066 3.78523 1.34796 3.45017 1.55868 3.14915Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M3.99768 6.68315C3.09015 7.80656 2.20037 8.9442 1.32868 10.0956C0.570179 11.0981 0.543679 12.4712 1.33018 13.4527C2.02635 14.3227 2.76893 15.1546 3.55468 15.9446C4.34494 16.7302 5.17698 17.4727 6.04718 18.1687C7.02868 18.9552 8.40168 18.9287 9.40468 18.1702C12.5113 15.8143 15.5209 13.3333 18.4262 10.7331C18.5257 10.6436 18.6058 10.5347 18.6616 10.4131C18.7173 10.2914 18.7476 10.1596 18.7505 10.0259C18.7534 9.89206 18.7289 9.75909 18.6784 9.63514C18.628 9.51119 18.5527 9.39889 18.4572 9.30515L10.1937 1.04265C10.0998 0.947402 9.98745 0.872335 9.86352 0.822052C9.73959 0.771768 9.6067 0.747329 9.47299 0.750231C9.33929 0.753134 9.20758 0.783318 9.08595 0.838932C8.96433 0.894546 8.85534 0.974418 8.76568 1.07365C7.95249 1.98032 7.15175 2.89807 6.36368 3.82665" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg><span class="main-nav__text">Kubos</span></a></li>
+      <li class="main-nav__item--registro"><a class="main-nav__link main-nav__link--registro" href="registrar-gasto.html"><svg class="main-nav__icon main-nav__icon--registro" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><path d="M12 20V12M12 12V4M12 12H20M12 12H4" stroke-width="2" stroke-linecap="round" stroke="currentColor"/></svg><span class="main-nav__text">Registro</span></a></li>
+      <li><a class="main-nav__link" href="revision.html" aria-current="page"><svg class="main-nav__icon main-nav__icon--revision-relleno" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><path d="M3 9.68571V4.02857C3 3.75578 3.10837 3.49416 3.30126 3.30126C3.49416 3.10837 3.75578 3 4.02857 3H9.68571C9.95851 3 10.2201 3.10837 10.413 3.30126C10.6059 3.49416 10.7143 3.75578 10.7143 4.02857V9.68571C10.7143 9.95851 10.6059 10.2201 10.413 10.413C10.2201 10.6059 9.95851 10.7143 9.68571 10.7143H4.02857C3.75578 10.7143 3.49416 10.6059 3.30126 10.413C3.10837 10.2201 3 9.95851 3 9.68571ZM13.2857 9.68571V4.02857C13.2857 3.75578 13.3941 3.49416 13.587 3.30126C13.7799 3.10837 14.0415 3 14.3143 3H19.9714C20.2442 3 20.5058 3.10837 20.6987 3.30126C20.8916 3.49416 21 3.75578 21 4.02857V9.68571C21 9.95851 20.8916 10.2201 20.6987 10.413C20.5058 10.6059 20.2442 10.7143 19.9714 10.7143H14.3143C14.0415 10.7143 13.7799 10.6059 13.587 10.413C13.3941 10.2201 13.2857 9.95851 13.2857 9.68571ZM13.2857 19.9714V14.3143C13.2857 14.0415 13.3941 13.7799 13.587 13.587C13.7799 13.3941 14.0415 13.2857 14.3143 13.2857H19.9714C20.2442 13.2857 20.5058 13.3941 20.6987 13.587C20.8916 13.7799 21 14.0415 21 14.3143V19.9714C21 20.2442 20.8916 20.5058 20.6987 20.6987C20.5058 20.8916 20.2442 21 19.9714 21H14.3143C14.0415 21 13.7799 20.8916 13.587 20.6987C13.3941 20.5058 13.2857 20.2442 13.2857 19.9714ZM3 19.9714V14.3143C3 14.0415 3.10837 13.7799 3.30126 13.587C3.49416 13.3941 3.75578 13.2857 4.02857 13.2857H9.68571C9.95851 13.2857 10.2201 13.3941 10.413 13.587C10.6059 13.7799 10.7143 14.0415 10.7143 14.3143V19.9714C10.7143 20.2442 10.6059 20.5058 10.413 20.6987C10.2201 20.8916 9.95851 21 9.68571 21H4.02857C3.75578 21 3.49416 20.8916 3.30126 20.6987C3.10837 20.5058 3 20.2442 3 19.9714Z" fill="currentColor"/></svg><span class="main-nav__text">Revisión</span></a></li>
+      <li><a class="main-nav__link" href="mi-mes.html"><svg class="main-nav__icon main-nav__icon--mimes" aria-hidden="true" focusable="false" viewBox="0 0 19 19" fill="none"><path d="M18.5 7.86364C18.5 5.91068 17.7242 4.03771 16.3432 2.65676C14.9623 1.27581 13.0893 0.5 11.1364 0.5V7.86364H18.5Z" stroke="currentColor"/>
+<path d="M7.86364 3.77273C6.40725 3.77273 4.98357 4.2046 3.77262 5.01372C2.56168 5.82285 1.61786 6.97289 1.06053 8.31842C0.503191 9.66395 0.357366 11.1445 0.641494 12.5729C0.925621 14.0013 1.62694 15.3134 2.65676 16.3432C3.68658 17.3731 4.99866 18.0744 6.42706 18.3585C7.85547 18.6426 9.33605 18.4968 10.6816 17.9395C12.0271 17.3821 13.1772 16.4383 13.9863 15.2274C14.7954 14.0164 15.2273 12.5928 15.2273 11.1364H7.86364V3.77273Z" stroke="currentColor"/></svg><span class="main-nav__text">Mi mes</span></a></li>
     </ul>
   </nav>
-  <main id="main" class="o-container o-stack">
-    <h1>Revisión</h1>
-    <section class="section" aria-labelledby="gasto-title">
-      <h2 id="gasto-title" class="text text--heading-2">GASTO QUE HAYA VARIADO · MES</h2>
-      <p class="text text--body">80 € (previsto 60 €)</p>
-      <p class="text text--caption">20 € más de lo esperado</p>
-    </section>
+
+  <main id="main" class="o-container o-stack o-stack--kubos pagina--revision">
+        <div class="pagina-cabecera u-desktop-only">
+      <div>
+        <h1 class="pagina-titulo">Un gasto ha variado</h1>
+        <p class="pagina-subtitulo">Revisa el ajuste de este mes y elige de dónde sale la diferencia.</p>
+      </div>
+    </div>
+    <article class="card card--informe u-movil-only" aria-labelledby="informe-title">
+      <div>
+        <p id="informe-title" class="card__informe-titulo">GASTO QUE HAYA VARIADO · MES</p>
+        <p class="card__informe-cifra" id="informe-cifra">80 € <span class="card__informe-previsto" id="informe-previsto">(previsto 60 €)</span></p>
+      </div>
+      <p class="mensaje-ritmo mensaje-ritmo--error"><span class="mensaje-ritmo__texto">20 € más de lo esperado</span></p>
+    </article>
+    <div class="revision-cifras u-desktop-only">
+      <article class="card card--revision-cifra"><p class="card--revision-cifra__titulo">PREVISTO</p><p class="card--revision-cifra__valor" id="cifra-previsto">55 €</p></article>
+      <article class="card card--revision-cifra"><p class="card--revision-cifra__titulo">REAL</p><p class="card--revision-cifra__valor" id="cifra-real">78 €</p></article>
+      <article class="card card--revision-cifra card--revision-cifra--diferencia"><p class="card--revision-cifra__titulo">DIFERENCIA</p><p class="card--revision-cifra__valor" id="cifra-diferencia">+23 €</p></article>
+    </div>
     <section class="section" aria-labelledby="restar-title">
       <h2 id="restar-title" class="text text--heading-2">¿De donde restamos esos 20 €?</h2>
-      <ul class="o-stack" role="list">
-        <li><article class="card card--option"><h3 class="card__title">Colchón de imprevistos</h3><p class="card__meta">Quedan 40 € de colchón y tu semana no cambia</p><span class="badge">RECOMENDADO</span></article></li>
-        <li><article class="card card--option"><h3 class="card__title">Gastos flexibles</h3><p class="card__meta">Bajaría tu semana a 105 €</p></article></li>
-        <li><article class="card card--option"><h3 class="card__title">Recortar de algún Kubo</h3><p class="card__meta">Ocio pasaría de 200 € a 180 € este mes</p></article></li>
-        <li><article class="card card--option"><h3 class="card__title">Recortar de ahorro</h3><p class="card__meta">Ahorro pasaría de 200 a 180 € este mes</p></article></li>
+      <ul class="o-grid o-grid--filas opciones-lista o-grid--opciones-web" role="list">
+        <li><button class="card card--opcion card--recomendado" type="button">
+          <span class="card__opcion-fila">
+            <span class="card__opcion-textos">
+              <span class="card__opcion-titulo" id="opcion-colchon-titulo">Colchón de imprevistos</span>
+              <span class="card__opcion-desc" id="opcion-colchon-desc">Quedan 40 € de colchón y tu semana no cambia</span>
+            </span>
+            <span class="card__opcion-etiqueta">RECOMENDADO</span>
+          </span>
+        </button></li>
+        <li><button class="card card--opcion" type="button">
+          <span class="card__opcion-fila">
+            <span class="card__opcion-textos">
+              <span class="card__opcion-titulo" id="opcion-flexibles-titulo">Gastos flexibles</span>
+              <span class="card__opcion-desc" id="opcion-flexibles-desc">Bajaría tu semana a 105 €</span>
+            </span>
+          </span>
+        </button></li>
+        <li><button class="card card--opcion" type="button" aria-expanded="false" aria-controls="panel-kubos">
+          <span class="card__opcion-fila">
+            <span class="card__opcion-textos">
+              <span class="card__opcion-titulo" id="opcion-kubo-titulo">Recortar de algún Kubo</span>
+              <span class="card__opcion-desc" id="opcion-kubo-desc">Ocio pasaría de 200 € a 180 € este mes</span>
+            </span>
+          </span>
+        </button></li>
+        <li class="revision-opcion-ahorro"><button class="card card--opcion" type="button">
+          <span class="card__opcion-fila">
+            <span class="card__opcion-textos">
+              <span class="card__opcion-titulo" id="opcion-ahorro-titulo">Recortar de ahorro</span>
+              <span class="card__opcion-desc" id="opcion-ahorro-desc">Ahorro pasaría de 200 a 180 € este mes</span>
+            </span>
+          </span>
+        </button></li>
       </ul>
+      <div class="revision-kubos" id="panel-kubos" hidden>
+        <p class="text text--body revision-kubos__titulo" id="revision-kubos-titulo">Elige de qué Kubo restar los 20 €:</p>
+        <ul class="revision-kubos__lista" id="lista-kubos-revision" role="list"></ul>
+      </div>
     </section>
-    <section class="section" aria-labelledby="aprende-title">
-      <h2 id="aprende-title" class="text text--heading-2">Aprende para octubre:</h2>
-      <p class="text text--body">¿subimos la previsión de la luz a 80 €? así para el mes que viene ya lo tengo en cuenta</p>
-    </section>
+    <article class="card card--aprende" aria-labelledby="aprende-title">
+      <div>
+        <h2 id="aprende-title" class="text text--principal card__aprende-titulo">Aprende para octubre:</h2>
+        <p class="text text--body" id="aprende-texto">¿subimos la previsión de la luz a 80 €? asi para el mes que viene ya lo tengo en cuenta</p>
+      </div>
+      <label class="choice"><input class="choice__control choice__control--sm" type="checkbox" name="aprende-octubre" aria-label="Aplicar la previsión de la luz para el mes que viene"></label>
+      <a class="button revision-aplicar u-desktop-only" href="mi-mes.html">Aplicar este ajuste</a>
+      <button class="revision-ahora-no" type="button" id="aprende-ahora-no">Ahora no</button>
+    </article>
   </main>
+  <script>
+    var botonSidebar = document.getElementById('abrir-sidebar');
+    var sidebar = document.getElementById('sidebar');
+    var fondoSidebar = document.getElementById('sidebar-fondo');
+    var interruptorModo = document.getElementById('interruptor-modo');
+
+    function abrirSidebar() {
+      sidebar.classList.add('sidebar--abierta');
+      fondoSidebar.classList.add('sidebar-fondo--visible');
+      botonSidebar.setAttribute('aria-expanded', 'true');
+    }
+
+    function cerrarSidebar() {
+      sidebar.classList.remove('sidebar--abierta');
+      fondoSidebar.classList.remove('sidebar-fondo--visible');
+      botonSidebar.setAttribute('aria-expanded', 'false');
+    }
+
+    botonSidebar.addEventListener('click', abrirSidebar);
+    fondoSidebar.addEventListener('click', cerrarSidebar);
+
+    document.addEventListener('keydown', function (evento) {
+      if (evento.key === 'Escape') cerrarSidebar();
+    });
+
+    if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      interruptorModo.setAttribute('aria-checked', 'true');
+    }
+
+    interruptorModo.addEventListener('click', function () {
+      var oscuro = interruptorModo.getAttribute('aria-checked') !== 'true';
+      interruptorModo.setAttribute('aria-checked', String(oscuro));
+      document.documentElement.style.colorScheme = oscuro ? 'dark' : 'light';
+    });
+  </script>
+  <script>
+    var botonMenuNav = document.getElementById('abrir-menu-nav');
+    var menuNav = document.getElementById('menu-nav');
+    if (botonMenuNav && menuNav) {
+      function cerrarMenuNav() {
+        menuNav.classList.remove('menu-nav--abierta');
+        botonMenuNav.setAttribute('aria-expanded', 'false');
+      }
+      botonMenuNav.addEventListener('click', function () {
+        var abierta = menuNav.classList.toggle('menu-nav--abierta');
+        botonMenuNav.setAttribute('aria-expanded', String(abierta));
+      });
+      menuNav.addEventListener('click', function (evento) {
+        if (evento.target.closest('a')) cerrarMenuNav();
+      });
+      document.addEventListener('keydown', function (evento) {
+        if (evento.key === 'Escape' && menuNav.classList.contains('menu-nav--abierta')) {
+          cerrarMenuNav();
+          botonMenuNav.focus();
+        }
+      });
+    }
+  </script>
+  <script src="js/almacen.js"></script>
+  <script src="js/datos.js"></script>
 </body>
 </html>

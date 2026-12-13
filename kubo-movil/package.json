@@ -1,0 +1,15 @@
+{
+  "name": "kubo-movil",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Maquetación Órbita 3 de KUBO: HTML + Sass (ITCSS/BEM) compilado a css/main.css",
+  "scripts": {
+    "build": "sass --style=compressed --no-source-map scss/main.scss css/main.css",
+    "watch": "sass --style=compressed --no-source-map --watch scss/main.scss css/main.css",
+    "api": "json-server --watch db.json"
+  },
+  "devDependencies": {
+    "json-server": "^0.17.4",
+    "sass": "^1.108.2"
+  }
+}

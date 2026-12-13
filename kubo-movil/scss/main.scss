@@ -1,3 +1,4 @@
+@use "settings/fuentes";
 @use "settings/tokens-primitivos";
 @use "settings/generated";
 @use "settings/tokens-semanticos";
@@ -6,4 +7,18 @@
 @use "generic/reset";
 @use "elements/elements";
 @use "objects/objects";
+@use "components/back-link";
+@use "components/button";
+@use "components/card";
+@use "components/dialog";
+@use "components/form";
+@use "components/header";
+@use "components/keypad";
+@use "components/link";
+@use "components/main-nav";
+@use "components/mensaje-ritmo";
+@use "components/section";
+@use "components/sidebar";
+@use "components/text";
 @use "utilities/utilities";
+@use "components/desktop";

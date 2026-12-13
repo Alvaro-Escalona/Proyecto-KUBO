@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Componentes · KUBO</title>
+  <meta name="description" content="Catálogo de componentes de la interfaz de KUBO.">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <a class="u-skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="header">
+    <button class="header__perfil" type="button" aria-label="Mi perfil">
+      <img class="header__avatar" src="img/avatar.png" alt="" width="33" height="33">
+    </button>
+    <div class="header__datos">
+      <p class="header__semana">Semana 3/4</p>
+      <span class="header__punto" aria-hidden="true">·</span>
+      <p class="header__fecha">dd-dd mes</p>
+      <p class="header__fecha-web u-desktop-only">Miércoles 10 de septiembre · Nombre</p>
+    </div>
+  </header>
+
+  <main id="main" class="o-container o-stack o-stack--principal">
+    <h1 class="text text--heading-1">Componentes</h1>
+    <p class="text text--caption">Catálogo de los componentes de la Órbita 3. La cabecera de arriba es .header y la barra del fondo es .main-nav.</p>
+
+    <section class="section" aria-labelledby="botones-title">
+      <h2 id="botones-title" class="text text--heading-2">Botones</h2>
+      <p class="text text--caption">.button · CTA principal dorado, con icono .button__icon</p>
+      <a class="button" href="registrar-gasto.html"><img class="button__icon" src="img/icon-plus.svg" alt="" width="36" height="36"><span>Registrar gasto</span></a>
+      <p class="text text--caption">.button--secondary · botón de contorno</p>
+      <button class="button button--secondary" type="button">Cancelar</button>
+      <p class="text text--caption">.button--secondary .button--sm · botón de proveedor</p>
+      <button class="button button--secondary button--sm" type="button">Continuar con Google</button>
+      <p class="text text--caption">.button deshabilitado</p>
+      <button class="button" type="button" disabled>Registrar gasto</button>
+      <p class="text text--caption">.button--secondary deshabilitado</p>
+      <button class="button button--secondary" type="button" disabled>Cancelar</button>
+    </section>
+
+    <section class="section" aria-labelledby="campos-title">
+      <h2 id="campos-title" class="text text--heading-2">Campos</h2>
+      <p class="text text--caption">.field · campo en reposo, con el texto ya escrito</p>
+      <div class="field field--primero"><label class="field__label u-visually-hidden" for="ej-email">Correo electronico</label><input class="input" id="ej-email" name="ej-email" type="email" value="correo@ejemplo.com"></div>
+      <p class="text text--caption">.field--error · campo en error, con su mensaje</p>
+      <div>
+        <div class="field field--error"><label class="field__label u-visually-hidden" for="ej-email-error">Correo electronico</label><input class="input" id="ej-email-error" name="ej-email-error" type="email" placeholder="Correo electronico" aria-invalid="true" aria-describedby="ej-email-error-msg"></div>
+        <p class="field__error" id="ej-email-error-msg">Escribe un correo válido</p>
+      </div>
+      <p class="text text--caption">.choice · casilla sin marcar y marcada (con el foco se tabula hasta ellas)</p>
+      <label class="choice"><input class="choice__control" type="checkbox" name="ej-recordar"> Recuérdame</label>
+      <label class="choice"><input class="choice__control" type="checkbox" name="ej-acepto" checked> Acepto los términos</label>
+    </section>
+
+    <section class="section" aria-labelledby="registro-title">
+      <h2 id="registro-title" class="text text--heading-2">Registro de gasto</h2>
+      <p class="text text--caption">.selector-kubo · tarjetas radio para elegir kubo (la marcada lleva borde dorado; en escritorio icono y nombre en fila y los libres a la derecha)</p>
+      <fieldset class="selector-kubos">
+        <legend class="u-visually-hidden">Kubo</legend>
+        <label class="selector-kubo"><input class="selector-kubo__control u-visually-hidden" type="radio" name="ej-kubo" value="comida" checked><span class="selector-kubo__grupo"><img class="card__icon" src="img/categoria-comida.svg" alt="" width="32" height="32"><span class="selector-kubo__nombre">Comida</span></span><span class="selector-kubo__libres">75 € libres</span></label>
+        <label class="selector-kubo"><input class="selector-kubo__control u-visually-hidden" type="radio" name="ej-kubo" value="ocio"><span class="selector-kubo__grupo"><img class="card__icon" src="img/categoria-cine.svg" alt="" width="32" height="32"><span class="selector-kubo__nombre">Ocio</span></span><span class="selector-kubo__libres">150 € libres</span></label>
+        <label class="selector-kubo"><input class="selector-kubo__control u-visually-hidden" type="radio" name="ej-kubo" value="transporte"><span class="selector-kubo__grupo"><img class="card__icon" src="img/categoria-transporte.svg" alt="" width="32" height="32"><span class="selector-kubo__nombre">Transporte</span></span><span class="selector-kubo__libres">55 € libres</span></label>
+      </fieldset>
+      <p class="text text--caption">.importe · cifra en edición (entera en valor-destacado, resto en dorado)</p>
+      <div class="importe" aria-live="polite">
+        <p class="importe__cifra">25,<span class="importe__resto">95 €</span></p>
+        <p class="importe__concepto">Kubo seleccionado · concepto</p>
+      </div>
+      <p class="text text--caption">.campo · concepto opcional de 37 px (al foco, borde dorado)</p>
+      <div class="campo"><label class="u-visually-hidden" for="ej-concepto">Concepto (opcional)</label><input class="campo__entrada" id="ej-concepto" name="ej-concepto" type="text" placeholder="Concepto (opcional)"><span class="campo__icono" aria-hidden="true"></span></div>
+      <p class="text text--caption">.keypad · teclado numérico (hover con borde dorado, foco con contorno)</p>
+      <div class="keypad" role="group" aria-label="Teclado numérico de ejemplo">
+        <button class="keypad__key" type="button">1</button>
+        <button class="keypad__key" type="button">2</button>
+        <button class="keypad__key" type="button">3</button>
+        <button class="keypad__key" type="button">4</button>
+        <button class="keypad__key" type="button">5</button>
+        <button class="keypad__key" type="button">6</button>
+        <button class="keypad__key" type="button">7</button>
+        <button class="keypad__key" type="button">8</button>
+        <button class="keypad__key" type="button">9</button>
+        <button class="keypad__key" type="button">,</button>
+        <button class="keypad__key" type="button">0</button>
+        <button class="keypad__key" type="button" data-tecla="borrar" aria-label="Borrar último número"><svg class="keypad__icon-svg" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path fill="currentColor" d="M24.7926 5.8324C24.7922 5.75515 24.7615 5.68115 24.707 5.6264C24.6525 5.57164 24.5786 5.54053 24.5014 5.5398H9.7734L3.4258 13.9986L9.7706 22.4574H24.5C24.5772 22.4567 24.6511 22.4256 24.7056 22.3708C24.7601 22.3161 24.7908 22.242 24.7912 22.1648L24.7926 5.8324ZM26.5426 22.1648C26.5422 22.7062 26.3271 23.2253 25.9444 23.6082C25.5617 23.9912 25.0428 24.2067 24.5014 24.2074H9.3352C9.19946 24.2069 9.06567 24.175 8.94425 24.1143C8.82284 24.0536 8.71708 23.9657 8.6352 23.8574L1.6352 14.5236C1.52161 14.3721 1.4602 14.1879 1.4602 13.9986C1.4602 13.8093 1.52161 13.6251 1.6352 13.4736L8.6352 4.1398L8.701 4.0614C8.78304 3.97583 8.88148 3.90768 8.99044 3.86102C9.09941 3.81435 9.21666 3.79013 9.3352 3.7898H24.5014C25.0428 3.79054 25.5617 4.00603 25.9444 4.38897C26.3271 4.77191 26.5422 5.29102 26.5426 5.8324V22.1648Z"/><path fill="currentColor" d="M12.2164 9.8812C12.3807 9.7174 12.6032 9.62542 12.8352 9.62542C13.0672 9.62542 13.2897 9.7174 13.454 9.8812L20.454 16.8812C20.607 17.0476 20.6898 17.2666 20.6851 17.4925C20.6804 17.7185 20.5887 17.9339 20.4289 18.0938C20.2692 18.2537 20.0539 18.3457 19.828 18.3506C19.602 18.3555 19.3829 18.273 19.2164 18.1202L12.2164 11.1202C12.0522 10.9559 11.9599 10.733 11.9599 10.5007C11.9599 10.2684 12.0522 10.0455 12.2164 9.8812Z"/><path fill="currentColor" d="M19.2164 9.8812C19.3829 9.72842 19.602 9.64587 19.828 9.65079C20.0539 9.65572 20.2692 9.74773 20.4289 9.90763C20.5887 10.0675 20.6804 10.2829 20.6851 10.5089C20.6898 10.7348 20.607 10.9538 20.454 11.1202L13.454 18.1202C13.2875 18.273 13.0684 18.3555 12.8424 18.3506C12.6165 18.3457 12.4012 18.2537 12.2415 18.0938C12.0817 17.9339 11.99 17.7185 11.9853 17.4925C11.9806 17.2666 12.0634 17.0476 12.2164 16.8812L19.2164 9.8812Z"/></svg></button>
+      </div>
+      <p class="text text--caption">.button--registro · botón Guardar en Kubo (72 px)</p>
+      <button class="button button--registro" type="button"><img class="button__icon" src="img/icon-plus.svg" alt="" width="36" height="36">Guardar en Kubo</button>
+    </section>
+
+    <section class="section" aria-labelledby="saldo-title">
+      <h2 id="saldo-title" class="text text--heading-2">Tarjeta de saldo</h2>
+      <p class="text text--caption">.card--saldo · con el mensaje de ritmo dentro</p>
+      <section class="card card--saldo" aria-labelledby="saldo-ejemplo-title">
+        <div class="card--saldo__principal">
+          <h3 id="saldo-ejemplo-title" class="text text--heading-1">TE QUEDAN ESTA SEMANA</h3>
+          <p class="text text--display">92 €</p>
+        </div>
+        <p class="text text--heading-2">del lunes X al domingo XX</p>
+        <p class="mensaje-ritmo mensaje-ritmo--success"><span class="mensaje-ritmo__punto" aria-hidden="true"></span><span class="mensaje-ritmo__texto">Mensaje del ritmo semanal general</span></p>
+      </section>
+    </section>
+
+    <section class="section" aria-labelledby="ritmo-title">
+      <h2 id="ritmo-title" class="text text--heading-2">Mensaje de ritmo</h2>
+      <p class="text text--caption">.mensaje-ritmo--success · --warning · --error (siempre dentro de la tarjeta navy)</p>
+      <section class="card card--saldo" aria-label="Ejemplos de mensajes de ritmo">
+        <p class="mensaje-ritmo mensaje-ritmo--success"><span class="mensaje-ritmo__punto" aria-hidden="true"></span><span class="mensaje-ritmo__texto">En ritmo</span></p>
+        <p class="mensaje-ritmo mensaje-ritmo--warning"><span class="mensaje-ritmo__punto" aria-hidden="true"></span><span class="mensaje-ritmo__texto">Casi sin margen</span></p>
+        <p class="mensaje-ritmo mensaje-ritmo--error"><span class="mensaje-ritmo__punto" aria-hidden="true"></span><span class="mensaje-ritmo__texto">Te has pasado</span></p>
+      </section>
+    </section>
+
+    <section class="section" aria-labelledby="kubo-title">
+      <h2 id="kubo-title" class="text text--heading-2">Tarjeta de Kubo</h2>
+      <p class="text text--caption">.card--kubo · avance bajo (0–49 %, navy) y normal (50–100 %, dorado)</p>
+      <ul class="o-grid o-grid--filas" role="list">
+        <li><article class="card card--kubo">
+          <div class="card__row">
+            <div class="card__info">
+              <div class="card__heading">
+                <img class="card__icon" src="img/categoria-comida.svg" alt="" width="32" height="32">
+                <h3 class="card__title">Comida</h3>
+              </div>
+              <p class="card__meta">Mensaje del ritmo semanal</p>
+            </div>
+            <p class="card__amount">50 €<span class="card__amount-rest"> de 200 €</span></p>
+          </div>
+          <div class="card__bar" role="progressbar" aria-label="Progreso del kubo Comida" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
+            <span class="card__fill card__fill--bajo" style="--avance: 25%"></span>
+          </div>
+        </article></li>
+        <li><article class="card card--kubo">
+          <div class="card__row">
+            <div class="card__info">
+              <div class="card__heading">
+                <img class="card__icon" src="img/categoria-transporte.svg" alt="" width="32" height="32">
+                <h3 class="card__title">Transporte</h3>
+              </div>
+              <p class="card__meta">Mensaje del ritmo semanal</p>
+            </div>
+            <p class="card__amount">150 €<span class="card__amount-rest"> de 200 €</span></p>
+          </div>
+          <div class="card__bar" role="progressbar" aria-label="Progreso del kubo Transporte" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+            <span class="card__fill" style="--avance: 75%"></span>
+          </div>
+        </article></li>
+      </ul>
+      <p class="text text--caption">.card__bar · avance 0 %, 50 % y 100 % (bajo hasta 49 %, dorado desde 50 %)</p>
+      <div class="card__bar" role="progressbar" aria-label="Avance 0 %" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><span class="card__fill" style="--avance: 0%"></span></div>
+      <div class="card__bar" role="progressbar" aria-label="Avance 50 %" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"><span class="card__fill" style="--avance: 50%"></span></div>
+      <div class="card__bar" role="progressbar" aria-label="Avance 100 %" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><span class="card__fill" style="--avance: 100%"></span></div>
+    </section>
+
+    <section class="section" aria-labelledby="dato-title">
+      <h2 id="dato-title" class="text text--heading-2">Tarjetas de dato</h2>
+      <p class="text text--caption">.card--dato · .card--colchon y .card--ahorro</p>
+      <div class="o-cluster">
+        <article class="card card--dato card--colchon">
+          <p class="card__dato-titulo">COLCHÓN</p>
+          <p class="card__dato-valor">60 €</p>
+          <p class="card__dato-pie">Mensaje del ritmo mensual</p>
+        </article>
+        <article class="card card--dato card--ahorro">
+          <p class="card__dato-titulo">AHORRO DEL MES</p>
+          <p class="card__dato-valor">150 €</p>
+          <p class="card__dato-pie">de 200 €  ·  75%</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="texto-title">
+      <h2 id="texto-title" class="text text--heading-2">Textos y enlace</h2>
+      <p class="text text--caption">.text--heading-1 · titular 28 px en negrita</p>
+      <p class="text text--heading-1">TE QUEDAN ESTA SEMANA</p>
+      <p class="text text--caption">.text--heading-2 · título 20 px en negrita</p>
+      <p class="text text--heading-2">del lunes X al domingo XX</p>
+      <p class="text text--caption">.text--display · cifra Young Serif 96 px</p>
+      <p class="text text--display">92 €</p>
+      <p class="text text--caption">.text--principal · texto 14 px en negrita</p>
+      <p class="text text--principal">TUS KUBOS</p>
+      <p class="text text--caption">.text--body · cuerpo 16 px</p>
+      <p class="text text--body">Una forma más tranquila de organizar tu dinero.</p>
+      <p class="text text--caption">.text--caption · texto pequeño 14 px</p>
+      <p class="text text--caption">o continúa con tu cuenta</p>
+      <p class="text text--caption">.link · enlace de cabecera de sección</p>
+      <p><a class="link" href="kubos.html">Ver todo</a></p>
+    </section>
+
+    <section class="section" aria-labelledby="nav-title">
+      <h2 id="nav-title" class="text text--heading-2">Navegación inferior</h2>
+      <p class="text text--caption">.main-nav--con-boton · variante con botón dorado de Registro, en estático para el catálogo (en la app va fija abajo; la de Inicio y Registro es la plana)</p>
+      <nav class="main-nav main-nav--con-boton main-nav--ejemplo" aria-label="Ejemplo de navegación">
+        <ul class="main-nav__list" role="list">
+          <li><a class="main-nav__link" href="index.html"><svg class="main-nav__icon main-nav__icon--inicio" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><path d="M11.891 4.28974C11.7951 4.19521 11.6801 4.12074 11.5533 4.07095C11.4264 4.02116 11.2903 3.9971 11.1534 4.00028C11.0165 4.00345 10.8818 4.03379 10.7575 4.0894C10.6333 4.14502 10.5221 4.22473 10.431 4.3236L4.254 11.0177C4.0904 11.195 3.99999 11.4244 4 11.6621V19.0325C4 19.2891 4.10536 19.5352 4.29289 19.7166C4.48043 19.8981 4.73478 20 5 20H8C8.26522 20 8.51957 19.8981 8.70711 19.7166C8.89464 19.5352 9 19.2891 9 19.0325V15.6463C9 15.3897 9.10536 15.1436 9.29289 14.9621C9.48043 14.7807 9.73478 14.6788 10 14.6788H13C13.2652 14.6788 13.5196 14.7807 13.7071 14.9621C13.8946 15.1436 14 15.3897 14 15.6463V19.0325C14 19.2891 14.1054 19.5352 14.2929 19.7166C14.4804 19.8981 14.7348 20 15 20H18C18.2652 20 18.5196 19.8981 18.7071 19.7166C18.8946 19.5352 19 19.2891 19 19.0325V11.6882C18.9997 11.4348 18.8966 11.1916 18.713 11.011L11.891 4.28974Z" stroke="currentColor"/></svg><span class="main-nav__text">Inicio</span></a></li>
+          <li><a class="main-nav__link" href="kubos.html" aria-current="page"><svg class="main-nav__icon main-nav__icon--kubos-relleno" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><path d="M11.474 2.263C10.777 1.5655 9.6305 1.574 8.958 2.323C8.1474 3.22657 7.34916 4.14116 6.5635 5.0665C5.41457 4.7182 4.26166 4.38318 3.105 4.0615C2.58 3.9155 1.955 4.0185 1.6035 4.522C1.37614 4.84687 1.20649 5.2085 1.102 5.591C1.00092 5.9741 0.966583 6.37174 1.0005 6.7665C1.052 7.378 1.5425 7.7795 2.0705 7.915C2.5055 8.027 3.1155 8.181 3.8455 8.359L3.8305 8.3765C3.99983 8.4175 4.17517 8.4595 4.3565 8.5025C5.5195 8.779 6.916 9.095 8.3365 9.38C8.958 9.51 9.59 9.637 10.2195 9.756C10.3058 9.772 10.392 9.782 10.478 9.786C10.6586 9.84396 10.8106 9.96823 10.9033 10.1338C10.9959 10.2993 11.0224 10.4938 10.9774 10.6781C10.9324 10.8624 10.8192 11.0228 10.6607 11.1269C10.5021 11.2311 10.31 11.2713 10.123 11.2395C8.0115 10.8785 5.744 10.3745 4.0095 9.962C3.5715 9.858 3.1665 9.7595 2.8065 9.6705C2.35983 10.2411 1.91782 10.8152 1.4805 11.393C0.5295 12.6505 0.479 14.404 1.4955 15.672C2.20815 16.564 2.96878 17.4166 3.774 18.226C4.58325 19.0312 5.43567 19.7918 6.3275 20.5045C7.5955 21.521 9.3495 21.4705 10.6065 20.5195C13.7298 18.1505 16.7558 15.6558 19.677 13.0415C20.4255 12.369 20.434 11.223 19.737 10.526L11.474 2.263ZM18.853 15.559C19.0009 15.4035 19.1788 15.2798 19.376 15.1952C19.5731 15.1106 19.7855 15.067 20 15.067C20.2145 15.067 20.4269 15.1106 20.624 15.1952C20.8212 15.2798 20.9991 15.4035 21.147 15.559C21.539 15.9655 22.053 16.559 22.473 17.255C22.888 17.9425 23.25 18.7935 23.25 19.7C23.25 21.5785 21.8725 23.25 20 23.25C18.1275 23.25 16.75 21.5785 16.75 19.7C16.75 18.7935 17.112 17.9425 17.527 17.255C17.947 16.559 18.461 15.9655 18.853 15.559Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg><span class="main-nav__text">Kubos</span></a></li>
+          <li class="main-nav__item--registro"><a class="main-nav__link main-nav__link--registro" href="registrar-gasto.html"><svg class="main-nav__icon main-nav__icon--registro" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><path d="M12 20V12M12 12V4M12 12H20M12 12H4" stroke-width="2" stroke-linecap="round" stroke="currentColor"/></svg><span class="main-nav__text">Registro</span></a></li>
+          <li><a class="main-nav__link" href="revision.html"><svg class="main-nav__icon main-nav__icon--revision" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><path d="M3 8.53846V4.38462C3 4.01739 3.14588 3.66521 3.40554 3.40554C3.66521 3.14588 4.01739 3 4.38462 3H8.53846C8.90568 3 9.25787 3.14588 9.51753 3.40554C9.7772 3.66521 9.92308 4.01739 9.92308 4.38462V8.53846C9.92308 8.90568 9.7772 9.25787 9.51753 9.51753C9.25787 9.7772 8.90568 9.92308 8.53846 9.92308H4.38462C4.01739 9.92308 3.66521 9.7772 3.40554 9.51753C3.14588 9.25787 3 8.90568 3 8.53846ZM14.0769 8.53846V4.38462C14.0769 4.01739 14.2228 3.66521 14.4825 3.40554C14.7421 3.14588 15.0943 3 15.4615 3H19.6154C19.9826 3 20.3348 3.14588 20.5945 3.40554C20.8541 3.66521 21 4.01739 21 4.38462V8.53846C21 8.90568 20.8541 9.25787 20.5945 9.51753C20.3348 9.7772 19.9826 9.92308 19.6154 9.92308H15.4615C15.0943 9.92308 14.7421 9.7772 14.4825 9.51753C14.2228 9.25787 14.0769 8.90568 14.0769 8.53846ZM14.0769 19.6154V15.4615C14.0769 15.0943 14.2228 14.7421 14.4825 14.4825C14.7421 14.2228 15.0943 14.0769 15.4615 14.0769H19.6154C19.9826 14.0769 20.3348 14.2228 20.5945 14.4825C20.8541 14.7421 21 15.0943 21 15.4615V19.6154C21 19.9826 20.8541 20.3348 20.5945 20.5945C20.3348 20.8541 19.9826 21 19.6154 21H15.4615C15.0943 21 14.7421 20.8541 14.4825 20.5945C14.2228 20.3348 14.0769 19.9826 14.0769 19.6154ZM3 19.6154V15.4615C3 15.0943 3.14588 14.7421 3.40554 14.4825C3.66521 14.2228 4.01739 14.0769 4.38462 14.0769H8.53846C8.90568 14.0769 9.25787 14.2228 9.51753 14.4825C9.7772 14.7421 9.92308 15.0943 9.92308 15.4615V19.6154C9.92308 19.9826 9.7772 20.3348 9.51753 20.5945C9.25787 20.8541 8.90568 21 8.53846 21H4.38462C4.01739 21 3.66521 20.8541 3.40554 20.5945C3.14588 20.3348 3 19.9826 3 19.6154Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg><span class="main-nav__text">Revisión</span></a></li>
+          <li><a class="main-nav__link" href="mi-mes.html"><svg class="main-nav__icon main-nav__icon--mimes" aria-hidden="true" focusable="false" viewBox="0 0 19 19" fill="none"><path d="M18.5 7.86364C18.5 5.91068 17.7242 4.03771 16.3432 2.65676C14.9623 1.27581 13.0893 0.5 11.1364 0.5V7.86364H18.5Z" stroke="currentColor"/>
+<path d="M7.86364 3.77273C6.40725 3.77273 4.98357 4.2046 3.77262 5.01372C2.56168 5.82285 1.61786 6.97289 1.06053 8.31842C0.503191 9.66395 0.357366 11.1445 0.641494 12.5729C0.925621 14.0013 1.62694 15.3134 2.65676 16.3432C3.68658 17.3731 4.99866 18.0744 6.42706 18.3585C7.85547 18.6426 9.33605 18.4968 10.6816 17.9395C12.0271 17.3821 13.1772 16.4383 13.9863 15.2274C14.7954 14.0164 15.2273 12.5928 15.2273 11.1364H7.86364V3.77273Z" stroke="currentColor"/></svg><span class="main-nav__text">Mi mes</span></a></li>
+        </ul>
+      </nav>
+    </section>
+
+    <section class="section" aria-labelledby="revision-title">
+      <h2 id="revision-title" class="text text--heading-2">Revisión · informe y opciones</h2>
+      <p class="text text--caption">.card--informe · gasto variado; píldora roja (--error) si te pasas, verde (--success) si te sobra dinero y neutra (--neutro) si la diferencia es 0</p>
+      <article class="card card--informe">
+        <div>
+          <p class="card__informe-titulo">GASTO QUE HAYA VARIADO · MES</p>
+          <p class="card__informe-cifra">80 € <span class="card__informe-previsto">(previsto 60 €)</span></p>
+        </div>
+        <p class="mensaje-ritmo mensaje-ritmo--error"><span class="mensaje-ritmo__texto">20 € más de lo esperado</span></p>
+      </article>
+      <p class="text text--caption">.card--opcion · botón de opción; .card--recomendado · variante con borde doble verdoso y etiqueta</p>
+      <button class="card card--opcion card--recomendado" type="button">
+        <span class="card__opcion-fila">
+          <span class="card__opcion-textos">
+            <span class="card__opcion-titulo">Colchón de imprevistos</span>
+            <span class="card__opcion-desc">Quedan 40 € de colchón y tu semana no cambia</span>
+          </span>
+          <span class="card__opcion-etiqueta">RECOMENDADO</span>
+        </span>
+      </button>
+      <button class="card card--opcion" type="button">
+        <span class="card__opcion-fila">
+          <span class="card__opcion-textos">
+            <span class="card__opcion-titulo">Gastos flexibles</span>
+            <span class="card__opcion-desc">Bajaría tu semana a 105 €</span>
+          </span>
+        </span>
+      </button>
+      <button class="card card--opcion" type="button" aria-expanded="true">
+        <span class="card__opcion-fila">
+          <span class="card__opcion-textos">
+            <span class="card__opcion-titulo">Recortar de algún Kubo</span>
+            <span class="card__opcion-desc">Ocio pasaría de 200 € a 180 € este mes</span>
+          </span>
+        </span>
+      </button>
+      <button class="card card--opcion" type="button">
+        <span class="card__opcion-fila">
+          <span class="card__opcion-textos">
+            <span class="card__opcion-titulo">Recortar de ahorro</span>
+            <span class="card__opcion-desc">Ahorro pasaría de 200 a 180 € este mes</span>
+          </span>
+        </span>
+      </button>
+      <p class="text text--caption">.revision-kubos · selector de Kubo que se abre al marcar la opción anterior; .revision-kubo--elegido · Kubo elegido</p>
+      <div class="revision-kubos">
+        <p class="text text--body revision-kubos__titulo">Elige de qué Kubo restar esos 20 €:</p>
+        <ul class="revision-kubos__lista" role="list">
+          <li><button class="revision-kubo revision-kubo--elegido" type="button" aria-pressed="true"><img class="card__icon" src="img/categoria-cine.svg" alt="" width="32" height="32"><span class="revision-kubo__textos"><span class="revision-kubo__nombre">Ocio</span><span class="revision-kubo__detalle">200 € de presupuesto · 180 € gastados</span></span><span class="revision-kubo__etiqueta">RECOMENDADO</span></button></li>
+          <li><button class="revision-kubo" type="button" aria-pressed="false"><img class="card__icon" src="img/categoria-comida.svg" alt="" width="32" height="32"><span class="revision-kubo__textos"><span class="revision-kubo__nombre">Comida</span><span class="revision-kubo__detalle">140 € de presupuesto · 78 € gastados</span></span></button></li>
+        </ul>
+      </div>
+      <p class="text text--caption">.card--aprende · fondo cyan-50 con casilla pequeña (.choice__control--sm); .revision-ahora-no · descarta el ajuste</p>
+      <article class="card card--aprende">
+        <div>
+          <p class="text text--principal card__aprende-titulo">Aprende para octubre:</p>
+          <p class="text text--body">¿subimos la previsión de la luz a 80 €? asi para el mes que viene ya lo tengo en cuenta</p>
+        </div>
+        <label class="choice"><input class="choice__control choice__control--sm" type="checkbox" name="ej-aprende" aria-label="Aplicar la previsión de la luz para el mes que viene" checked></label>
+        <button class="revision-ahora-no" type="button">Ahora no</button>
+      </article>
+    </section>
+
+    <section class="section" aria-labelledby="mimes-title">
+      <h2 id="mimes-title" class="text text--heading-2">Mi mes · datos y ritmo</h2>
+      <p class="text text--caption">.card--datos · tarjeta de dato con título, «Editar &gt;» y cifra Young Serif</p>
+      <article class="card card--datos">
+        <div>
+          <div class="card__datos-fila">
+            <h3 class="card__datos-titulo">Ingresos</h3>
+            <a class="link card__datos-editar" href="#" aria-label="Editar ingresos">Editar <svg class="card__datos-editar-icono" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></a>
+          </div>
+          <p class="card__informe-cifra">1500 €</p>
+        </div>
+        <p class="card__datos-desc">Lo que entra neto este mes</p>
+      </article>
+      <p class="text text--caption">.card--ritmo · variante de la tarjeta de saldo para el ritmo semanal (134 px, radio 26)</p>
+      <section class="card card--saldo card--ritmo" aria-label="Ejemplo de ritmo semanal">
+        <div class="card--saldo__principal">
+          <p class="text text--heading-2">TU RITMO SEMANAL</p>
+          <p class="text text--ritmo-cifra">144,5 €</p>
+        </div>
+        <p class="text text--heading-2">de 578 € repartidos en todo el mes</p>
+      </section>
+      <p class="text text--caption">.card--fecha-corta · kubo con fecha en fila única (52 px, sin mensaje)</p>
+      <article class="card card--kubo card--fecha card--fecha-corta">
+        <div class="card__row">
+          <div class="card__heading">
+            <img class="card__icon" src="img/categoria-regalo.svg" alt="" width="32" height="32">
+            <h3 class="card__title">Regalo María · 50 €</h3>
+          </div>
+          <p class="card__fecha">dia 18</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" aria-labelledby="detalle-title">
+      <h2 id="detalle-title" class="text text--heading-2">Detalle de kubo · registro</h2>
+      <p class="text text--caption">.card--registro · fila de gasto del historial (62 px): concepto e importe a la derecha</p>
+      <article class="card card--registro">
+        <div class="card__registro-textos">
+          <h3 class="text text--heading-2">Mercadona</h3>
+          <p class="card__meta">dia mes</p>
+        </div>
+        <p class="card__registro-importe">-20,95 €</p>
+      </article>
+      <p class="text text--caption">.semana · cabecera de semana con su total (.text--semana + .semana-total)</p>
+      <div class="section__header">
+        <p class="text text--semana">SEMANA 2 · 8-14 MES</p>
+        <p class="semana-total">89,06 €</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="crear-title">
+      <h2 id="crear-title" class="text text--heading-2">Crear y apartar kubo</h2>
+      <p class="text text--caption">.volver · enlace «&lt; Volver» de las pantallas de formulario</p>
+      <a class="volver" href="kubos.html">&lt; Volver</a>
+      <p class="text text--caption">.campo-valor · campo de tope/importe con el símbolo € fijo y acción a la derecha</p>
+      <div class="campo-valor campo-valor--alto">
+        <label class="u-visually-hidden" for="ej-tope">Tope</label>
+        <input class="campo-valor__entrada" id="ej-tope" name="ej-tope" type="text" inputmode="decimal" value="80"><span class="field__sufijo" aria-hidden="true">€</span>
+        <button class="campo-valor__accion" type="button">AL MES ▾</button>
+      </div>
+      <p class="text text--caption">.chip-categoria · pastillas de categoría (la elegida, borde dorado)</p>
+      <div class="chips-categoria" role="group" aria-label="Categoría de ejemplo">
+        <label class="chip-categoria"><input class="u-visually-hidden" type="radio" name="ej-categoria" value="mascotas" checked>Mascotas</label>
+        <label class="chip-categoria"><input class="u-visually-hidden" type="radio" name="ej-categoria" value="ropa">Ropa</label>
+        <label class="chip-categoria"><input class="u-visually-hidden" type="radio" name="ej-categoria" value="gimnasio">Gimnasio</label>
+        <label class="chip-categoria"><input class="u-visually-hidden" type="radio" name="ej-categoria" value="suscripciones">Suscripciones</label>
+      </div>
+      <p class="text text--caption">.selector-icono · rejilla de iconos de 44 px para elegir el del kubo</p>
+      <div class="selector-iconos" role="group" aria-label="Icono de ejemplo">
+        <label class="selector-icono"><input class="u-visually-hidden" type="radio" name="ej-icono" value="perro" aria-label="Perro" checked><img class="selector-icono__imagen" src="img/categoria-perro.svg" alt="" width="32" height="32"></label>
+        <label class="selector-icono"><input class="u-visually-hidden" type="radio" name="ej-icono" value="gato" aria-label="Gato"><img class="selector-icono__imagen" src="img/categoria-gato.svg" alt="" width="32" height="32"></label>
+        <label class="selector-icono"><input class="u-visually-hidden" type="radio" name="ej-icono" value="ropa" aria-label="Ropa"><img class="selector-icono__imagen" src="img/categoria-ropa.svg" alt="" width="32" height="32"></label>
+        <label class="selector-icono"><input class="u-visually-hidden" type="radio" name="ej-icono" value="gym" aria-label="Gimnasio"><img class="selector-icono__imagen" src="img/categoria-gym.svg" alt="" width="32" height="32"></label>
+        <label class="selector-icono"><input class="u-visually-hidden" type="radio" name="ej-icono" value="suscripciones" aria-label="Suscripciones"><img class="selector-icono__imagen" src="img/categoria-suscripciones.svg" alt="" width="32" height="32"></label>
+        <label class="selector-icono"><input class="u-visually-hidden" type="radio" name="ej-icono" value="regalo" aria-label="Regalo"><img class="selector-icono__imagen" src="img/categoria-regalo.svg" alt="" width="32" height="32"></label>
+        <label class="selector-icono"><input class="u-visually-hidden" type="radio" name="ej-icono" value="viaje" aria-label="Viaje"><img class="selector-icono__imagen" src="img/categoria-viaje.svg" alt="" width="32" height="32"></label>
+        <button class="selector-icono" type="button" aria-label="Añadir icono personalizado"><img class="selector-icono__imagen" src="img/categoria-plus.svg" alt="" width="32" height="32"></button>
+      </div>
+      <p class="text text--caption">.nota-campo · frase informativa con fondo cyan (claro en claro, oscuro en oscuro)</p>
+      <p class="text text--body nota-campo">Con 80 € al mes te quedan 20 € por semana para este Kubo.</p>
+      <p class="text text--caption">.button--guardar · CTA dorado de 56 px y .boton-cancelar (pastilla con borde)</p>
+      <button class="button button--guardar" type="button">Crear Kubo · Mascotas</button>
+      <button class="boton-cancelar" type="button">Cancelar</button>
+    </section>
+
+    <section class="section" aria-labelledby="dialogos-title">
+      <h2 id="dialogos-title" class="text text--heading-2">Diálogos</h2>
+      <p class="text text--caption">.dialogo · ventana emergente nativa para editar datos (en Mi mes se abre con los botones «Editar &gt;»; aquí va en estático como ejemplo)</p>
+      <dialog class="dialogo dialogo--ejemplo" open aria-labelledby="ej-dialogo-title">
+        <div class="dialogo__panel">
+          <div class="dialogo__cabecera">
+            <p class="dialogo__titulo" id="ej-dialogo-title">Editar ingresos</p>
+            <button class="dialogo__cerrar" type="button" aria-label="Cerrar"><svg class="dialogo__cerrar-icono" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+          </div>
+          <div class="field"><label class="field__label u-visually-hidden" for="ej-ingresos">Ingresos</label><input class="input" id="ej-ingresos" name="ej-ingresos" type="text" inputmode="decimal" value="1500"><span class="field__sufijo" aria-hidden="true">€</span></div>
+          <p class="dialogo__ayuda">Lo que entra neto este mes.</p>
+          <div class="dialogo__acciones">
+            <button class="dialogo__cancelar" type="button">Cancelar</button>
+            <button class="dialogo__guardar" type="button">Guardar</button>
+          </div>
+        </div>
+      </dialog>
+      <p class="text text--caption">Variantes en Mi mes: objetivo de ahorro, colchón (tope + porcentaje) y gastos fijos desglosables con sugerencias (luz, agua, alquiler…)</p>
+    </section>
+
+    <section class="section" aria-labelledby="pasos-title">
+      <h2 id="pasos-title" class="text text--heading-2">Pasos del registro</h2>
+      <p class="text text--caption">.pasos · puntos de progreso arriba a la derecha (el actual relleno; aquí en estático de ejemplo)</p>
+      <ol class="pasos pasos--estatico" aria-label="Progreso del registro de ejemplo">
+        <li class="pasos__punto pasos__punto--actual" aria-current="step"></li>
+        <li class="pasos__punto"></li>
+        <li class="pasos__punto"></li>
+        <li class="pasos__punto"></li>
+        <li class="pasos__punto"></li>
+      </ol>
+    </section>
+
+    <section class="section" aria-labelledby="oscuro-title">
+      <h2 id="oscuro-title" class="text text--heading-2">Modo oscuro</h2>
+      <p class="text text--caption">Los mismos componentes con .u-modo-oscuro: los tokens pasan a su valor de oscuro (iconos de la nav en blanco, superficies navy…)</p>
+      <div class="o-stack o-stack--compact u-modo-oscuro">
+        <a class="button" href="registrar-gasto.html"><img class="button__icon" src="img/icon-plus.svg" alt="" width="36" height="36"><span>Registrar gasto</span></a>
+        <div class="field field--primero"><label class="field__label u-visually-hidden" for="ej-email-oscuro">Correo electronico</label><input class="input" id="ej-email-oscuro" name="ej-email-oscuro" type="email" placeholder="Correo electronico"></div>
+        <label class="choice"><input class="choice__control" type="checkbox" name="ej-acepto-oscuro" checked> Acepto los términos</label>
+        <article class="card card--kubo">
+          <div class="card__row">
+            <div class="card__info">
+              <div class="card__heading">
+                <img class="card__icon" src="img/categoria-comida.svg" alt="" width="32" height="32">
+                <h3 class="card__title">Comida</h3>
+              </div>
+              <p class="card__meta">Mensaje del ritmo semanal</p>
+            </div>
+            <p class="card__amount">150 €<span class="card__amount-rest"> de 200 €</span></p>
+          </div>
+          <div class="card__bar" role="progressbar" aria-label="Progreso del kubo Comida" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+            <span class="card__fill" style="--avance: 75%"></span>
+          </div>
+        </article>
+        <section class="card card--saldo card--total" aria-label="Ejemplo de tarjeta en oscuro">
+          <div class="card--saldo__principal">
+            <p class="text text--heading-1">TE QUEDAN EN TOTAL</p>
+            <p class="text text--display">175 €</p>
+          </div>
+          <p class="text text--heading-2">de 500 € · 325 € gastados este mes</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <nav class="main-nav" aria-label="Principal">
+    <ul class="main-nav__list" role="list">
+      <li><a class="main-nav__link" href="index.html"><svg class="main-nav__icon main-nav__icon--inicio" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><path d="M11.891 4.28974C11.7951 4.19521 11.6801 4.12074 11.5533 4.07095C11.4264 4.02116 11.2903 3.9971 11.1534 4.00028C11.0165 4.00345 10.8818 4.03379 10.7575 4.0894C10.6333 4.14502 10.5221 4.22473 10.431 4.3236L4.254 11.0177C4.0904 11.195 3.99999 11.4244 4 11.6621V19.0325C4 19.2891 4.10536 19.5352 4.29289 19.7166C4.48043 19.8981 4.73478 20 5 20H8C8.26522 20 8.51957 19.8981 8.70711 19.7166C8.89464 19.5352 9 19.2891 9 19.0325V15.6463C9 15.3897 9.10536 15.1436 9.29289 14.9621C9.48043 14.7807 9.73478 14.6788 10 14.6788H13C13.2652 14.6788 13.5196 14.7807 13.7071 14.9621C13.8946 15.1436 14 15.3897 14 15.6463V19.0325C14 19.2891 14.1054 19.5352 14.2929 19.7166C14.4804 19.8981 14.7348 20 15 20H18C18.2652 20 18.5196 19.8981 18.7071 19.7166C18.8946 19.5352 19 19.2891 19 19.0325V11.6882C18.9997 11.4348 18.8966 11.1916 18.713 11.011L11.891 4.28974Z" stroke="currentColor"/></svg><span class="main-nav__text">Inicio</span></a></li>
+      <li><a class="main-nav__link" href="kubos.html"><svg class="main-nav__icon main-nav__icon--kubos" aria-hidden="true" focusable="false" viewBox="0 0 22.4997 21.4997" fill="none"><path d="M21.7497 17.9497C21.7497 19.4962 20.6302 20.7497 19.2497 20.7497C17.8692 20.7497 16.7497 19.4962 16.7497 17.9497C16.7497 16.5232 17.9032 15.0971 18.6427 14.3286C18.9797 13.9787 19.5197 13.9787 19.8567 14.3286C20.5967 15.0971 21.7497 16.5237 21.7497 17.9497ZM1.55868 3.14915C1.83068 2.75915 2.33068 2.65915 2.78868 2.78615C4.22918 3.18615 7.58018 4.14415 10.7537 5.24965C11.4717 5.49965 11.9187 6.24465 11.7212 6.97915C11.5237 7.71315 10.7632 8.13565 10.0162 7.99415C6.71368 7.36965 3.33118 6.52915 1.88268 6.15715C1.42268 6.03915 1.03968 5.70265 0.999679 5.22965C0.96821 4.86361 1.00001 4.49489 1.09368 4.13965C1.19066 3.78523 1.34796 3.45017 1.55868 3.14915Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M3.99768 6.68315C3.09015 7.80656 2.20037 8.9442 1.32868 10.0956C0.570179 11.0981 0.543679 12.4712 1.33018 13.4527C2.02635 14.3227 2.76893 15.1546 3.55468 15.9446C4.34494 16.7302 5.17698 17.4727 6.04718 18.1687C7.02868 18.9552 8.40168 18.9287 9.40468 18.1702C12.5113 15.8143 15.5209 13.3333 18.4262 10.7331C18.5257 10.6436 18.6058 10.5347 18.6616 10.4131C18.7173 10.2914 18.7476 10.1596 18.7505 10.0259C18.7534 9.89206 18.7289 9.75909 18.6784 9.63514C18.628 9.51119 18.5527 9.39889 18.4572 9.30515L10.1937 1.04265C10.0998 0.947402 9.98745 0.872335 9.86352 0.822052C9.73959 0.771768 9.6067 0.747329 9.47299 0.750231C9.33929 0.753134 9.20758 0.783318 9.08595 0.838932C8.96433 0.894546 8.85534 0.974418 8.76568 1.07365C7.95249 1.98032 7.15175 2.89807 6.36368 3.82665" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg><span class="main-nav__text">Kubos</span></a></li>
+      <li><a class="main-nav__link" href="registrar-gasto.html"><svg class="main-nav__icon main-nav__icon--registro" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><path d="M12 20V12M12 12V4M12 12H20M12 12H4" stroke-width="2" stroke-linecap="round" stroke="currentColor"/></svg><span class="main-nav__text">Registro</span></a></li>
+      <li><a class="main-nav__link" href="revision.html"><svg class="main-nav__icon main-nav__icon--revision" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><path d="M3 8.53846V4.38462C3 4.01739 3.14588 3.66521 3.40554 3.40554C3.66521 3.14588 4.01739 3 4.38462 3H8.53846C8.90568 3 9.25787 3.14588 9.51753 3.40554C9.7772 3.66521 9.92308 4.01739 9.92308 4.38462V8.53846C9.92308 8.90568 9.7772 9.25787 9.51753 9.51753C9.25787 9.7772 8.90568 9.92308 8.53846 9.92308H4.38462C4.01739 9.92308 3.66521 9.7772 3.40554 9.51753C3.14588 9.25787 3 8.90568 3 8.53846ZM14.0769 8.53846V4.38462C14.0769 4.01739 14.2228 3.66521 14.4825 3.40554C14.7421 3.14588 15.0943 3 15.4615 3H19.6154C19.9826 3 20.3348 3.14588 20.5945 3.40554C20.8541 3.66521 21 4.01739 21 4.38462V8.53846C21 8.90568 20.8541 9.25787 20.5945 9.51753C20.3348 9.7772 19.9826 9.92308 19.6154 9.92308H15.4615C15.0943 9.92308 14.7421 9.7772 14.4825 9.51753C14.2228 9.25787 14.0769 8.90568 14.0769 8.53846ZM14.0769 19.6154V15.4615C14.0769 15.0943 14.2228 14.7421 14.4825 14.4825C14.7421 14.2228 15.0943 14.0769 15.4615 14.0769H19.6154C19.9826 14.0769 20.3348 14.2228 20.5945 14.4825C20.8541 14.7421 21 15.0943 21 15.4615V19.6154C21 19.9826 20.8541 20.3348 20.5945 20.5945C20.3348 20.8541 19.9826 21 19.6154 21H15.4615C15.0943 21 14.7421 20.8541 14.4825 20.5945C14.2228 20.3348 14.0769 19.9826 14.0769 19.6154ZM3 19.6154V15.4615C3 15.0943 3.14588 14.7421 3.40554 14.4825C3.66521 14.2228 4.01739 14.0769 4.38462 14.0769H8.53846C8.90568 14.0769 9.25787 14.2228 9.51753 14.4825C9.7772 14.7421 9.92308 15.0943 9.92308 15.4615V19.6154C9.92308 19.9826 9.7772 20.3348 9.51753 20.5945C9.25787 20.8541 8.90568 21 8.53846 21H4.38462C4.01739 21 3.66521 20.8541 3.40554 20.5945C3.14588 20.3348 3 19.9826 3 19.6154Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg><span class="main-nav__text">Revisión</span></a></li>
+      <li><a class="main-nav__link" href="mi-mes.html"><svg class="main-nav__icon main-nav__icon--mimes" aria-hidden="true" focusable="false" viewBox="0 0 19 19" fill="none"><path d="M18.5 7.86364C18.5 5.91068 17.7242 4.03771 16.3432 2.65676C14.9623 1.27581 13.0893 0.5 11.1364 0.5V7.86364H18.5Z" stroke="currentColor"/>
+<path d="M7.86364 3.77273C6.40725 3.77273 4.98357 4.2046 3.77262 5.01372C2.56168 5.82285 1.61786 6.97289 1.06053 8.31842C0.503191 9.66395 0.357366 11.1445 0.641494 12.5729C0.925621 14.0013 1.62694 15.3134 2.65676 16.3432C3.68658 17.3731 4.99866 18.0744 6.42706 18.3585C7.85547 18.6426 9.33605 18.4968 10.6816 17.9395C12.0271 17.3821 13.1772 16.4383 13.9863 15.2274C14.7954 14.0164 15.2273 12.5928 15.2273 11.1364H7.86364V3.77273Z" stroke="currentColor"/></svg><span class="main-nav__text">Mi mes</span></a></li>
+    </ul>
+  </nav>
+</body>
+</html>

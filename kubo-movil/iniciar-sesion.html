@@ -10,22 +10,26 @@
 </head>
 <body>
   <a class="u-skip-link" href="#main">Saltar al contenido</a>
-  <header class="site-header">
-    <a class="site-header__brand" href="index.html">Iniciar sesión</a>
+
+  <header class="back-link">
+    <a class="back-link__enlace" href="registrar.html" aria-label="Volver"><span class="back-link__icono" aria-hidden="true"></span></a>
   </header>
-  
-  <main id="main" class="o-container o-stack">
-    <h1>Acceso</h1>
-    <form class="o-stack" action="#" method="post">
-      <div class="field"><label class="field__label" for="email">Correo electronico</label><input class="input" id="email" name="email" type="email" autocomplete="email"></div>
-      <div class="field"><label class="field__label" for="password">Contraseña</label><input class="input" id="password" name="password" type="password" autocomplete="current-password"></div>
+
+  <main id="main" class="o-container o-stack o-stack--auth auth-pagina">
+    <div class="o-stack o-stack--compact titulo-bloque">
+      <p class="text text--marca">KUBO</p>
+      <h1 class="text text--titulo">Iniciar sesión</h1>
+    <p class="auth-subtitulo u-desktop-only">Vuelve a tu presupuesto personal.</p>
+    </div>
+    <form class="formulario" action="cargando-sesion.html" method="get">
+      <div class="field field--primero"><label class="field__label u-visually-hidden" for="email">Correo electronico</label><input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="Correo electronico"></div>
+      <div class="field"><label class="field__label u-visually-hidden" for="password">Contraseña</label><input class="input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Contraseña"></div>
+      <p class="formulario__enlace"><a class="link" href="#">¿Has olvidado tu contraseña?</a></p>
       <label class="choice"><input class="choice__control" type="checkbox" name="recordar"> Recuérdame</label>
-      <p><a class="link" href="#">¿Has olvidado tu contraseña?</a></p>
-      <button class="button" type="submit">Iniciar sesión</button>
-      <p class="text text--caption">o</p>
-      <button class="button button--secondary" type="button">Continuar con Google</button>
-      <button class="button button--secondary" type="button">Continuar con Apple</button>
-      <p><a class="link" href="registrarse.html">¿Ya tienes cuenta? Iniciar sesión</a></p>
+      <button class="button button--secondary formulario__submit" type="submit">Iniciar sesión</button>
+      <p class="formulario__separador" aria-hidden="true"><span>o</span></p>
+      <button class="button button--secondary button--sm" type="button"><img class="button__icon button__icon--sm" src="img/google.svg" alt="" width="32" height="32">Continuar con Google</button>
+      <button class="button button--secondary button--sm formulario__social" type="button"><img class="button__icon button__icon--sm" src="img/apple.svg" alt="" width="32" height="32">Continuar con Apple</button>
     </form>
   </main>
 </body>

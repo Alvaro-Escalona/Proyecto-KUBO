@@ -4,22 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>¿Cuanto cobras al mes? · KUBO</title>
+  <title>¿Cuánto cobras al mes? · KUBO</title>
   <meta name="description" content="KUBO: una forma más tranquila de organizar tu dinero.">
   <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
   <a class="u-skip-link" href="#main">Saltar al contenido</a>
-  <header class="site-header">
-    <a class="site-header__brand" href="index.html">¿Cuanto cobras al mes?</a>
+
+  <header class="back-link">
+    <a class="back-link__enlace" href="nombre.html" aria-label="Volver"><span class="back-link__icono" aria-hidden="true"></span></a>
   </header>
-  
-  <main id="main" class="o-container o-stack">
-    <h1>Pregunta ingreso</h1>
-    <form class="o-stack" action="#" method="post">
-      <p class="text text--caption">Lo que entra neto este mes</p>
-      <div class="field"><label class="field__label" for="ingreso">Ingresos mensuales</label><input class="input" id="ingreso" name="ingreso" type="text" inputmode="decimal"></div>
-      <button class="button" type="submit">Siguente</button>
+
+  <ol class="pasos" aria-label="Progreso del registro">
+    <li class="pasos__punto"></li>
+    <li class="pasos__punto"></li>
+    <li class="pasos__punto pasos__punto--actual" aria-current="step"></li>
+    <li class="pasos__punto"></li>
+    <li class="pasos__punto"></li>
+  </ol>
+
+  <main id="main" class="o-container auth-pagina">
+    <h1 class="cabecera-pregunta"><span class="cabecera-pregunta__marca">KUBO</span><span class="cabecera-pregunta__texto">¿Cuanto cobras al mes?</span></h1>
+    <p class="auth-subtitulo u-desktop-only">Lo que entra neto este mes.</p>
+    <form class="formulario formulario--pregunta" action="pregunta-gasto.html" method="get">
+      <div class="field field--primero"><label class="field__label u-visually-hidden" for="ingreso">Ingresos mensuales</label><input class="input input--pregunta" id="ingreso" name="ingreso" type="text" inputmode="decimal" placeholder="Lo que entra neto este mes"></div>
+      <button class="button button--empezar" type="submit">Siguiente</button>
     </form>
   </main>
 </body>

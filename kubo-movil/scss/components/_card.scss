@@ -1,0 +1,939 @@
+// Tarjeta · superficie de contenido (base común de las tarjetas del mockup)
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+// Tarjeta de saldo · molécula "Número semanal" (Frame 230: 380 × 228, radio 48)
+.card--saldo {
+  align-items: center;
+  gap: var(--space-1); /* 4 px entre cifra, fecha y chip */
+  padding-block: var(--space-keypad-gap); /* 10 px */
+  padding-inline: 1.75rem; /* 28 px: con 30 el título (322 px) salta a dos líneas y la tarjeta pasa de 228 a 264 */
+  border-radius: var(--radius-48);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  text-align: center;
+}
+
+// Cabecera de la tarjeta: título + cifra (Frame 224, gap 8)
+.card--saldo__principal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2); /* 8 px */
+}
+
+// Container queries: con el contenedor ancho (escritorio), las tarjetas respiran con más padding.
+// La de Kubo es el candidato del Paso 6: aparece en el listado (Principal/Kubos) y en el detalle (Comida)
+@container (min-width: 40rem) {
+  .card--saldo {
+    padding-inline: 3rem; /* 48 px */
+  }
+}
+
+// Tarjeta de total · variante de la de saldo sin fecha ni píldora (Frame 230: 380 × 176, radio 48)
+// El contenido (156 px) va centrado con 10 px de aire arriba y abajo; en Figma la cifra
+// se solapa 16 px con el título (margen inferior −16), por eso los textos no tocan los bordes
+.card--total {
+  block-size: 11rem; /* 176 px */
+  padding-block: 0;
+  justify-content: center;
+
+  .card--saldo__principal {
+    gap: 0;
+
+    .text--heading-1 {
+      margin-block-end: -1rem; /* −16 px: 36 − 16 + 104 + 4 + 28 = 156, centrado en 176 */
+    }
+  }
+}
+
+// Tarjeta de kubo · molécula "Tarjeta de Kubo" (380 × 90, radio 28, borde 1 px dentro)
+// El stroke está dentro de los 380 × 90 en Figma: 11 + 68 + 11 = 90 (11 px = borde + 10 px de padding)
+.card--kubo {
+  gap: var(--space-3); /* 12 px entre la fila y la barra */
+  padding-block: var(--space-card-inner); /* 11 px */
+  padding-inline: var(--space-card-inner) var(--space-6); /* 11 px / 24 px: la fila mide 345 px */
+  /* Sombra interior en vez de border: el borde de 1 px no debe encoger la tarjeta en pantallas con DPR 1,25 */
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  border-radius: var(--radius-pill); /* 28 px */
+  background-color: var(--color-surface);
+}
+
+// Container query de la tarjeta de Kubo: en contenedor ancho (escritorio) el padding se iguala a 24 px
+@container (min-width: 40rem) {
+  .card--kubo {
+    padding-inline: var(--space-6); /* 24 px en ambos lados */
+  }
+}
+
+// Enlace de tarjeta · toda la tarjeta es un enlace a su detalle (Comida desde Principal y Kubos)
+.card__enlace {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3); /* 12 px, el mismo que separa fila y barra en la tarjeta */
+  color: inherit;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+  }
+}
+
+.card--kubo:has(.card__enlace:hover) {
+  box-shadow: inset 0 0 0 1px var(--color-secondary);
+}
+
+// Fila superior · responsive (345 × 48, espacio entre elementos, arriba)
+.card__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2); /* 8 px mínimo si la fila se parte */
+}
+
+// Contenido de la izquierda: encabezado + mensaje (32 + 8 + 8 = 48 px)
+.card__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2); /* 8 px */
+}
+
+// Frame 27: icono de categoría + título (gap 8)
+.card__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2); /* 8 px */
+}
+
+// Icono · categoría (caja 32 × 32; el emoji va a su tamaño natural, centrado, como en Figma)
+.card__icon {
+  display: block;
+  inline-size: 2rem; /* 32 px */
+  block-size: 2rem;
+  flex-shrink: 0;
+  object-fit: none;
+  object-position: center;
+}
+
+// Título del kubo: estilo "Texto tarjetas" de Figma (Young Serif 24/32)
+.card__title {
+  margin: 0;
+  font-family: var(--font-family-number);
+  font-size: var(--font-size-24); /* 24 px */
+  line-height: var(--font-line-32); /* 32 px */
+  font-weight: var(--font-weight-regular);
+  color: var(--color-on-surface);
+}
+
+// Mensaje del ritmo semanal: Abhaya 14 px; en Figma la caja de texto mide 8 px
+.card__meta {
+  margin: 0;
+  font-size: var(--font-size-body-sm); /* 14 px */
+  line-height: 0.5rem; /* 8 px: alto de la caja de texto en Figma */
+  color: var(--color-on-surface-variant);
+}
+
+// Importe mixto: cifra 24 px + resto 14 px, alineado a la derecha (103 × 28)
+.card__amount {
+  margin: 0;
+  font-size: var(--font-size-24); /* 24 px */
+  line-height: 1.1667; /* 28 px: la línea automática de Figma para Abhaya 24 */
+  color: var(--color-on-surface);
+}
+
+// Segunda parte del importe: "de 200 €" en 14 px y color secundario
+.card__amount-rest {
+  font-size: var(--font-size-body-sm); /* 14 px */
+  color: var(--color-on-surface-variant);
+}
+
+// Solo móvil táctil (<36 rem y sin hover, fuera del media query de escritorio):
+// el importe vuelve a la derecha de la tarjeta, junto al nombre, como en el
+// mockup móvil (en escritorio se mantiene debajo del nombre, como está ahora;
+ // el hover:none evita que se cruce con la rejilla en ventanas estrechas de PC)
+@media (width < 36rem) and (hover: none) {
+  .card--kubo .card__info {
+    display: grid;
+    inline-size: 100%;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "cabecera importe"
+      "meta meta";
+    column-gap: var(--space-2);
+    row-gap: var(--space-2);
+  }
+
+  .card--kubo .card__heading {
+    grid-area: cabecera;
+    min-inline-size: 0;
+  }
+
+  .card--kubo .card__title {
+    overflow-wrap: anywhere; /* si el nombre no cabe junto al importe, parte */
+  }
+
+  .card--kubo .card__amount {
+    grid-area: importe;
+    justify-self: end;
+    align-self: start;
+    white-space: nowrap;
+  }
+
+  .card--kubo .card__meta {
+    grid-area: meta;
+  }
+
+  // Tus Kubos en la Principal: caja con scroll interno que muestra 3 kubos
+  // (como .kubos-scroll de entorno-cliente); el resto se desliza dentro
+  .o-grid--principal-web {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-block-size: calc((3 * 5.625rem) + (2 * var(--space-3))); /* alto de 3 tarjetas de kubo (90 px) */
+    padding-inline-end: var(--space-1);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none; /* sin barra visible: se desplaza con el dedo, la rueda o el tabulador */
+    -ms-overflow-style: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .o-grid--principal-web > li {
+    flex: none;
+  }
+
+  // Y separación entre la columna de kubos y el lateral (colchón/ahorro):
+  // en móvil la rejilla no tenía gap y las tarjetas se pegaban (en escritorio lo da su grid)
+  .principal-rejilla {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .principal-lateral {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  // Hueco inferior para que la barra fija de navegación no tape el final
+  // (respaldo si body:has(.main-nav) no aplica en el navegador)
+  body {
+    padding-block-end: calc(3.875rem + var(--space-4));
+  }
+
+  .pagina--kubos {
+    padding-block-end: var(--space-6);
+  }
+
+  // Aprende (Revisión): la casilla a la derecha y centrada en vertical,
+  // con el «Ahora no» debajo del texto
+  .card--aprende {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "texto casilla"
+      "acciones casilla";
+    align-items: center;
+  }
+
+  .card--aprende > div {
+    grid-area: texto;
+    min-inline-size: 0;
+  }
+
+  .card--aprende .choice {
+    grid-area: casilla;
+    align-self: center;
+    justify-self: end;
+  }
+
+  .card--aprende .revision-ahora-no {
+    grid-area: acciones;
+    justify-self: start;
+  }
+}
+
+/* Decimales y € del importe del detalle, en dorado como en Registro rápido */
+.card__amount-resto {
+  color: var(--color-secondary);
+}
+
+/* En el detalle, el «de X €» se lee un poco más grande */
+.pagina--comida .card__amount-rest {
+  font-size: var(--font-size-body);
+}
+
+// Barra de progreso · pista color/track con radio completo (345 × 8)
+.card__bar {
+  block-size: 0.5rem; /* 8 px */
+  border-radius: var(--radius-track); /* 100 px: píldora en Figma */
+  background-color: var(--color-track);
+}
+
+// Relleno: el avance llega como variable --avance (0 % - 100 %) desde la lógica de la app
+.card__fill {
+  display: block;
+  block-size: 100%;
+  inline-size: var(--avance, 75%);
+  border-radius: var(--radius-track);
+  background-color: var(--color-secondary);
+}
+
+// Avance bajo (0 % - 49 %): el relleno pasa a Color/navy/450; desde 50 % mantiene color/secondary
+.card__fill--bajo {
+  background-color: var(--color-navy-450);
+}
+
+// Tarjeta de kubo con fecha · variante baja sin barra (62 px, radio 20, padding 10): título + día a la derecha
+.card--fecha {
+  block-size: 3.875rem; /* 62 px */
+  gap: var(--space-1); /* 4 px entre la fila y el mensaje (en Figma el mensaje va al fondo, no pegado al título) */
+  padding: var(--space-card-inner); /* 11 px: borde de 1 + padding de 10, el contenido mide 358 × 40 */
+  border-radius: var(--radius-card); /* 20 px */
+
+  .card__row {
+    align-items: center;
+  }
+}
+
+// Kubo con fecha en Principal (web): icono y concepto centrados en vertical a la
+// izquierda; a la derecha, el importe arriba y el día abajo (si la tarjeta crece,
+// quedan pegados a los bordes y el hueco queda en medio)
+.card__row--fecha-nueva {
+  flex: 1; /* la fila ocupa todo el alto de la tarjeta: importe arriba, día abajo */
+  align-items: stretch;
+
+  .card__heading {
+    align-self: center;
+  }
+}
+
+.card__fecha-lado {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-self: stretch;
+  margin-inline-start: auto;
+  text-align: end;
+}
+
+.card__fecha-importe {
+  margin: 0;
+  font-size: var(--font-size-title-2); /* 20 px negrita: el dinero manda en la esquina */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-title-2); /* 28 px */
+  color: var(--color-on-surface);
+  white-space: nowrap;
+}
+
+// «+ Nuevo Kubo con fecha»: el texto va centrado en la tarjeta, como el «+ Nuevo Kubo»
+.card--nuevo-fecha {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+// Acciones de la cabecera de Tus Kubos: buscar gasto (filtro) y nuevo kubo, a la derecha
+.kubos-acciones {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-inline-start: auto;
+}
+
+// Panel de filtros de la página de Kubos (buscar, importes, orden y kubos)
+.panel-filtro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-block-start: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+}
+
+.panel-filtro[hidden] {
+  display: none;
+}
+
+/* Sin filtro activo, el panel flota sobre la rejilla (abrirlo no mueve nada);
+   con filtro activo pasa al flujo y los resultados ocupan el hueco de la rejilla */
+#tus-kubos {
+  position: relative;
+}
+
+#tus-kubos:not([data-filtrando="true"]) .panel-filtro {
+  position: absolute;
+  z-index: 30;
+  inset-block-start: calc(2.75rem + var(--space-2));
+  inset-inline: 0;
+  margin-block-start: 0;
+  box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--color-navy-900) 25%, transparent);
+}
+
+.panel-filtro__campos {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+
+  > * {
+    min-inline-size: 0;
+  }
+}
+
+.filtro-kubos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.chips-filtro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.vista-gastos[hidden] {
+  display: none;
+}
+
+/* Resultados del filtro: ocupan el hueco de la rejilla mientras se filtra */
+.vista-gastos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+}
+
+.o-grid--kubos-web[hidden] {
+  display: none;
+}
+
+// Ritmos del kubo dentro de su tarjeta grande (detalle, escritorio): los mismos
+// tres datos que la tarjeta de saldo de la Principal, para este kubo
+.detalle-stats {
+  display: none;
+}
+
+.detalle-stats__etiqueta {
+  margin: 0;
+  font-size: var(--font-size-body-sm);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.04em;
+  color: var(--color-on-surface-variant);
+  white-space: nowrap;
+}
+
+.detalle-stats__valor {
+  margin: var(--space-1) 0 0;
+  font-family: var(--font-family-number);
+  font-size: var(--font-size-title-2);
+  line-height: 1.2;
+  color: var(--color-on-surface);
+  white-space: nowrap;
+}
+
+// En la tarjeta con fecha el contenido puede encoger: nombre largo partible
+// dentro de su tarjeta en vez de empujar la fila fuera del panel
+.card--fecha .card__row,
+.card--fecha .card__heading {
+  min-inline-size: 0;
+}
+
+.card--fecha .card__title {
+  overflow-wrap: anywhere;
+}
+
+.card[hidden] {
+  display: none;
+}
+
+// Opción elegida en Revisión (de dónde restar la diferencia)
+.card--opcion--elegida {
+  border-color: var(--color-secondary);
+  background-color: color-mix(in srgb, var(--color-secondary) 12%, var(--color-surface));
+}
+
+// Selector de Kubo en Revisión: se abre al elegir «Recortar/Añadir a un Kubo»
+.revision-kubos {
+  margin-block-start: var(--space-3);
+}
+
+/* Con el panel delante: si no, el margin:0 de .text (importado después) lo pisa */
+.revision-kubos .revision-kubos__titulo {
+  margin: 0 0 var(--space-5); /* 20 px de aire sobre las tarjetas de kubos */
+  font-weight: var(--font-weight-bold);
+}
+
+.revision-kubos__lista {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.revision-kubo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  inline-size: 100%;
+  block-size: 100%; /* llena el alto de su fila: todas las de la fila miden igual */
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-family-interface);
+  text-align: start;
+  cursor: pointer;
+
+  .card__icon {
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    border-color: var(--color-secondary); /* dorado en claro y oscuro (valor-destacado es navy en claro) */
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.revision-kubo--elegido {
+  border-color: var(--color-secondary);
+  background-color: color-mix(in srgb, var(--color-secondary) 12%, var(--color-surface));
+}
+
+.revision-kubo__textos {
+  display: grid;
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.revision-kubo__nombre {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-body);
+  overflow-wrap: anywhere;
+}
+
+.revision-kubo__detalle {
+  font-size: var(--font-size-body-sm);
+  line-height: var(--font-line-body-sm);
+  color: var(--color-on-surface-variant);
+}
+
+// Etiqueta del Kubo que la app recomienda (el primero por dinero libre)
+.revision-kubo__etiqueta {
+  margin-inline-start: auto;
+  flex-shrink: 0;
+  font-size: var(--font-size-body-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-body-sm);
+  color: var(--color-success);
+  white-space: nowrap;
+}
+
+// «Ahora no» de Aprende para octubre: descarta el ajuste sin aplicarlo
+.revision-ahora-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-block-size: 2.75rem;
+  padding-inline: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-body-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-body-sm);
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--color-secondary);
+  }
+
+  &:active {
+    background-color: var(--color-surface-variant);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+// Día del kubo con fecha: texto pequeño a la derecha de la fila, siempre en una línea
+.card__fecha {
+  flex-shrink: 0;
+  margin: 0;
+  font-size: var(--font-size-body-sm); /* 14 px */
+  line-height: var(--font-line-body-sm); /* 20 px */
+  color: var(--color-on-surface-variant);
+  white-space: nowrap;
+}
+
+// Tarjeta de dato — Botón de colchón y ahorro (Figma: flex 1, radio 28, borde 1 px dentro)
+.card--dato {
+  flex: 1 0 0; /* las dos tarjetas se reparten los 380 px con gap 8 */
+  min-inline-size: 0;
+  gap: var(--space-px-1); /* 1 px entre las tres líneas */
+  align-items: flex-start;
+  padding-block: var(--space-2) var(--space-chip-gap); /* 8 px arriba, 5 px abajo */
+  padding-inline: var(--space-3); /* 12 px */
+  /* Borde real: la tarjeta es de alto automático, el borde de 1 px suma los 2 px que tiene Figma (97) */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill); /* 28 px */
+  background-color: var(--color-surface);
+}
+
+// Etiqueta superior: Abhaya 16/20 en negrita
+.card__dato-titulo {
+  margin: 0;
+  font-size: var(--font-size-body); /* 16 px */
+  line-height: var(--font-line-body-sm); /* 20 px */
+  font-weight: var(--font-weight-bold);
+  color: var(--color-on-surface);
+}
+
+// Cifra: Young Serif 32/40
+.card__dato-valor {
+  margin: 0;
+  font-family: var(--font-family-number);
+  font-size: var(--font-size-number); /* 32 px */
+  line-height: var(--font-line-number); /* 40 px */
+}
+
+// Pie: Abhaya 14/20
+.card__dato-pie {
+  margin: 0;
+  font-size: var(--font-size-body-sm); /* 14 px */
+  line-height: var(--font-line-body-sm); /* 20 px */
+}
+
+// Colchón: cifra en verde (color/success) y pie en color/on-surface-variant
+.card--colchon {
+  .card__dato-valor {
+    color: var(--color-success);
+  }
+
+  .card__dato-pie {
+    color: var(--color-on-surface-variant);
+  }
+}
+
+// Ahorro del mes: misma disposición que el colchón (a la izquierda, en columna); solo cambian el contenido y los colores
+.card--ahorro {
+  .card__dato-valor {
+    color: var(--color-valor-destacado);
+  }
+
+  .card__dato-pie {
+    color: var(--color-on-surface-accent);
+  }
+}
+
+// Tarjeta de informe · gasto variado (380 × 96, radio 20), sin franja de acento
+.card--informe {
+  position: relative;
+  align-items: flex-start;
+  justify-content: center;
+  block-size: 6rem; /* 96 px */
+  padding-block: 0.125rem; /* 2 px */
+  padding-inline: 1.125rem var(--space-keypad-gap); /* 18 px / 10 px */
+  border: 1px solid var(--color-border);
+  border: 0;
+  border-radius: var(--radius-card); /* 20 px */
+  isolation: isolate;
+
+  .mensaje-ritmo__texto {
+    min-inline-size: 0; /* la píldora de esta tarjeta se ajusta a su texto, no a los 231 de la de saldo */
+  }
+
+  // Fondo de la tarjeta en capa propia (con el borde como sombra interior) para que la franja vaya detrás
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: var(--color-surface);
+    box-shadow: inset 0 0 0 1px var(--color-border);
+    z-index: -1;
+  }
+
+
+}
+
+.card__informe-titulo {
+  margin: 0;
+  font-size: var(--font-size-body-sm); /* 14 px */
+  line-height: 1.0625rem; /* 17 px: caja recortada del mockup */
+  color: var(--color-on-surface);
+}
+
+.card__informe-cifra {
+  margin: 0;
+  font-family: var(--font-family-number);
+  font-size: var(--font-size-36); /* 36 px */
+  line-height: 2.625rem; /* 42 px */
+  color: var(--color-on-surface);
+}
+
+.card__informe-previsto {
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-body); /* 16 px */
+  line-height: var(--font-line-body); /* 24 px */
+}
+
+.opciones-lista {
+  margin-block-start: var(--space-1); /* 4 px: con el gap 8 de la sección suman 12 tras la pregunta */
+}
+
+// Tarjeta de opción · botón de 86 px (radio 20, padding 11/5): título 20/28 y descripción 16/24
+.card--opcion {
+  inline-size: 100%;
+  block-size: 100%; /* llena el alto de su fila: todas las de la fila miden igual */
+  min-block-size: 5.375rem; /* 86 px */
+  padding-block: 0.6875rem 0.3125rem; /* 11 px / 5 px */
+  padding-inline: var(--space-4); /* 16 px */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card); /* 20 px */
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-family-interface);
+  text-align: start;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--color-secondary); /* dorado en claro y oscuro (valor-destacado es navy en claro) */
+  }
+
+  &:active {
+    background-color: var(--color-surface-variant);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+// Opción recomendada: borde doble en success y fondo verdoso (sin alto fijo, la descripción ocupa dos líneas)
+// El fondo es siempre claro (primitivo), así que el texto va fijo en gray-900 también en oscuro
+// La etiqueta va centrada en vertical y la descripción se corta y sigue abajo si no cabe a su lado
+.card--recomendado {
+  min-block-size: 6rem; /* 96 px */
+  padding-block-start: var(--space-2); /* 8 px: con la fila de 76, la etiqueta queda en el centro exacto de los 96 */
+  padding-block-end: var(--space-2); /* 8 px: 2 + 8 + 76 + 8 + 2 = 96 */
+  border: 2px solid var(--color-success);
+  background-color: var(--color-success-50);
+  color: var(--color-gray-900);
+
+  .card__opcion-fila {
+    align-items: center;
+  }
+
+  .card__opcion-titulo {
+    white-space: nowrap; /* el título va en una línea por encima de la etiqueta: no chocan en vertical */
+  }
+}
+
+.card__opcion-fila {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2); /* 8 px */
+}
+
+.card__opcion-textos {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.card__opcion-titulo {
+  display: block;
+  font-size: var(--font-size-title-2); /* 20 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-title-2); /* 28 px */
+}
+
+.card__opcion-desc {
+  display: block;
+  font-size: var(--font-size-body); /* 16 px */
+  line-height: var(--font-line-body); /* 24 px */
+}
+
+.card__opcion-etiqueta {
+  font-size: var(--font-size-body-sm); /* 14 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-body-sm); /* 20 px */
+  color: var(--color-success);
+  white-space: nowrap;
+}
+
+// Tarjeta Aprende · fondo cyan-50 en claro y cyan-800 en oscuro, casilla pequeña a la derecha (86 px)
+.card--aprende {
+  flex-direction: row;
+  flex-wrap: wrap; /* en móvil la casilla y el «Ahora no» pueden bajar de línea */
+  align-items: center;
+  gap: var(--space-checkbox-gap); /* 22 px */
+  margin-block-start: calc(-1 * var(--space-1)); /* el hueco tras las opciones es de 12 px (16 del stack − 4) */
+  padding-block: var(--space-field-block); /* 6 px */
+  padding-inline: var(--space-3); /* 12 px */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card); /* 20 px */
+  background-color: light-dark(var(--color-cyan-50), var(--color-cyan-800));
+  color: var(--color-on-background);
+
+  .choice {
+    margin-block-start: 0; /* la casilla va centrada en vertical en la tarjeta, sin el margen del formulario */
+  }
+}
+
+.card__aprende-titulo {
+  color: var(--color-valor-destacado); /* navy en claro, dorado en oscuro */
+}
+
+// Tarjeta de registro · fila de gasto del historial (62 px, radio 20): concepto a la izquierda e importe a la derecha
+.card--registro {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2); /* 8 px */
+  block-size: 3.875rem; /* 62 px */
+  padding-block: var(--space-2); /* 8 px */
+  padding-inline: var(--space-keypad-gap) var(--space-card-inner); /* 10 px / 11 px */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card); /* 20 px */
+  background-color: var(--color-surface);
+}
+
+.card__registro-textos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1); /* 4 px */
+  min-inline-size: 0;
+}
+
+.card__registro-importe {
+  margin: 0;
+  font-size: var(--font-size-title-2); /* 20 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-title-2); /* 28 px */
+  color: var(--color-on-surface-variant);
+  white-space: nowrap;
+}
+
+// Lista de registros de una semana: sin márgenes ni viñetas del navegador
+.registros-lista {
+  margin-block-start: 0;
+  margin-block-end: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Total de la semana en la cabecera de cada bloque (16 px negrita)
+.semana-total {
+  margin: 0;
+  font-size: var(--font-size-body); /* 16 px */
+  font-weight: var(--font-weight-bold);
+  line-height: 1.1875rem; /* 19 px: caja recortada del mockup */
+  color: var(--color-on-surface);
+}
+
+// Tarjeta de datos · informe sin franja ni píldora (Mi mes: 380 × 102, radio 20, padding 13 y 3,5/9,5)
+.card--datos {
+  gap: 0.3125rem; /* 5 px */
+  padding-block: 0.21875rem 0.59375rem; /* 3,5 px / 9,5 px */
+  padding-inline: 0.8125rem; /* 13 px */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card); /* 20 px */
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+}
+
+.card__datos-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2); /* 8 px */
+}
+
+.card__datos-titulo {
+  margin: 0;
+  font-size: var(--font-size-24); /* 24 px */
+  line-height: var(--font-line-32); /* 32 px */
+  font-weight: var(--font-weight-regular);
+}
+
+.card__datos-editar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1); /* 4 px */
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  font-family: var(--font-family-interface);
+  cursor: pointer;
+  line-height: 0.5rem; /* 8 px: caja recortada del mockup */
+  white-space: nowrap;
+}
+
+// Lápiz de editar junto al texto: SVG en línea en el HTML, con el color del enlace
+// (stroke=currentColor). La versión anterior usaba mask-image con un SVG externo,
+// que no se pinta en todos los navegadores/orígenes y el icono desaparecía
+.card__datos-editar-icono {
+  flex-shrink: 0;
+  inline-size: 1rem; /* 16 px */
+  block-size: 1rem;
+}
+
+.card__datos-desc {
+  margin: 0;
+  font-size: var(--font-size-body-sm); /* 14 px */
+  line-height: 0.5rem; /* 8 px: caja recortada del mockup */
+}
+
+// Tarjeta de ritmo semanal · variante de la de saldo para Mi mes (380 × 134, radio 26)
+.card--ritmo {
+  block-size: 8.375rem; /* 134 px */
+  gap: 1.125rem; /* 18 px entre el grupo título+cifra y el pie */
+  padding-block: var(--space-chip-gap); /* 5 px */
+  padding-inline: var(--space-px-31); /* 31 px */
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-26); /* 26 px */
+
+  .card--saldo__principal {
+    gap: 0;
+  }
+}
+
+// Tarjeta con fecha corta · fila única de 52 px sin mensaje (lista de Mi mes)
+.card--fecha-corta {
+  block-size: 3.25rem; /* 52 px */
+  padding-block: var(--space-keypad-gap); /* 10 px */
+  padding-inline: var(--space-card-inner); /* 11 px */
+
+  .card__heading {
+    gap: 0;
+  }
+}

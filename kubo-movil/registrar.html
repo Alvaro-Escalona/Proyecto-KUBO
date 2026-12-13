@@ -10,19 +10,16 @@
 </head>
 <body>
   <a class="u-skip-link" href="#main">Saltar al contenido</a>
-  <header class="site-header">
-    <a class="site-header__brand" href="index.html">Entra en tu espacio</a>
-  </header>
-  
-  <main id="main" class="o-container o-stack">
-    <h1>Registrar</h1>
-    <p class="text text--caption">Continúa con tu cuenta o crea una nueva.</p>
-    <div class="o-stack">
-      <button class="button" type="button">Registarte</button>
-      <button class="button button--secondary" type="button">Iniciar sesión</button>
-      <p class="text text--caption">o</p>
-      <button class="button button--secondary" type="button">Continuar con Google</button>
-      <button class="button button--secondary" type="button">Continuar con Apple</button>
+
+  <main id="main" class="o-container o-stack o-stack--auth auth-pagina">
+    <h1 class="cabecera-bienvenida"><span class="cabecera-bienvenida__intro">Bienvenido a</span><span class="cabecera-bienvenida__marca">KUBO</span></h1>
+    <p class="auth-subtitulo auth-subtitulo--centrado u-desktop-only">Continúa con tu cuenta o crea una nueva.</p>
+    <div class="registro-opciones">
+      <a class="button button--secondary" href="iniciar-sesion.html">Iniciar sesión</a>
+      <a class="button button--secondary registro-opciones__segundo" href="registrarse.html">Registarte</a>
+      <p class="formulario__separador" aria-hidden="true"><span>o</span></p>
+      <button class="button button--secondary button--sm" type="button"><img class="button__icon button__icon--sm" src="img/google.svg" alt="" width="32" height="32">Continuar con Google</button>
+      <button class="button button--secondary button--sm formulario__social" type="button"><img class="button__icon button__icon--sm" src="img/apple.svg" alt="" width="32" height="32">Continuar con Apple</button>
     </div>
   </main>
 </body>

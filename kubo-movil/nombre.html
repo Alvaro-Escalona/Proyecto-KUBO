@@ -10,17 +10,21 @@
 </head>
 <body>
   <a class="u-skip-link" href="#main">Saltar al contenido</a>
-  <header class="site-header">
-    <a class="site-header__brand" href="index.html">¿Cómo quieres llamarte?</a>
-  </header>
-  
-  <main id="main" class="o-container o-stack">
-    <h1>Nombre</h1>
-    <form class="o-stack" action="#" method="post">
-      <p class="text text--body">Bienvenido a KUBO</p>
-      <div class="field"><label class="field__label" for="nombre">Tu nombre</label><input class="input" id="nombre" name="nombre" type="text" autocomplete="given-name"></div>
-      <p class="text text--caption">Este nombre aparecerá en tu panel.</p>
-      <button class="button" type="submit">Empezar</button>
+
+  <ol class="pasos" aria-label="Progreso del registro">
+    <li class="pasos__punto pasos__punto--actual" aria-current="step"></li>
+    <li class="pasos__punto"></li>
+    <li class="pasos__punto"></li>
+    <li class="pasos__punto"></li>
+    <li class="pasos__punto"></li>
+  </ol>
+
+  <main id="main" class="o-container auth-pagina">
+    <h1 class="cabecera-bienvenida cabecera-bienvenida--nombre"><span class="cabecera-bienvenida__intro">Bienvenido a</span><span class="cabecera-bienvenida__marca">KUBO</span></h1>
+    <p class="auth-subtitulo u-desktop-only">Personaliza tu espacio para sentirlo más tuyo.</p>
+    <form class="formulario formulario--nombre" action="explicacion.html" method="get">
+      <div class="field field--primero"><label class="field__label u-visually-hidden" for="nombre">Tu nombre</label><input class="input" id="nombre" name="nombre" type="text" autocomplete="given-name" placeholder="¿Cómo quieres llamarte?"></div>
+      <button class="button button--empezar" type="submit">Empezar</button>
     </form>
   </main>
 </body>
