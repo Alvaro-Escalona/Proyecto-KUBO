@@ -58,12 +58,11 @@ La IA me ha servido de guía y de ayuda para ordenar el trabajo. Las decisiones 
 
 **Pendientes:**
 
-1. Meter el JavaScript de `entorno-cliente`. Ya está la parte de lectura con json-server (`npm run api` en `kubo-movil/`): la Principal, Kubos, el detalle `kubo.html?id=…` y Revisión pintan los datos de `db.json`, y Mi mes ya tiene sus diálogos funcionando en la página. Queda guardar de verdad: registrar el gasto, crear/apartar kubos, guardar Mi mes en la API, aplicar el ajuste de Revisión, el acceso y el contacto. El CSS ya tiene el estado de error con `aria-invalid` preparado para la validación.
+1. El JavaScript de `entorno-cliente`. La parte de lectura ya está en `kubo-movil/` con json-server (`npm run api`): la Principal, Kubos, el detalle `kubo.html?id=…` y Revisión pintan los datos de `db.json`, y Mi mes ya tiene sus diálogos funcionando en la página. El guardado de datos (registrar gastos, crear/apartar kubos, Mi mes, Revisión, acceso y contacto) se trabaja en el módulo de DWEC junto con `entorno-cliente`, como marca el enunciado de la órbita. El CSS ya tiene el estado de error con `aria-invalid` preparado para la validación.
 2. Publicar `kubo-movil/` en GitHub Pages. Hecho: la app está en https://alvaro-escalona.github.io/Proyecto-KUBO/ y el modo sin servidor de `js/almacen.js` (en `github.io` lee `db.json` con copia en `localStorage`) la hace funcionar sin json-server.
 3. Sincronizar en Figma el cambio de alias de `color/on-error` y la tabla de contraste.
-4. Aplicar `@layer` de verdad en el Sass, ahora el orden va por el orden de los `@use`.
+4. Aplicar `@layer` de verdad en el Sass: hecho — cada parcial lleva su CSS dentro de su capa (`settings`, `generic`, `elements`, `objects`, `components`, `utilities`), así el orden lo garantiza el navegador y no el orden de los `@use`.
 5. El fichero `_desktop.scss` es muy grande (3.145 líneas) y va el último. Funciona, pero habría que partirlo si la app crece.
 6. En Figma no hay wireframes rediseñados: probé Stitch y no cambiaba la estructura, así que dejé los wireframes tal cual, como está anotado en el `ORBITA2.md`.
 7. No he podido adaptar del todo todas las páginas con los breakpoints: cuando ponía un breakpoint se me rompía el diseño en otro punto de la interfaz, así que quedan páginas por adaptar del todo y hay que seguir revisándolas con calma.
-8. A última hora, revisando todo, me di cuenta de que en Registro se me había roto el diseño en móvil (diría que por los breakpoints del ordenador), intenté arreglarlo con OpenCode y no pude del todo, y después me di cuenta de que en la versión web también se me había roto el diseño y no me dio tiempo a arreglarlo porque son las 5:46 de la mañana.
-9. Hay funcionalidades que no están hechas porque todavía no las hemos hecho en `entorno-cliente`: al guardar el registro de un gasto, al crear o apartar un kubo, al guardar los datos de Mi mes, al aplicar el ajuste de Revisión, y el acceso y el contacto. En `kubo-movil` esas pantallas ya están maquetadas y leen los datos, pero como el guardado aún no existe en `entorno-cliente`, aquí tampoco están terminadas.
+

@@ -1,3 +1,4 @@
+@layer components {
 // Diálogo · ventana emergente nativa (<dialog>) para editar datos (Mi mes)
 // Se abre con botones [data-dialog] y se cierra con Esc, la × o Cancelar (method="dialog")
 
@@ -677,4 +678,6 @@ dialog.dialogo--ejemplo {
   strong {
     color: var(--color-on-surface);
   }
+}
+
 }

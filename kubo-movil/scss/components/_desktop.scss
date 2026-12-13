@@ -1,4 +1,5 @@
 @use "../tools" as *;
+@layer components {
 
 // Escritorio (≥48 rem o puntero fino) · capa de adaptación web sobre los mockups de 1440 de Figma.
 // En móvil no cambia nada: todo el layout de escritorio vive en el media query de abajo.
@@ -3145,4 +3146,6 @@
       flex: 1 1 0;
     }
   }
+}
+
 }

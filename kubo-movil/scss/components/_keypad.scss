@@ -1,3 +1,4 @@
+@layer components {
 // Teclado numérico · panel de teclas del registro de gasto (mockup Registro: 380 × 272, celdas 111 × 50)
 .keypad {
   display: grid;
@@ -54,4 +55,6 @@
   mask-repeat: no-repeat;
   -webkit-mask-position: center;
   mask-position: center;
+}
+
 }

@@ -1,3 +1,4 @@
+@layer components {
 // Cabecera — barra superior navy (Figma 929:2895: 412 × 50, fondo Color/primary)
 .header {
   display: flex;
@@ -60,4 +61,6 @@
   font-size: var(--font-size-36); /* 36 px */
   line-height: 3.125rem;
   text-align: center;
+}
+
 }

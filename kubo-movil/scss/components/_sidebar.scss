@@ -1,3 +1,4 @@
+@layer components {
 // Sidebar · menú lateral móvil que se abre desde el avatar (mockup Side bar: 279 × 917 navy)
 // Sin «Modo Pro»: Usuario, Ajustes, interruptor de modo y Cerrar sesión abajo
 
@@ -133,4 +134,6 @@
   .interruptor__bola {
     transition: none;
   }
+}
+
 }

@@ -1,3 +1,4 @@
+@layer components {
 // Mensaje de ritmo semanal · átomo de Figma (píldora de estado, 24 px de alto)
 // Estados de Figma: success, warning y error. Siempre va dentro de la tarjeta de saldo (navy).
 .mensaje-ritmo {
@@ -82,4 +83,6 @@
   .mensaje-ritmo__texto {
     min-inline-size: 0;
   }
+}
+
 }

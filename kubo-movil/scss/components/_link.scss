@@ -1,3 +1,4 @@
+@layer components {
 // Enlace · átomo "Ver todo" de Figma (874:830): Regular 14/20, sin subrayado.
 // Estados de Figma: Predeterminada (on-background) y Variante2 = variable "color/Color"
 // de la colección Semánticos: Claro → cyan/500, Oscuro → gold/500 (= color/secondary).
@@ -16,4 +17,6 @@
   &:focus-visible {
     color: var(--link-color-hover);
   }
+}
+
 }

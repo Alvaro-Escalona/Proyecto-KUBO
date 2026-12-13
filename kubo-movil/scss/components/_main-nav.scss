@@ -1,3 +1,4 @@
+@layer components {
 // Navegación principal inferior · barra fija (Figma 966:8180: 412 × 62, borde superior 1 px)
 .main-nav {
   position: fixed;
@@ -87,4 +88,6 @@ body:has(.main-nav) {
   font-size: var(--font-size-body-sm); /* 14 px */
   line-height: 0.5rem; /* 8 px: alto de la caja de texto en Figma */
   white-space: nowrap;
+}
+
 }

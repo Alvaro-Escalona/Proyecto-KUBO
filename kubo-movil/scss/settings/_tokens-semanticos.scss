@@ -1,3 +1,4 @@
+@layer settings {
 // Semánticos: Claro / Oscuro con light-dark()
 // Cada valor apunta a un token primitivo (var(--color-...)), nunca a un hex suelto:
 // si cambia el primitivo en Figma, aquí se cambia una sola vez (Órbita 3, paso 3).
@@ -27,4 +28,6 @@
   --color-track: light-dark(var(--color-gray-300), var(--color-gray-300)); /* Token semántico Claro/Oscuro. Pista de las barras de progreso de los Kubos. */
   --color-valor-destacado: light-dark(var(--color-navy-800), var(--color-gold-500)); /* Token semántico Claro/Oscuro. Cifra destacada dentro de las tarjetas (navy en Claro, oro en Oscuro). */
   --color-warning: light-dark(var(--color-warning-bg-500), var(--color-warning-bg-500)); /* Token semántico Claro/Oscuro. Fondo de avisos de advertencia no bloqueantes. */
+}
+
 }

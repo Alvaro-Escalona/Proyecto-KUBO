@@ -1,3 +1,4 @@
+@layer components {
 // Formulario · campos de las pantallas de acceso (mockup Iniciar sesión 347:2142)
 
 // Bloque de título de acceso: marca KUBO + título, centrados (326 px, desde y=70)
@@ -1003,4 +1004,6 @@
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
   }
+}
+
 }

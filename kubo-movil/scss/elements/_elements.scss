@@ -1,3 +1,4 @@
+@layer elements {
 body {
   font-family: var(--font-family-interface), system-ui, sans-serif;
   color: var(--color-on-background);
@@ -10,3 +11,5 @@ p { text-wrap: pretty; }
 // El dorado de secondary sobre fondo claro daría 1,87:1; en la app todos los
 // enlaces llevan su componente (.link, .volver, .main-nav__link…), que manda.
 a { color: var(--color-on-surface-accent); }
+
+}

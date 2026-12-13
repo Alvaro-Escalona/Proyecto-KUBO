@@ -1,3 +1,4 @@
+@layer components {
 // Botón · CTA principal dorado (alto 88, radio 28, texto 36)
 .button {
   display: inline-flex;
@@ -153,4 +154,6 @@
   .button {
     transition: none;
   }
+}
+
 }

@@ -1,3 +1,4 @@
+@layer components {
 // Texto base: fuente de interfaz y cuerpo normal
 .text {
   margin: 0;
@@ -84,4 +85,6 @@
 .text--caption {
   font-size: var(--font-size-meta);
   line-height: var(--font-line-meta);
+}
+
 }
