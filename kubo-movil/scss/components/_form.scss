@@ -358,6 +358,14 @@
 
   .selector-kubos {
     flex-wrap: nowrap;
+    /* La fila no puede ensanchar la página: sin tope de ancho, el mínimo
+       del fieldset (la fila entera de tarjetas que genera el JS) mandaba
+       sobre el contenedor y solo se veía una tarjeta a todo ancho. Con el
+       ancho contenido, el 33% de cada tarjeta se mide sobre la pantalla
+       (3 visibles) y el resto desliza dentro con scroll horizontal. */
+    inline-size: 100%;
+    max-inline-size: 100%;
+    min-inline-size: 0;
     overscroll-behavior-inline: contain;
   }
 

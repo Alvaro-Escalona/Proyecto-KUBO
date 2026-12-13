@@ -1500,6 +1500,9 @@
   .pagina--registro .selector-kubo__libres {
     margin-inline-start: auto;
     font-size: var(--font-size-body);
+    /* La base trae line-height de 8 px (caja recortada del mockup móvil):
+       con el cuerpo de 16 px de escritorio los glifos se cortaban por arriba */
+    line-height: var(--font-line-body);
   }
 
   .pagina--registro .selector-kubo:has(.selector-kubo__control:checked) {
