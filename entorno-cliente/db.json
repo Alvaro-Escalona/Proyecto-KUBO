@@ -4,19 +4,31 @@
       "id": "comida",
       "nombre": "Comida",
       "icono": "🍖",
-      "presupuesto": 0
+      "presupuesto": 292.82
     },
     {
       "id": "ocio",
       "nombre": "Ocio",
       "icono": "🎬",
-      "presupuesto": 0
+      "presupuesto": 122.01
     },
     {
       "id": "transporte",
       "nombre": "Transporte",
       "icono": "🚌",
-      "presupuesto": 0
+      "presupuesto": 73.2
+    },
+    {
+      "id": "mascotas",
+      "nombre": "mascotas",
+      "icono": "perro",
+      "presupuesto": 61.97
+    },
+    {
+      "id": "ropa",
+      "nombre": "Ropa",
+      "icono": "ropa",
+      "presupuesto": 80
     }
   ],
   "gastos": [],

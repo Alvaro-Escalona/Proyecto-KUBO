@@ -51,6 +51,22 @@ function limpiarHTML(contenedor) {
     }
 }
 
+// icono elegido al crear el kubo (valor del campo "icono")
+const ICONOS_POR_ICONO = {
+    perro: 'perro',
+    gato: 'gato',
+    ropa: 'ropa',
+    gym: 'gym',
+    suscripciones: 'suscripciones',
+    regalo: 'regalo',
+    viaje: 'viaje',
+    plus: 'plus',
+    comida: 'comida',
+    cine: 'cine',
+    transporte: 'transporte',
+    regalo2: 'regalo'
+};
+
 // el icono de un kubo: la imagen de su categoría en img/; si no hay para esa categoría, su emoji de db.json
 const ICONOS_KUBOS = {
     comida: 'comida',
@@ -67,7 +83,7 @@ const ICONOS_KUBOS = {
 };
 
 function crearIconoKubo(kubo) {
-    const categoria = ICONOS_KUBOS[kubo.id];
+    const categoria = ICONOS_POR_ICONO[kubo.icono] || ICONOS_KUBOS[kubo.id];
     if (categoria) {
         const icono = document.createElement('img');
         icono.className = 'card__icon';

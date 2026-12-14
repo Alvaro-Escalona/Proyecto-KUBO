@@ -1,5 +1,5 @@
 // cargar todos los datos que necesita la app desde la API
-/* global gastadoDeLaSemana */
+/* global gastadoDeLaSemana, crearIconoKubo */ // esta linea es nueva
 async function cargarDatos() {
     const kubos = await obtenerTodos('kubos');
     const registros = await obtenerTodos('gastos');
@@ -25,6 +25,15 @@ function avisoLi(texto) {
     return envolverLi(aviso);
 }
 
+// fecha local en formato AAAA-MM-DD (esta linea es nueva)
+// toISOString se va a UTC: a medianoche el lunes saldría como domingo
+function aISO(fecha) { // esta linea es nueva
+    const anio = fecha.getFullYear(); // esta linea es nueva
+    const mes = String(fecha.getMonth() + 1).padStart(2, '0'); // esta linea es nueva
+    const dia = String(fecha.getDate()).padStart(2, '0'); // esta linea es nueva
+    return `${anio}-${mes}-${dia}`; // esta linea es nueva
+} // esta linea es nueva
+
 // pintar la portada
 // pintar la portada
 async function pintarPortada() {
@@ -38,18 +47,20 @@ async function pintarPortada() {
         const presupuestos = presupuestosKubos(resumen.disponibleMes, resumen.margen);
 
         const { kubos: kubosApi, registros, kubosConFecha } = await cargarDatos();
-        const kubos = kubosApi
-            .filter(kubo => ['comida', 'ocio', 'transporte'].includes(kubo.id))
-            .map(kubo => ({ ...kubo, presupuesto: presupuestos[kubo.id] || 0 }));
+        const kubos = kubosApi.map(kubo =>
+            ['comida', 'ocio', 'transporte'].includes(kubo.id)
+                ? { ...kubo, presupuesto: presupuestos[kubo.id] || 0 }
+                : kubo
+        );
 
         limpiarHTML(caja);
 
         const hoy = new Date();
-        const hoyISO = hoy.toISOString().slice(0, 10);
+        const hoyISO = aISO(hoy); // esta linea es nueva: antes toISOString, se iba a UTC
         const diasSemana = hoy.getDay() === 0 ? 7 : hoy.getDay();
         const lunesSemana = new Date(hoy);
         lunesSemana.setDate(hoy.getDate() - (diasSemana - 1));
-        const lunesISO = lunesSemana.toISOString().slice(0, 10);
+        const lunesISO = aISO(lunesSemana); // esta linea es nueva: antes toISOString
         const gastadoSemana = (registros || [])
             .filter(gasto => gasto.fecha >= lunesISO && gasto.fecha <= hoyISO)
             .reduce((total, gasto) => total + (Number(gasto.importe) || 0), 0);
@@ -62,24 +73,23 @@ async function pintarPortada() {
         if (ritmoSem) {
             ritmoSem.textContent = formatearEuros(resumen.disponibleSemana);
         }
+        // ritmo diario objetivo: el semanal partido entre 7 (esta linea es nueva)
         const ritmoDiario = document.querySelector('#ritmo-diario');
-        const ritmoDiarioValor = resumen.disponibleMes > 0 && new Date().getDate() > 0
-            ? resumen.disponibleMes / new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0).getDate()
-            : 0;
+        const ritmoDiarioValor = resumen.disponibleSemana / 7; // esta linea es nueva
         if (ritmoDiario) {
-            ritmoDiario.textContent = `~ ${formatearEuros(ritmoDiarioValor)}`;
+            ritmoDiario.textContent = `≈ ${formatearEuros(ritmoDiarioValor)}`; // esta linea es nueva: antes ~
         }
 
         const loQueTocaHastaHoy = resumen.disponibleSemana * (diasSemana / 7);
         resumen.buenRitmo = gastadoSemana <= loQueTocaHastaHoy;
 
-        const gastadoHoy = (registros || [])
-            .filter(gasto => gasto.fecha === hoyISO)
-            .reduce((total, gasto) => total + (Number(gasto.importe) || 0), 0);
-        const llevasDia = document.querySelector('#llevas-dia');
-        if (llevasDia) {
-            llevasDia.textContent = `~ ${formatearEuros(gastadoHoy)}`;
-        }
+        // tu ritmo diario: media real de la semana (gastado ÷ días transcurridos),
+        // que es con lo que se compara el ritmo diario objetivo de la píldora (esta linea es nueva)
+        const llevasDia = document.querySelector('#llevas-dia'); // esta linea es nueva
+        if (llevasDia) { // esta linea es nueva
+            const tuRitmoDiario = diasSemana > 0 ? gastadoSemana / diasSemana : 0; // esta linea es nueva
+            llevasDia.textContent = `≈ ${formatearEuros(tuRitmoDiario)}`; // esta linea es nueva: antes ~
+        } // esta linea es nueva
         const saldoFechaWeb = document.querySelector('.saldo-fecha-web');
         if (saldoFechaWeb) {
             saldoFechaWeb.textContent = rangoSemanaActual().replace('del ', 'Del ').replace(' al ', ' al ');
@@ -147,26 +157,53 @@ async function pintarPortada() {
             });
         }
 
-        // tarjetas del registro rápido con el disponible real de cada kubo
-        document.querySelectorAll('.registro-rapido__kubo').forEach(tarjeta => {
-            const nombre = tarjeta.querySelector('.registro-rapido__nombre')?.textContent?.trim().toLowerCase() || '';
-            const id = nombre.includes('ocio') ? 'ocio'
-                : nombre.includes('transporte') ? 'transporte'
-                : 'comida';
-            const kubo = kubos.find(item => item.id === id);
-            const libres = tarjeta.querySelector('.registro-rapido__libres');
-            if (libres && kubo) {
+        // tarjetas del registro rápido con todos los kubos y su disponible real
+        const contenedorRapido = document.querySelector('.registro-rapido__kubos');
+        if (contenedorRapido) {
+            limpiarHTML(contenedorRapido);
+            kubos.forEach((kubo, indice) => {
+                const tarjeta = document.createElement('div');
+                tarjeta.className = `registro-rapido__kubo${indice === 0 ? ' registro-rapido__kubo--seleccionado' : ''}`;
+
+                const nombre = document.createElement('p');
+                nombre.className = 'registro-rapido__nombre';
+                const icono = document.createElement('img');
+                icono.className = 'registro-rapido__icono';
+                icono.src = `img/categoria-${kubo.icono || kubo.id}.svg`;
+                icono.alt = '';
+                icono.width = 32;
+                icono.height = 32;
+                nombre.appendChild(icono);
+                nombre.appendChild(document.createTextNode(kubo.nombre));
+                tarjeta.appendChild(nombre);
+
+                const libres = document.createElement('p');
+                libres.className = 'registro-rapido__libres';
                 const gastado = gastadoDeLaSemana(kubo.id, registros, resumen.semana.actual);
                 const restante = (kubo.presupuesto / resumen.semana.total) - gastado;
                 libres.textContent = `${formatearEuros(restante)} libres`;
-            }
-        });
+                tarjeta.appendChild(libres);
 
-        // los kubos con fecha solo se enseñan si el usuario ha apartado alguno
-        const seccionFecha = document.querySelector('.kubos-fecha-principal');
-        if (seccionFecha) {
-            seccionFecha.hidden = !kubosConFecha || kubosConFecha.length === 0;
+                contenedorRapido.appendChild(tarjeta);
+            });
         }
+
+        // en la principal la sección se enseña siempre: con apartados, sus tarjetas; sin ellos, un aviso (esta linea es nueva)
+        const seccionFecha = document.querySelector('.kubos-fecha-principal'); // esta linea es nueva
+        if (seccionFecha) { // esta linea es nueva
+            seccionFecha.hidden = false; // esta linea es nueva
+        } // esta linea es nueva
+        const listaFechaPrincipal = document.querySelector('.kubos-fecha-principal ul'); // esta linea es nueva
+        if (listaFechaPrincipal) { // esta linea es nueva
+            limpiarHTML(listaFechaPrincipal); // esta linea es nueva
+            if (kubosConFecha && kubosConFecha.length > 0) { // esta linea es nueva
+                kubosConFecha.forEach(kuboFecha => { // esta linea es nueva
+                    listaFechaPrincipal.appendChild(envolverLi(crearTarjetaFecha(kuboFecha))); // esta linea es nueva
+                }); // esta linea es nueva
+            } else { // esta linea es nueva
+                listaFechaPrincipal.appendChild(avisoLi('No hay todavía kubos con fecha apartados')); // esta linea es nueva
+            } // esta linea es nueva
+        } // esta linea es nueva
         const listaFecha = document.querySelector('#lista-fecha');
         if (listaFecha && kubosConFecha) {
             limpiarHTML(listaFecha);
@@ -255,9 +292,11 @@ async function pintarKubos() {
         const resumenKubos = calcularResumenUsuario(sesionKubos);
         const presupuestosKubosUsuario = presupuestosKubos(resumenKubos.disponibleMes, resumenKubos.margen);
         const { kubos: kubosApi, registros, kubosConFecha } = await cargarDatos();
-        const kubos = kubosApi
-            .filter(kubo => ['comida', 'ocio', 'transporte'].includes(kubo.id))
-            .map(kubo => ({ ...kubo, presupuesto: presupuestosKubosUsuario[kubo.id] || 0 }));
+        const kubos = kubosApi.map(kubo =>
+            ['comida', 'ocio', 'transporte'].includes(kubo.id)
+                ? { ...kubo, presupuesto: presupuestosKubosUsuario[kubo.id] || 0 }
+                : kubo
+        );
 
         // guardar los nombres y rellenar las casillas del filtro por kubo
         const cajaKubos = document.querySelector('#filtro-kubo');
@@ -281,10 +320,7 @@ async function pintarKubos() {
             cajaKubos.appendChild(etiqueta);
         });
 
-        let presupuestoTotal = 0;
-        kubos.forEach(kubo => {
-            presupuestoTotal += kubo.presupuesto;
-        });
+        const presupuestoTotal = resumenKubos.disponibleMes;
 
         let gastadoTotal = 0;
         registros.forEach(registro => {
@@ -296,6 +332,15 @@ async function pintarKubos() {
         document.querySelector('#total-mes').textContent = formatearEuros(disponibleTotal);
         document.querySelector('#gastado-mes').textContent =
             `de ${formatearEuros(presupuestoTotal)} · ${formatearEuros(gastadoTotal)} gastados este mes`;
+
+        const totalPresupuesto = document.querySelector('#total-presupuesto');
+        if (totalPresupuesto) {
+            totalPresupuesto.textContent = formatearEuros(presupuestoTotal);
+        }
+        const totalGastado = document.querySelector('#total-gastado');
+        if (totalGastado) {
+            totalGastado.textContent = formatearEuros(gastadoTotal);
+        }
 
         limpiarHTML(lista);
         if (kubos.length === 0) {
@@ -340,6 +385,19 @@ async function pintarDetalle(id) {
         const tituloDetalle = document.querySelector('#detalle-titulo'); // esta linea es nueva
         if (tituloDetalle) { // esta linea es nueva
             tituloDetalle.textContent = kubo.nombre; // esta linea es nueva
+        } // esta linea es nueva
+
+        // el icono del título es el del kubo que se abre, no siempre el de Comida (esta linea es nueva)
+        const iconoTitulo = document.querySelector('#detalle-titulo-icono'); // esta linea es nueva
+        if (iconoTitulo) { // esta linea es nueva
+            const iconoNuevo = crearIconoKubo(kubo); // esta linea es nueva
+            iconoNuevo.className += ' detalle-titulo__icono'; // esta linea es nueva
+            iconoNuevo.id = 'detalle-titulo-icono'; // esta linea es nueva
+            if (iconoNuevo.tagName === 'IMG') { // esta linea es nueva
+                iconoNuevo.width = 36; // esta linea es nueva
+                iconoNuevo.height = 36; // esta linea es nueva
+            } // esta linea es nueva
+            iconoTitulo.replaceWith(iconoNuevo); // esta linea es nueva
         } // esta linea es nueva
 
         contenedor.appendChild(crearTarjetaKubo(kubo, registros, false, false, resumen));
@@ -489,7 +547,7 @@ function calcularResumenUsuario(sesion) {
         libre,
         disponibleMes,
         disponibleSemana,
-        buenRitmo: true,
+        // buenRitmo ya no viene fijo: lo calcula pintarPortada con el gasto real de la semana
         semana: {
             actual: semanaActual,
             total: semanaTotal,

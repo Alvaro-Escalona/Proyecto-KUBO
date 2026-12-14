@@ -1,5 +1,39 @@
 /* exported iniciarCrearKubo */
 
+function presupuestosKubosCrear(disponibleMes, margen) {
+    const comida = Math.round(disponibleMes * 0.60 * 100) / 100;
+    const ocioPorcentaje = margen < 0.2 ? 0.15 : 0.25;
+    const transportePorcentaje = margen < 0.2 ? 0.25 : 0.15;
+    const ocio = Math.round(disponibleMes * ocioPorcentaje * 100) / 100;
+    const transporte = Math.round(disponibleMes * transportePorcentaje * 100) / 100;
+    return { comida, ocio, transporte };
+}
+
+function datosUsuarioCrear(sesion) {
+    const ingresos = Number(sesion && sesion.ingresos) || 0;
+    const gastosFijos = Number(sesion && sesion.gastosFijos) || 0;
+    const objetivoAhorro = Number(sesion && sesion.objetivoAhorro) || 0;
+    const libre = ingresos - gastosFijos - objetivoAhorro;
+    const margen = ingresos > 0 ? libre / ingresos : 0;
+    return { ingresos, gastosFijos, objetivoAhorro, libre, margen };
+}
+
+function disponibleMesUsuario(sesion) {
+    const datos = datosUsuarioCrear(sesion);
+    const libre = datos.libre;
+    const margen = datos.margen;
+
+    let porcentajeColchon = 0;
+    if (libre > 0) {
+        if (margen >= 0.4) porcentajeColchon = 0.10;
+        else if (margen >= 0.2) porcentajeColchon = 0.06;
+        else if (margen >= 0.1) porcentajeColchon = 0.04;
+        else porcentajeColchon = 0.02;
+    }
+    const colchon = Math.round(libre * porcentajeColchon * 100) / 100;
+    return Math.round((libre - colchon) * 100) / 100;
+}
+
 function slugKubo(texto) {
     return String(texto).trim().toLowerCase()
         .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -59,23 +93,69 @@ function iniciarCrearKubo() {
     formulario.addEventListener('submit', async (evento) => {
         evento.preventDefault();
 
-        const nombreKubo = nombre.value.trim();
-        if (nombreKubo === '') {
-            window.alert('Escribe un nombre para el Kubo.');
-            return;
-        }
+        const categoria = document.querySelector('input[name="categoria"]:checked');
+        const nombreKubo = nombre.value.trim() !== ''
+            ? nombre.value.trim()
+            : (categoria ? categoria.value.charAt(0).toUpperCase() + categoria.value.slice(1) : 'Kubo');
 
         const importe = leerImporteCrear(tope.value);
         if (importe === null || importe <= 0) {
-            window.alert('Escribe un tope válido.');
+            console.error('Escribe un tope válido.');
             return;
         }
 
         const presupuesto = periodo === 'semana' ? Math.round(importe * 4 * 100) / 100 : importe;
         const icono = document.querySelector('input[name="icono"]:checked');
 
+    function actualizarBotonCrear() {
+        const categoria = document.querySelector('input[name="categoria"]:checked');
+        const nombreKubo = nombre.value.trim();
+        const texto = nombreKubo !== '' ? nombreKubo : (categoria ? categoria.value : 'Mascotas');
+        const capitalizado = texto.charAt(0).toUpperCase() + texto.slice(1);
+        botonGuardar.textContent = `Crear Kubo · ${capitalizado}`;
+    }
+
+    document.querySelectorAll('input[name="categoria"]').forEach(radio => {
+        radio.addEventListener('change', actualizarBotonCrear);
+    });
+    nombre.addEventListener('input', actualizarBotonCrear);
+    actualizarBotonCrear();
+
         botonGuardar.disabled = true;
         try {
+            const sesion = leerSesion();
+            const disponibleMes = disponibleMesUsuario(sesion);
+
+            const existentes = await obtenerTodos('kubos');
+            const datos = datosUsuarioCrear(sesion);
+            const presupuestosBase = presupuestosKubosCrear(disponibleMes, datos.margen);
+
+            // asegurar que los kubos base tienen su presupuesto real
+            await Promise.all(existentes.map(kubo => {
+                if (['comida', 'ocio', 'transporte'].includes(kubo.id) && (!kubo.presupuesto || Number(kubo.presupuesto) === 0)) {
+                    const nuevo = presupuestosBase[kubo.id];
+                    return actualizar('kubos', kubo.id, { ...kubo, presupuesto: nuevo });
+                }
+                return Promise.resolve();
+            }));
+
+            const existentesActualizados = await obtenerTodos('kubos');
+            const totalActual = existentesActualizados.reduce((total, kubo) => total + (Number(kubo.presupuesto) || 0), 0);
+
+            if (disponibleMes > 0 && presupuesto > disponibleMes) {
+                console.error('El tope no puede superar el disponible del mes.');
+                return;
+            }
+
+            // restar el nuevo tope en proporción a los existentes
+            if (disponibleMes > 0 && totalActual > 0) {
+                const factor = (disponibleMes - presupuesto) / totalActual;
+                await Promise.all(existentesActualizados.map(kubo => {
+                    const nuevo = Math.round((Number(kubo.presupuesto) || 0) * factor * 100) / 100;
+                    return actualizar('kubos', kubo.id, { ...kubo, presupuesto: nuevo });
+                }));
+            }
+
             await crear('kubos', {
                 id: slugKubo(nombreKubo),
                 nombre: nombreKubo,
@@ -84,7 +164,7 @@ function iniciarCrearKubo() {
             });
             window.location.assign('kubos.html');
         } catch (error) {
-            window.alert(`No se pudo crear el Kubo: ${error.message}`);
+            console.error(`No se pudo crear el Kubo: ${error.message}`);
         } finally {
             botonGuardar.disabled = false;
         }

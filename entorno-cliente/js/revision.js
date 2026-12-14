@@ -39,7 +39,8 @@ function iniciarRevision() {
             const gastos = await obtenerTodos('gastos');
             const sesion = leerSesion();
 
-            const mesActual = new Date().toISOString().slice(0, 7);
+            const hoy = new Date(); // esta linea es nueva
+            const mesActual = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}`; // esta linea es nueva: antes toISOString, se iba a UTC
             const hayMesAnterior = gastos.some(gasto => String(gasto.fecha).slice(0, 7) !== mesActual);
 
             if (!hayMesAnterior) {
@@ -120,16 +121,20 @@ function iniciarRevision() {
                     descAhorro.textContent = `Ahorro pasaría de ${formatearEuros(datos.objetivoAhorro)} a ${formatearEuros(datos.objetivoAhorro - diferencia)}`;
                 }
 
-                // kubo recomendado: el de mayor presupuesto
+                // kubo recomendado: nunca comida; ocio si margen >= 20%, si no transporte (esta linea es nueva)
                 try {
                     const kubos = await obtenerTodos('kubos');
                     if (kubos.length > 0) {
-                        const recomendadoKubo = kubos.reduce((mejor, kubo) =>
-                            (Number(kubo.presupuesto) || 0) > (Number(mejor.presupuesto) || 0) ? kubo : mejor
-                        , kubos[0]);
+                        const presupuestoOcio = Math.round(datos.disponibleMes * (datos.margen < 0.2 ? 0.15 : 0.25) * 100) / 100; // esta linea es nueva
+                        const presupuestoTransporte = Math.round(datos.disponibleMes * (datos.margen < 0.2 ? 0.25 : 0.15) * 100) / 100; // esta linea es nueva
+                        const presupuestosKubos = { ocio: presupuestoOcio, transporte: presupuestoTransporte }; // esta linea es nueva
+                        const recomendadoId = datos.margen >= 0.2 ? 'ocio' : 'transporte'; // esta linea es nueva
+                        const recomendadoKubo = kubos.find(kubo => kubo.id === recomendadoId); // esta linea es nueva
                         const descKubo = document.querySelector('#opcion-kubo-desc');
-                        if (descKubo) {
-                            descKubo.textContent = `Recortar de ${recomendadoKubo.nombre} (mayor presupuesto)`;
+                        if (descKubo && recomendadoKubo) {
+                            const desde = presupuestosKubos[recomendadoId]; // esta linea es nueva
+                            const hasta = Math.max(0, desde - diferencia); // esta linea es nueva
+                            descKubo.textContent = `${recomendadoKubo.nombre} pasaría de ${formatearEuros(desde)} a ${formatearEuros(hasta)} este mes`; // esta linea es nueva
                         }
                     }
                 } catch (error) {
@@ -171,9 +176,18 @@ function iniciarRevision() {
                     const kubos = await obtenerTodos('kubos');
                     const sesion = leerSesion();
                     const datos = datosUsuario(sesion);
+                    const hoyPanel = new Date(); // esta linea es nueva
+                    const mesActualPanel = `${hoyPanel.getFullYear()}-${String(hoyPanel.getMonth() + 1).padStart(2, '0')}`; // esta linea es nueva
                     const diferencia = (await obtenerTodos('gastos'))
-                        .filter(g => String(g.fecha).slice(0, 7) !== new Date().toISOString().slice(0, 7))
+                        .filter(g => String(g.fecha).slice(0, 7) !== mesActualPanel) // esta linea es nueva: antes toISOString
                         .reduce((t, g) => t + (Number(g.importe) || 0), 0) - datos.disponibleMes;
+
+                    // sin diferencia positiva no hay recorte que elegir: el panel no se abre (esta linea es nueva)
+                    if (diferencia <= 0) { // esta linea es nueva
+                        panelKubos.hidden = true; // esta linea es nueva
+                        botonKubo.setAttribute('aria-expanded', 'false'); // esta linea es nueva
+                        return; // esta linea es nueva
+                    } // esta linea es nueva
 
                     // presupuestos reales de los kubos (como en main.js)
                     const comidaPresupuesto = Math.round(datos.disponibleMes * 0.60 * 100) / 100;
@@ -190,20 +204,46 @@ function iniciarRevision() {
                     const recomendado = kubos.find(k => k.id === recomendadoId) || kubos.find(k => k.id !== 'comida');
 
                     limpiarHTML(listaKubos);
+                    let seleccionadoId = recomendado ? recomendado.id : null; // esta linea es nueva
                     kubos.forEach(kubo => {
                         if (kubo.id === 'comida') {
                             return; // comida no se toca
                         }
                         const presupuesto = presupuestos[kubo.id] || Number(kubo.presupuesto) || 0;
                         const nuevoPresupuesto = Math.max(0, presupuesto - diferencia);
-                        const li = document.createElement('li');
-                        li.textContent = `${kubo.nombre} pasaría de ${formatearEuros(presupuesto)} a ${formatearEuros(nuevoPresupuesto)}`;
-                        if (recomendado && kubo.id === recomendado.id) {
-                            li.style.fontWeight = 'bold';
-                            const etiqueta = document.createElement('span');
-                            etiqueta.textContent = ' (recomendado)';
-                            li.appendChild(etiqueta);
-                        }
+                        const esRecomendado = recomendado && kubo.id === recomendado.id; // esta linea es nueva
+
+                        const li = document.createElement('li'); // esta linea es nueva
+                        const boton = document.createElement('button'); // esta linea es nueva
+                        boton.type = 'button'; // esta linea es nueva
+                        boton.className = esRecomendado ? 'revision-kubo revision-kubo--elegido' : 'revision-kubo'; // esta linea es nueva
+
+                        const textos = document.createElement('span'); // esta linea es nueva
+                        textos.className = 'revision-kubo__textos'; // esta linea es nueva
+                        const nombreKubo = document.createElement('span'); // esta linea es nueva
+                        nombreKubo.className = 'revision-kubo__nombre'; // esta linea es nueva
+                        nombreKubo.textContent = kubo.nombre; // esta linea es nueva
+                        textos.appendChild(nombreKubo); // esta linea es nueva
+                        const detalleKubo = document.createElement('span'); // esta linea es nueva
+                        detalleKubo.className = 'revision-kubo__detalle'; // esta linea es nueva
+                        detalleKubo.textContent = `pasaría de ${formatearEuros(presupuesto)} a ${formatearEuros(nuevoPresupuesto)} este mes`; // esta linea es nueva
+                        textos.appendChild(detalleKubo); // esta linea es nueva
+                        boton.appendChild(textos); // esta linea es nueva
+
+                        if (esRecomendado) { // esta linea es nueva
+                            const etiqueta = document.createElement('span'); // esta linea es nueva
+                            etiqueta.className = 'revision-kubo__etiqueta'; // esta linea es nueva
+                            etiqueta.textContent = 'RECOMENDADO'; // esta linea es nueva
+                            boton.appendChild(etiqueta); // esta linea es nueva
+                        } // esta linea es nueva
+
+                        boton.addEventListener('click', () => { // esta linea es nueva
+                            seleccionadoId = kubo.id; // esta linea es nueva
+                            listaKubos.querySelectorAll('.revision-kubo--elegido').forEach(el => el.classList.remove('revision-kubo--elegido')); // esta linea es nueva
+                            boton.classList.add('revision-kubo--elegido'); // esta linea es nueva
+                        }); // esta linea es nueva
+
+                        li.appendChild(boton); // esta linea es nueva
                         listaKubos.appendChild(li);
                     });
 
@@ -219,12 +259,13 @@ function iniciarRevision() {
                     }
 
                     botonConfirmar.onclick = async () => {
-                        if (!recomendado) {
+                        if (!seleccionadoId) { // esta linea es nueva
                             return;
                         }
-                        const nuevoPresupuesto = Math.max(0, (Number(recomendado.presupuesto) || 0) - diferencia);
+                        // el recorte sale del presupuesto calculado que se enseña, no del de la API (esta linea es nueva)
+                        const nuevoPresupuesto = Math.max(0, (presupuestos[seleccionadoId] || 0) - diferencia); // esta linea es nueva
                         try {
-                            await actualizar('kubos', recomendado.id, { presupuesto: nuevoPresupuesto });
+                            await actualizar('kubos', seleccionadoId, { presupuesto: nuevoPresupuesto }); // esta linea es nueva
                             window.location.reload();
                         } catch (error) {
                             window.alert(`No se pudo aplicar el recorte: ${error.message}`);

@@ -32,6 +32,76 @@ function leerImporteRegistro(texto) {
     return Number(limpio);
 }
 
+// pintar el selector de kubos desde la API (incluye los creados por el usuario)
+async function pintarSelectorKubos() {
+    const fieldset = document.querySelector('.selector-kubos');
+    if (!fieldset) {
+        return;
+    }
+
+    try {
+        const kubos = await obtenerTodos('kubos');
+        limpiarHTML(fieldset);
+
+        kubos.forEach((kubo, indice) => {
+            const etiqueta = document.createElement('label');
+            etiqueta.className = 'selector-kubo';
+
+            const control = document.createElement('input');
+            control.className = 'selector-kubo__control u-visually-hidden';
+            control.type = 'radio';
+            control.name = 'kubo';
+            control.value = kubo.id;
+            if (indice === 0) {
+                control.checked = true;
+            }
+
+            const grupo = document.createElement('span');
+            grupo.className = 'selector-kubo__grupo';
+
+            const icono = document.createElement('img');
+            icono.className = 'card__icon';
+            icono.src = `img/categoria-${kubo.icono || 'plus'}.svg`;
+            icono.alt = '';
+            icono.width = 32;
+            icono.height = 32;
+
+            const nombre = document.createElement('span');
+            nombre.className = 'selector-kubo__nombre';
+            nombre.textContent = kubo.nombre;
+
+            grupo.appendChild(icono);
+            grupo.appendChild(nombre);
+
+            const libres = document.createElement('span');
+            libres.className = 'selector-kubo__libres';
+            libres.textContent = `${formatearEuros(kubo.presupuesto || 0)} € libres`;
+
+            etiqueta.appendChild(control);
+            etiqueta.appendChild(grupo);
+            etiqueta.appendChild(libres);
+            fieldset.appendChild(etiqueta);
+        });
+
+        // reenganchar el cambio de concepto
+        document.querySelectorAll('input[name="kubo"]').forEach(radio => {
+            radio.addEventListener('change', () => {
+                const concepto = document.querySelector('#concepto');
+                const importeConcepto = document.querySelector('.importe__concepto');
+                if (!concepto || !importeConcepto) {
+                    return;
+                }
+                const kubo = document.querySelector('input[name="kubo"]:checked');
+                const nombre = kubo ? kubo.value : '';
+                const texto = concepto.value.trim();
+                importeConcepto.textContent = `${nombre} · ${texto || 'sin concepto'}`;
+            });
+        });
+    } catch (error) {
+        console.error('No se pudieron cargar los kubos:', error);
+    }
+}
+
 // arranque de la página de registro
 function iniciarRegistro() {
     if (typeof haySesion === 'function' && !haySesion()) {
@@ -94,7 +164,17 @@ function iniciarRegistro() {
         radio.addEventListener('change', actualizarConcepto);
     });
     concepto.addEventListener('input', actualizarConcepto);
-    actualizarConcepto();
+
+    pintarSelectorKubos().then(() => {
+        const concepto = document.querySelector('#concepto');
+        const importeConcepto = document.querySelector('.importe__concepto');
+        if (concepto && importeConcepto) {
+            const kubo = document.querySelector('input[name="kubo"]:checked');
+            const nombre = kubo ? kubo.value : '';
+            const texto = concepto.value.trim();
+            importeConcepto.textContent = `${nombre} · ${texto || 'sin concepto'}`;
+        }
+    });
 
     // escritura con el teclado del ordenador (no solo con el ratón)
     document.addEventListener('keydown', (evento) => {

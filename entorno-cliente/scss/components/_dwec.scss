@@ -169,6 +169,26 @@ button.sidebar__enlace {
   display: none;
 }
 
+// hidden manda sobre el display de la clase (si no, Revisión enseña lo que el JS esconde) (esta linea es nueva)
+.o-grid[hidden],
+.revision-kubos[hidden],
+.card[hidden] {
+  display: none; // esta linea es nueva
+}
+
+// En escritorio, las tarjetas de kubo no se estiran con el alto sobrante: lo absorbe la de saldo (esta linea es nueva)
+.pagina--principal .principal-columna .section {
+  flex: none; // esta linea es nueva
+}
+
+.pagina--principal .principal-columna .o-grid {
+  flex: none; // esta linea es nueva
+}
+
+.pagina--principal .principal-columna .card--kubo {
+  block-size: auto; // esta linea es nueva
+}
+
 // Formularios de DWEC (Registrarse / Contacto): etiqueta visible, campo píldora de kubo-movil y ayudas
 .dwec-campo {
   margin-block-start: var(--space-4);
