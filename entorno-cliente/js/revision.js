@@ -46,7 +46,16 @@ function iniciarRevision() {
                 if (cifraPrevisto) cifraPrevisto.textContent = '—';
                 if (cifraReal) cifraReal.textContent = '—';
                 if (cifraDiferencia) cifraDiferencia.textContent = '—';
-                if (informeCifra) informeCifra.textContent = 'Sin datos de revisión todavía.';
+                if (informeCifra) informeCifra.textContent = 'Sin datos de revisión todavía: vuelve el mes que viene.';
+
+                const opciones = document.querySelector('.opciones-lista');
+                if (opciones) opciones.hidden = true;
+                const panel = document.querySelector('#panel-kubos');
+                if (panel) panel.hidden = true;
+                const aprende = document.querySelector('.card--aprende');
+                if (aprende) aprende.hidden = true;
+                const pregunta = document.querySelector('#restar-title');
+                if (pregunta) pregunta.hidden = true;
                 return;
             }
 
@@ -160,12 +169,67 @@ function iniciarRevision() {
             if (!abierto && listaKubos) {
                 try {
                     const kubos = await obtenerTodos('kubos');
+                    const sesion = leerSesion();
+                    const datos = datosUsuario(sesion);
+                    const diferencia = (await obtenerTodos('gastos'))
+                        .filter(g => String(g.fecha).slice(0, 7) !== new Date().toISOString().slice(0, 7))
+                        .reduce((t, g) => t + (Number(g.importe) || 0), 0) - datos.disponibleMes;
+
+                    // presupuestos reales de los kubos (como en main.js)
+                    const comidaPresupuesto = Math.round(datos.disponibleMes * 0.60 * 100) / 100;
+                    const ocioPorcentaje = datos.margen < 0.2 ? 0.15 : 0.25;
+                    const transportePorcentaje = datos.margen < 0.2 ? 0.25 : 0.15;
+                    const presupuestos = {
+                        comida: comidaPresupuesto,
+                        ocio: Math.round(datos.disponibleMes * ocioPorcentaje * 100) / 100,
+                        transporte: Math.round(datos.disponibleMes * transportePorcentaje * 100) / 100
+                    };
+
+                    // kubo recomendado: nunca comida; ocio si margen >= 20%, si no transporte
+                    const recomendadoId = datos.margen >= 0.2 ? 'ocio' : 'transporte';
+                    const recomendado = kubos.find(k => k.id === recomendadoId) || kubos.find(k => k.id !== 'comida');
+
                     limpiarHTML(listaKubos);
                     kubos.forEach(kubo => {
+                        if (kubo.id === 'comida') {
+                            return; // comida no se toca
+                        }
+                        const presupuesto = presupuestos[kubo.id] || Number(kubo.presupuesto) || 0;
+                        const nuevoPresupuesto = Math.max(0, presupuesto - diferencia);
                         const li = document.createElement('li');
-                        li.textContent = `${kubo.nombre} · ${formatearEuros(kubo.presupuesto)}`;
+                        li.textContent = `${kubo.nombre} pasaría de ${formatearEuros(presupuesto)} a ${formatearEuros(nuevoPresupuesto)}`;
+                        if (recomendado && kubo.id === recomendado.id) {
+                            li.style.fontWeight = 'bold';
+                            const etiqueta = document.createElement('span');
+                            etiqueta.textContent = ' (recomendado)';
+                            li.appendChild(etiqueta);
+                        }
                         listaKubos.appendChild(li);
                     });
+
+                    // botón de confirmar el recorte
+                    let botonConfirmar = panelKubos.querySelector('#confirmar-recorte');
+                    if (!botonConfirmar) {
+                        botonConfirmar = document.createElement('button');
+                        botonConfirmar.id = 'confirmar-recorte';
+                        botonConfirmar.className = 'button button--guardar';
+                        botonConfirmar.type = 'button';
+                        botonConfirmar.textContent = 'Aplicar recorte';
+                        panelKubos.appendChild(botonConfirmar);
+                    }
+
+                    botonConfirmar.onclick = async () => {
+                        if (!recomendado) {
+                            return;
+                        }
+                        const nuevoPresupuesto = Math.max(0, (Number(recomendado.presupuesto) || 0) - diferencia);
+                        try {
+                            await actualizar('kubos', recomendado.id, { presupuesto: nuevoPresupuesto });
+                            window.location.reload();
+                        } catch (error) {
+                            window.alert(`No se pudo aplicar el recorte: ${error.message}`);
+                        }
+                    };
                 } catch (error) {
                     console.error('No se pudo cargar los kubos de revisión:', error);
                 }
