@@ -175,6 +175,51 @@ async function pintarPortada() {
             });
         }
 
+        // tarjeta «Factura de la luz»: solo se enseña si hay datos de un mes anterior
+        const tarjetaFactura = document.querySelector('.card--factura');
+        const tituloFactura = document.querySelector('#factura-titulo');
+        if (tituloFactura) {
+            const mesLargo = new Date().toLocaleDateString('es-ES', { month: 'long' }).toUpperCase();
+            tituloFactura.textContent = `REVISIÓN · ${mesLargo}`;
+        }
+        if (tarjetaFactura) {
+            const mesActual = new Date().toISOString().slice(0, 7);
+            const gastosMesAnterior = (registros || []).filter(gasto => String(gasto.fecha).slice(0, 7) !== mesActual);
+            if (gastosMesAnterior.length === 0) {
+                tarjetaFactura.hidden = false;
+                const cifraFactura = tarjetaFactura.querySelector('.card__factura-cifra');
+                if (cifraFactura) {
+                    cifraFactura.textContent = '—';
+                }
+                const previstoTexto = tarjetaFactura.querySelector('.card__factura-previsto');
+                if (previstoTexto) {
+                    previstoTexto.textContent = '(sin datos todavía)';
+                }
+                const mensaje = tarjetaFactura.querySelector('.mensaje-ritmo__texto');
+                if (mensaje) {
+                    mensaje.textContent = 'Sin datos de revisión todavía';
+                }
+            } else {
+                tarjetaFactura.hidden = false;
+                const previstoFactura = resumen.disponibleMes;
+                const realFactura = gastosMesAnterior.reduce((total, gasto) => total + (Number(gasto.importe) || 0), 0);
+                const diferenciaFactura = realFactura - previstoFactura;
+
+                const cifraFactura = tarjetaFactura.querySelector('.card__factura-cifra');
+                if (cifraFactura) {
+                    cifraFactura.textContent = `${formatearEuros(realFactura)}`;
+                }
+                const previstoTexto = tarjetaFactura.querySelector('.card__factura-previsto');
+                if (previstoTexto) {
+                    previstoTexto.textContent = `(previsto ${formatearEuros(previstoFactura)})`;
+                }
+                const mensaje = tarjetaFactura.querySelector('.mensaje-ritmo__texto');
+                if (mensaje && diferenciaFactura > 0) {
+                    mensaje.textContent = `${formatearEuros(diferenciaFactura)} más de lo esperado`;
+                }
+            }
+        }
+
         // sidebar: presupuesto y ahorro con el mes actual y los datos reales
         const mesLargo = new Date().toLocaleDateString('es-ES', { month: 'long' }).toUpperCase();
         const mesCorto = new Date().toLocaleDateString('es-ES', { month: 'short' }).toUpperCase().replace('.', '') + '.';
