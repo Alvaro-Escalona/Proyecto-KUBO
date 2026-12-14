@@ -273,6 +273,12 @@
   border: 0;
 }
 
+// Importe del registro: entero en blanco, decimales y euro en dorado
+.importe__decimal,
+.importe__moneda {
+  color: var(--color-secondary);
+}
+
 // Botón de envío tras las casillas: 32 px de aire
 .formulario__enviar {
   margin-block-start: 2rem; /* 32 px */

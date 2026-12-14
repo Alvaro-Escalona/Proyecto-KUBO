@@ -152,7 +152,7 @@
           <div class="registro-rapido__kubo"><p class="registro-rapido__nombre"><img class="registro-rapido__icono" src="img/categoria-cine.svg" alt="" width="32" height="32">Ocio</p><p class="registro-rapido__libres">45 € libres</p></div>
           <div class="registro-rapido__kubo"><p class="registro-rapido__nombre"><img class="registro-rapido__icono" src="img/categoria-transporte.svg" alt="" width="32" height="32">Transporte</p><p class="registro-rapido__libres">50 € libres</p></div>
         </div>
-        <button class="registro-rapido__importe" type="button" id="abrir-teclado" aria-expanded="false" aria-controls="panel-teclado" aria-label="Importe: 24,50 €. Cambiar importe"><span class="registro-rapido__importe-etiqueta">Importe</span><span class="registro-rapido__importe-cifra">24,<span class="registro-rapido__importe-resto">50 €</span></span><span class="registro-rapido__importe-flecha" aria-hidden="true">▾</span></button>
+        <button class="registro-rapido__importe" type="button" id="abrir-teclado" aria-expanded="false" aria-controls="panel-teclado" aria-label="Importe: 0 €. Cambiar importe"><span class="registro-rapido__importe-etiqueta">Importe</span><span class="registro-rapido__importe-cifra">0<span class="registro-rapido__importe-resto"> €</span></span><span class="registro-rapido__importe-flecha" aria-hidden="true">▾</span></button>
         <p class="registro-rapido__concepto"><span class="registro-rapido__concepto-etiqueta">Concepto (opcional)</span><span class="registro-rapido__concepto-ejemplo">Super · compra de la semana</span></p>
         <a class="button button--registro-rapido" href="registro.html">Guardar gasto en Comida</a>
         <p class="registro-rapido__nota">El importe se puede ajustar con el teclado</p>
@@ -213,10 +213,7 @@
       <div class="card card--ultimos">
         <div class="ultimos__cabecera"><h2 id="ultimos-title" class="text text--principal">ÚLTIMOS MOVIMIENTOS</h2><a class="link" href="registro.html">Ver registro</a></div>
         <div class="ultimos__columnas" aria-hidden="true"><span>CONCEPTO</span><span>KUBO</span><span>FECHA</span><span>IMPORTE</span></div>
-        <ul class="ultimos__lista">
-          <li class="ultimos__fila"><span>Super · compra de la semana</span><span>Comida</span><span>10 sep.</span><span class="ultimos__importe">24,50 €</span></li>
-          <li class="ultimos__fila"><span>Compra de comida</span><span>Comida</span><span>9 sep.</span><span class="ultimos__importe">18,00 €</span></li>
-          <li class="ultimos__fila"><span>Taxi</span><span>Transporte</span><span>9 sep.</span><span class="ultimos__importe">18,50 €</span></li>
+        <ul class="ultimos__lista" id="ultimos-lista">
         </ul>
       </div>
     </section>
@@ -334,7 +331,7 @@
     var seccionAhorro = lateralRegistro.querySelector('section[aria-labelledby="ahorro-title"]');
     var tarjetaRevision = lateralRegistro.querySelector('.card--factura');
     var cifraImporte = document.querySelector('.registro-rapido__importe-cifra');
-    var valorImporte = '24,50';
+    var valorImporte = '0';
 
     function pintarImporte() {
       var partes = valorImporte.split(',');
@@ -439,5 +436,6 @@
   <script src="js/main.js"></script>
   <script src="js/router.js"></script>
   <script src="js/rutas-app.js"></script>
+  <script src="js/registro-rapido.js"></script>
 </body>
 </html>
