@@ -239,3 +239,45 @@ async function obtenerTodos(coleccion, parametros) {
 - Filtros en servidor con `URLSearchParams`, `q`, `_sort`, `_order`, `_gte` y `_lte`.
 - Acceso simulado con `sessionStorage` (sin contraseña) y una acción restringida sin sesión.
 - ESLint sin errores (`npx eslint .`).
+## Hito 4
+
+ConversiÃ³n de la app en SPA: una sola pÃ¡gina (`index.html`) que cambia de vista sin recargar, con `js/router.js` (clase `Router`) y `js/rutas-app.js` (rutas de la app). La bienvenida (`bienvenida.html`) es la segunda SPA con `RouterBienvenida extends Router`.
+
+### Mapa de rutas (SPA)
+
+| Ruta | Vista | Cabecera (mÃ³vil) | Notas |
+|---|---|---|---|
+| `#/principal` | `vista-principal` | `Semana X/Y` + fecha corta | Portada con disponible semanal, kubos, ahorro |
+| `#/kubos` | `vista-kubos` | `KUBOS` | Listado y filtros |
+| `#/kubo/:id` | `vista-kubo` | nombre del kubo | Detalle con gastos por semana |
+| `#/nombre` | `vista-nombre` (bienvenida) | â€” | Elige nombre de usuario |
+| `#/explicacion` | `vista-explicacion` (bienvenida) | â€” | Tres frases progresivas + Â«SiguienteÂ» a los 6 s |
+| `#/ingreso` | `vista-ingreso` (bienvenida) | â€” | Importe mensual |
+| `#/gastos` | `vista-gastos` (bienvenida) | â€” | Gastos fijos |
+| `#/ahorro` | `vista-ahorro` (bienvenida) | â€” | Objetivo de ahorro |
+| `#/carga` | `vista-carga` (bienvenida) | â€” | 3 s y entrada a la app |
+
+### Fuera de la SPA
+- `acceso.html` â€” inicio de sesiÃ³n (usuario opcional si la cuenta no tiene nombre).
+- `registrarse.html` â€” alta de cuenta (sin topbar/sidebar), con validaciÃ³n estricta de fecha.
+
+### Enrutador
+- `js/router.js`: clase `Router` con `guardia`, `antesDeEntrar`, `alEntrar`, `alSalir`, `definicionActual`.
+- Sin sesiÃ³n â†’ `acceso.html` (se guarda `kubo:ruta-pendiente`).
+- SesiÃ³n incompleta â†’ se vuelve a `bienvenida.html` por el paso pendiente.
+- Recarga conserva la vista actual (el hash forma parte de la URL).
+
+### Onboarding obligatorio
+- Cuenta nueva se crea sin `usuario`; se elige en `#/nombre`.
+- Los tres importes se guardan con `PATCH` y se reanuda el paso pendiente al volver a entrar.
+- Una cuenta incompleta no puede abrir `index.html#/principal`.
+
+### ValidaciÃ³n de fecha
+- `validarFechaNacimiento` rechaza fechas imposibles (rollover de `Date`) y aÃ±os anteriores a 1900, ademÃ¡s de futuro y menor de 18 aÃ±os.
+
+### Estilos
+- Hover/focus en `.auth-pagina .field` y casillas en dorado (`--color-secondary`); Â«Crear cuentaÂ» es el CTA dorado.
+- La explicaciÃ³n muestra las tres frases una debajo de otra con apariciÃ³n progresiva y un botÃ³n Â«SiguienteÂ» corto a los 6 s.
+
+### ESLint
+- `npx eslint .` sale limpio.

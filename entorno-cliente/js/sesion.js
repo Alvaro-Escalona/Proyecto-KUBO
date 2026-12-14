@@ -73,12 +73,7 @@ function actualizarCabecera() {
     const sesion = leerSesion();
 
     // el nombre que se ve es el de usuario, elegido en la bienvenida
-    const nombreVisible = sesion === null ? 'Sin sesión' : (sesion.usuario || sesion.nombre);
-
-    const nombreSidebar = document.querySelector('#sidebar-nombre'); // esta linea es nueva
-    if (nombreSidebar) { // esta linea es nueva
-        nombreSidebar.textContent = nombreVisible; // esta linea es nueva
-    } // esta linea es nueva
+    const nombreVisible = sesion === null ? '' : (sesion.usuario || sesion.nombre);
 
     const caja = document.querySelector('#cabecera-sesion');
     if (!caja) {
@@ -113,6 +108,16 @@ function actualizarCabecera() {
 
     caja.appendChild(nombre);
     caja.appendChild(salir);
+
+    // la topbar de escritorio enseña la fecha de hoy y el nombre de usuario
+    const fechaWeb = document.querySelector('.header__fecha-web');
+    if (fechaWeb) {
+        const fecha = new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }).replace(', ', ' ');
+        const fechaCapitalizada = fecha.charAt(0).toUpperCase() + fecha.slice(1);
+        fechaWeb.textContent = sesion === null
+            ? fechaCapitalizada
+            : `${fechaCapitalizada} · ${nombreVisible}`;
+    }
 }
 
 document.addEventListener('DOMContentLoaded', () => {

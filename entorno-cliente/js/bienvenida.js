@@ -342,8 +342,8 @@ function entrarCarga() {
     const esNueva = sessionStorage.getItem(CLAVE_CUENTA_NUEVA) === '1';
     const usuario = cuentaAbierta().usuario;
     elemento('cargando-titulo').textContent = esNueva
-        ? `Bienvenido, @${usuario}`
-        : `Bienvenido de nuevo, @${usuario}`;
+        ? `Bienvenido, ${usuario}`
+        : `Bienvenido de nuevo, ${usuario}`;
 
     pararCarga();
     temporizadorCarga = window.setTimeout(() => {
@@ -424,7 +424,7 @@ class RouterBienvenida extends Router {
                     ruta: '#/explicacion',
                     vista: 'vista-explicacion',
                     titulo: 'Explicación · KUBO',
-                    clasesMain: 'o-container auth-pagina',
+                    clasesMain: 'o-container auth-pagina explicacion--fija',
                     antesDeEntrar: guardarConUsuario,
                     alEntrar: entrarExplicacion,
                     alSalir: pararExplicacion

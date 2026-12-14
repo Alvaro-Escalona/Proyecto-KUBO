@@ -20,7 +20,7 @@
     <div class="header__datos">
       <p class="header__semana">Semana 3/4</p>
       <span class="header__punto" aria-hidden="true">·</span>
-      <p class="header__fecha" id="cabecera-dato">dd-dd mes</p>
+      <p class="header__fecha" id="cabecera-dato">Cargando…</p>
       <p class="header__fecha-web u-desktop-only">Miércoles 10 de septiembre · Nombre</p>
     </div>
     <nav class="menu-nav" id="menu-nav" aria-label="Principal">
@@ -37,7 +37,6 @@
   <div class="sidebar-fondo" id="sidebar-fondo"></div>
   <aside class="sidebar" id="sidebar" aria-label="Menú de usuario">
     <img class="sidebar__avatar" src="img/perfil.svg" alt="" width="33" height="33">
-    <p class="sidebar__nombre" id="sidebar-nombre">Sin sesión</p>
     <div class="cabecera-sesion" id="cabecera-sesion"><!-- Lo pinta js/sesion.js --></div>
     <p class="sidebar__marca u-desktop-only">KUBO</p>
     <p class="sidebar__presupuesto u-desktop-only">PRESUPUESTO · SEPTIEMBRE</p>
@@ -89,8 +88,8 @@
         <h2 id="saldo-title" class="text text--heading-1">TE QUEDAN ESTA SEMANA</h2>
         <p class="text text--display" id="resumen-cantidad">92 €</p>
       </div>
-      <p class="text text--heading-2 saldo-fecha" id="resumen-detalle">del lunes X al domingo XX</p>
-      <p class="saldo-fecha-web u-desktop-only">Del lunes 8 al domingo 14</p>
+      <p class="text text--heading-2 saldo-fecha" id="resumen-detalle">Cargando…</p>
+      <p class="saldo-fecha-web u-desktop-only">Cargando…</p>
       <p class="mensaje-ritmo mensaje-ritmo--success" id="resumen-ritmo"><span class="mensaje-ritmo__punto" aria-hidden="true"></span><span class="mensaje-ritmo__texto">Buen ritmo semanal</span></p>
       <div class="saldo-stats u-desktop-only">
         <div><p class="saldo-stats__etiqueta">RITMO SEM.</p><p class="saldo-stats__valor" id="ritmo-sem">112,50 €</p></div>
@@ -107,7 +106,7 @@
         <!-- El listado se genera en js/main.js desde la API -->
       </ul>
     </section>
-    <section class="section kubos-fecha-principal u-desktop-only" aria-labelledby="kubos-fecha-title">
+    <section class="section kubos-fecha-principal u-desktop-only" aria-labelledby="kubos-fecha-title" hidden>
       <div class="section__header">
         <h2 id="kubos-fecha-title" class="text text--principal">KUBOS CON FECHA</h2>
         <a class="link" href="#/kubos">Ver todo</a>

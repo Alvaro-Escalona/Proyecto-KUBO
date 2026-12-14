@@ -25,17 +25,35 @@ function avisoLi(texto) {
 }
 
 // pintar la portada
+// pintar la portada
 async function pintarPortada() {
     const caja = document.querySelector('#kubos-portada');
     limpiarHTML(caja);
     caja.appendChild(avisoLi('Cargando…'));
 
     try {
-        const { kubos, registros, resumen } = await cargarDatos();
+        const sesion = leerSesion();
+        const resumen = calcularResumenUsuario(sesion);
+        const presupuestos = presupuestosKubos(resumen.disponibleMes, resumen.margen);
+
+        const { kubos: kubosApi, kubosConFecha } = await cargarDatos();
+        const kubos = kubosApi
+            .filter(kubo => ['comida', 'ocio', 'transporte'].includes(kubo.id))
+            .map(kubo => ({ ...kubo, presupuesto: presupuestos[kubo.id] || 0 }));
+
         limpiarHTML(caja);
 
         document.querySelector('#resumen-cantidad').textContent = formatearEuros(resumen.disponibleSemana);
-        document.querySelector('#resumen-detalle').textContent = `del ${resumen.semana.desde} al ${resumen.semana.hasta}`;
+        document.querySelector('#resumen-detalle').textContent = rangoSemanaActual();
+        const saldoFechaWeb = document.querySelector('.saldo-fecha-web');
+        if (saldoFechaWeb) {
+            saldoFechaWeb.textContent = rangoSemanaActual().replace('del ', 'Del ').replace(' al ', ' al ');
+        }
+
+        const semanaTexto = document.querySelector('.header__semana');
+        if (semanaTexto) {
+            semanaTexto.textContent = `Semana ${resumen.semana.actual}/${resumen.semana.total}`;
+        }
 
         // la píldora de ritmo (success si vas bien, error si no)
         const ritmo = document.querySelector('#resumen-ritmo');
@@ -50,7 +68,9 @@ async function pintarPortada() {
             ritmo.classList.add('mensaje-ritmo--error');
         }
 
-        const porcentaje = Math.round((resumen.ahorroMesActual / resumen.objetivoAhorro) * 100);
+        const porcentaje = resumen.objetivoAhorro > 0
+            ? Math.round((resumen.ahorroMesActual / resumen.objetivoAhorro) * 100)
+            : 0;
 
         document.querySelector('#ahorro-colchon').textContent = formatearEuros(resumen.colchon);
         document.querySelector('#ahorro-mes').textContent = formatearEuros(resumen.ahorroMesActual);
@@ -62,8 +82,40 @@ async function pintarPortada() {
         }
 
         kubos.forEach(kubo => {
-            caja.appendChild(envolverLi(crearTarjetaKubo(kubo, registros, true, true, resumen)));
+            caja.appendChild(envolverLi(crearTarjetaKubo(kubo, [], true, true, resumen)));
         });
+
+        // los kubos con fecha solo se enseñan si el usuario ha apartado alguno
+        const seccionFecha = document.querySelector('.kubos-fecha-principal');
+        if (seccionFecha) {
+            seccionFecha.hidden = !kubosConFecha || kubosConFecha.length === 0;
+        }
+        const listaFecha = document.querySelector('#lista-fecha');
+        if (listaFecha && kubosConFecha) {
+            limpiarHTML(listaFecha);
+            kubosConFecha.forEach(kuboFecha => {
+                listaFecha.appendChild(envolverLi(crearTarjetaFecha(kuboFecha)));
+            });
+        }
+
+        // sidebar: presupuesto y ahorro con el mes actual y los datos reales
+        const mesLargo = new Date().toLocaleDateString('es-ES', { month: 'long' }).toUpperCase();
+        const mesCorto = new Date().toLocaleDateString('es-ES', { month: 'short' }).toUpperCase().replace('.', '') + '.';
+
+        const presupuestoSidebar = document.querySelector('.sidebar__presupuesto');
+        if (presupuestoSidebar) {
+            presupuestoSidebar.textContent = `PRESUPUESTO · ${mesLargo}`;
+        }
+
+        const ahorroTitulo = document.querySelector('.sidebar__ahorro-titulo');
+        if (ahorroTitulo) {
+            ahorroTitulo.textContent = `AHORRO · ${mesCorto}`;
+        }
+
+        const ahorroTexto = document.querySelector('.sidebar__ahorro-texto');
+        if (ahorroTexto) {
+            ahorroTexto.innerHTML = `${formatearEuros(resumen.ahorroMesActual)} de ${formatearEuros(resumen.objetivoAhorro)}<br>${porcentaje} % · Sem. ${resumen.semana.actual}/${resumen.semana.total}`;
+        }
     } catch (error) {
         limpiarHTML(caja);
         caja.appendChild(avisoLi(`No se pudo cargar la portada: ${error.message}`));
@@ -77,7 +129,13 @@ async function pintarKubos() {
     lista.appendChild(avisoLi('Cargando…'));
 
     try {
-        const { kubos, registros, resumen, kubosConFecha } = await cargarDatos();
+        const sesionKubos = leerSesion();
+        const resumenKubos = calcularResumenUsuario(sesionKubos);
+        const presupuestosKubosUsuario = presupuestosKubos(resumenKubos.disponibleMes, resumenKubos.margen);
+        const { kubos: kubosApi, registros, kubosConFecha } = await cargarDatos();
+        const kubos = kubosApi
+            .filter(kubo => ['comida', 'ocio', 'transporte'].includes(kubo.id))
+            .map(kubo => ({ ...kubo, presupuesto: presupuestosKubosUsuario[kubo.id] || 0 }));
 
         // guardar los nombres y rellenar las casillas del filtro por kubo
         const cajaKubos = document.querySelector('#filtro-kubo');
@@ -122,7 +180,7 @@ async function pintarKubos() {
             lista.appendChild(avisoLi('Todavía no hay kubos.'));
         } else {
             kubos.forEach(kubo => {
-                lista.appendChild(envolverLi(crearTarjetaKubo(kubo, registros, true, false, resumen)));
+                lista.appendChild(envolverLi(crearTarjetaKubo(kubo, registros, true, false, resumenKubos)));
             });
         }
 
@@ -235,6 +293,112 @@ function rangoSemana(semana) {
     const num = Number(semana);
     const primero = 2 + (num - 1) * 7;
     return `del ${primero} al ${primero + 6} nov`;
+}
+
+const NOMBRES_DIA = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+
+// resumen calculado a partir de la cuenta logueada (sin datos de ejemplo)
+function calcularResumenUsuario(sesion) {
+    const ingresos = Number(sesion && sesion.ingresos) || 0;
+    const gastosFijos = Number(sesion && sesion.gastosFijos) || 0;
+    const objetivoAhorro = Number(sesion && sesion.objetivoAhorro) || 0;
+
+    const libre = ingresos - gastosFijos - objetivoAhorro;
+    const margen = ingresos > 0 ? libre / ingresos : 0;
+
+    let porcentajeColchon = 0;
+    if (libre > 0) {
+        if (margen >= 0.4) {
+            porcentajeColchon = 0.10;
+        } else if (margen >= 0.2) {
+            porcentajeColchon = 0.06;
+        } else if (margen >= 0.1) {
+            porcentajeColchon = 0.04;
+        } else {
+            porcentajeColchon = 0.02;
+        }
+    }
+
+    const colchon = Math.round(libre * porcentajeColchon * 100) / 100;
+    const disponibleMes = Math.round((libre - colchon) * 100) / 100;
+
+    const hoy = new Date();
+    const year = hoy.getFullYear();
+    const month = hoy.getMonth();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    const dayOfWeek = hoy.getDay();
+    const mondayOffset = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+    const lunes = new Date(hoy);
+    lunes.setDate(hoy.getDate() + mondayOffset);
+    const domingo = new Date(lunes);
+    domingo.setDate(lunes.getDate() + 6);
+
+    let daysInWeekInMonth = 0;
+    for (let i = 0; i < 7; i++) {
+        const dia = new Date(lunes);
+        dia.setDate(lunes.getDate() + i);
+        if (dia.getMonth() === month && dia.getFullYear() === year) {
+            daysInWeekInMonth += 1;
+        }
+    }
+
+    const disponibleSemana = daysInMonth > 0
+        ? Math.round((disponibleMes / daysInMonth) * daysInWeekInMonth * 100) / 100
+        : 0;
+
+    const semanaActual = Math.min(5, Math.ceil(hoy.getDate() / 7));
+    const semanaTotal = Math.ceil(daysInMonth / 7);
+
+    // el ahorro se acumula solo: cada semana suma objetivoAhorro / semanasDelMes
+    const ahorroMesActual = semanaTotal > 0
+        ? Math.round((objetivoAhorro / semanaTotal) * semanaActual * 100) / 100
+        : 0;
+
+    return {
+        ingresos,
+        gastosFijos,
+        objetivoAhorro,
+        ahorroMesActual,
+        colchon,
+        colchonObjetivo: 300,
+        colchonPorcentaje: porcentajeColchon,
+        margen,
+        libre,
+        disponibleMes,
+        disponibleSemana,
+        buenRitmo: true,
+        semana: {
+            actual: semanaActual,
+            total: semanaTotal,
+            desde: `${NOMBRES_DIA[lunes.getDay()]} ${lunes.getDate()}`,
+            hasta: `${NOMBRES_DIA[domingo.getDay()]} ${domingo.getDate()}`
+        }
+    };
+}
+
+// reparto del disponible del mes entre comida, ocio y transporte
+function presupuestosKubos(disponibleMes, margen) {
+    const comida = Math.round(disponibleMes * 0.60 * 100) / 100;
+    const ocioPorcentaje = margen < 0.2 ? 0.15 : 0.25;
+    const transportePorcentaje = margen < 0.2 ? 0.25 : 0.15;
+    const ocio = Math.round(disponibleMes * ocioPorcentaje * 100) / 100;
+    const transporte = Math.round(disponibleMes * transportePorcentaje * 100) / 100;
+    return { comida, ocio, transporte };
+}
+
+// rango de la semana actual (lunes a domingo), por ejemplo "del lunes 14 al domingo 20"
+function rangoSemanaActual() {
+    const hoy = new Date();
+    const diaSemana = hoy.getDay(); // 0 = domingo
+    const desplazamiento = diaSemana === 0 ? -6 : 1 - diaSemana;
+    const lunes = new Date(hoy);
+    lunes.setDate(hoy.getDate() + desplazamiento);
+    const domingo = new Date(lunes);
+    domingo.setDate(lunes.getDate() + 6);
+
+    const nombres = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+    return `del ${nombres[lunes.getDay()]} ${lunes.getDate()} al ${nombres[domingo.getDay()]} ${domingo.getDate()}`;
 }
 
 // para traducir el kuboId de cada gasto a su nombre

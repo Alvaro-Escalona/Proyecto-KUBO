@@ -2060,6 +2060,17 @@
     line-height: var(--font-line-body);
   }
 
+  // La explicación reserva sitio para el botón: la tarjeta no se agranda al aparecer
+  .auth-pagina.explicacion--fija {
+    min-block-size: 44rem;
+  }
+
+  // «Siguiente» de la explicación: ancho ajustado al texto, centrado
+  .auth-pagina .button--empezar.explicacion-siguiente {
+    inline-size: auto;
+    align-self: center;
+  }
+
   .auth-pagina .button--empezar {
     align-self: stretch;
     inline-size: 100%;
@@ -2132,8 +2143,8 @@
   }
 
   .auth-pagina .tarjeta-explicacion {
-    block-size: auto;
-    min-block-size: 12rem;
+    block-size: 12.6875rem;
+    min-block-size: 12.6875rem;
     margin-block-start: 2rem;
   }
 

@@ -174,8 +174,12 @@ class Router {
         }
 
         if (fecha) {
+            let textoFecha = cabecera.fecha || '';
+            if (textoFecha === 'dd-dd mes') {
+                textoFecha = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
+            }
             fecha.hidden = !cabecera.fecha;
-            fecha.textContent = cabecera.fecha || '';
+            fecha.textContent = textoFecha;
         }
     }
 
