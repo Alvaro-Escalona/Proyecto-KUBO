@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Apartar Kubo con fecha · KUBO</title>
+  <meta name="description" content="KUBO: una forma más tranquila de organizar tu dinero.">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <a class="u-skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="header">
+    <button class="header__perfil" type="button" id="abrir-sidebar" aria-haspopup="dialog" aria-expanded="false" aria-controls="sidebar" aria-label="Mi perfil">
+      <img class="header__avatar" src="img/perfil.svg" alt="" width="33" height="33">
+    </button>
+    <button class="header__menu" type="button" id="abrir-menu-nav" aria-expanded="false" aria-controls="menu-nav"><span class="header__menu-icono" aria-hidden="true"></span>Menú</button>
+    <div class="header__datos">
+      <p class="header__semana">APARTAR KUBO</p>
+      <p class="header__fecha-web u-desktop-only">Miércoles 10 de septiembre · Nombre</p>
+    </div>
+    <nav class="menu-nav" id="menu-nav" aria-label="Principal">
+      <ul class="menu-nav__lista">
+      <li><a class="menu-nav__enlace" href="index.html">Inicio</a></li>
+      <li><a class="menu-nav__enlace" href="kubos.html" aria-current="page">Kubos</a></li>
+      <li><a class="menu-nav__enlace" href="registro.html">Registro</a></li>
+      <li><a class="menu-nav__enlace" href="revision.html">Revisión</a></li>
+      <li><a class="menu-nav__enlace" href="mi-mes.html">Mi mes</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="sidebar-fondo" id="sidebar-fondo"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Menú de usuario">
+    <img class="sidebar__avatar" src="img/perfil.svg" alt="" width="33" height="33">
+    <p class="sidebar__nombre" id="sidebar-nombre">Sin sesión</p>
+    <div class="cabecera-sesion" id="cabecera-sesion"><!-- Lo pinta js/sesion.js --></div>
+    <p class="sidebar__marca u-desktop-only">KUBO</p>
+    <p class="sidebar__presupuesto u-desktop-only">PRESUPUESTO · SEPTIEMBRE</p>
+    <nav class="sidebar__primaria u-desktop-only" aria-label="Principal">
+      <ul class="sidebar__primaria-lista">
+        <li><a class="sidebar__primaria-enlace" href="index.html">Inicio</a></li>
+        <li><a class="sidebar__primaria-enlace" href="kubos.html" aria-current="page">Kubos</a></li>
+        <li><a class="sidebar__primaria-enlace" href="registro.html">Registro</a></li>
+        <li><a class="sidebar__primaria-enlace" href="revision.html">Revisión</a></li>
+        <li><a class="sidebar__primaria-enlace" href="mi-mes.html">Mi mes</a></li>
+      </ul>
+    </nav>
+    <nav class="sidebar__nav" aria-label="Cuenta">
+      <ul class="sidebar__lista">
+        <li class="sidebar__item--usuario"><a class="sidebar__enlace" href="registrarse.html">Usuario</a></li>
+        <li><button class="sidebar__enlace" id="sidebar-ayuda" type="button">Ayuda</button></li>
+        <li class="sidebar__item--ajustes"><a class="sidebar__enlace" href="#">Ajustes</a></li>
+        <li class="sidebar__modo"><span id="modo-etiqueta">Cambiar modo</span><button class="interruptor" id="interruptor-modo" type="button" role="switch" aria-checked="false" aria-labelledby="modo-etiqueta"><span class="interruptor__bola" aria-hidden="true"></span></button></li>
+      </ul>
+    </nav>
+    <article class="sidebar__ahorro u-desktop-only" aria-label="Ahorro de septiembre">
+      <p class="sidebar__ahorro-titulo">AHORRO · SEP.</p>
+      <p class="sidebar__ahorro-texto">150 € de 200 €<br>75 % · Sem. 3/4</p>
+    </article>
+    <div class="sidebar__pie" id="sidebar-pie"><!-- Lo pinta js/sidebar.js --></div>
+  </aside>
+
+  <nav class="main-nav main-nav--con-boton" aria-label="Principal">
+    <ul class="main-nav__list" role="list">
+      <li><a class="main-nav__link" href="index.html"><svg class="main-nav__icon main-nav__icon--inicio" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><path d="M11.891 4.28974C11.7951 4.19521 11.6801 4.12074 11.5533 4.07095C11.4264 4.02116 11.2903 3.9971 11.1534 4.00028C11.0165 4.00345 10.8818 4.03379 10.7575 4.0894C10.6333 4.14502 10.5221 4.22473 10.431 4.3236L4.254 11.0177C4.0904 11.195 3.99999 11.4244 4 11.6621V19.0325C4 19.2891 4.10536 19.5352 4.29289 19.7166C4.48043 19.8981 4.73478 20 5 20H8C8.26522 20 8.51957 19.8981 8.70711 19.7166C8.89464 19.5352 9 19.2891 9 19.0325V15.6463C9 15.3897 9.10536 15.1436 9.29289 14.9621C9.48043 14.7807 9.73478 14.6788 10 14.6788H13C13.2652 14.6788 13.5196 14.7807 13.7071 14.9621C13.8946 15.1436 14 15.3897 14 15.6463V19.0325C14 19.2891 14.1054 19.5352 14.2929 19.7166C14.4804 19.8981 14.7348 20 15 20H18C18.2652 20 18.5196 19.8981 18.7071 19.7166C18.8946 19.5352 19 19.2891 19 19.0325V11.6882C18.9997 11.4348 18.8966 11.1916 18.713 11.011L11.891 4.28974Z" stroke="currentColor"/></svg><span class="main-nav__text">Inicio</span></a></li>
+      <li><a class="main-nav__link" href="kubos.html" aria-current="page"><svg class="main-nav__icon main-nav__icon--kubos-relleno" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><path d="M11.474 2.263C10.777 1.5655 9.6305 1.574 8.958 2.323C8.1474 3.22657 7.34916 4.14116 6.5635 5.0665C5.41457 4.7182 4.26166 4.38318 3.105 4.0615C2.58 3.9155 1.955 4.0185 1.6035 4.522C1.37614 4.84687 1.20649 5.2085 1.102 5.591C1.00092 5.9741 0.966583 6.37174 1.0005 6.7665C1.052 7.378 1.5425 7.7795 2.0705 7.915C2.5055 8.027 3.1155 8.181 3.8455 8.359L3.8305 8.3765C3.99983 8.4175 4.17517 8.4595 4.3565 8.5025C5.5195 8.779 6.916 9.095 8.3365 9.38C8.958 9.51 9.59 9.637 10.2195 9.756C10.3058 9.772 10.392 9.782 10.478 9.786C10.6586 9.84396 10.8106 9.96823 10.9033 10.1338C10.9959 10.2993 11.0224 10.4938 10.9774 10.6781C10.9324 10.8624 10.8192 11.0228 10.6607 11.1269C10.5021 11.2311 10.31 11.2713 10.123 11.2395C8.0115 10.8785 5.744 10.3745 4.0095 9.962C3.5715 9.858 3.1665 9.7595 2.8065 9.6705C2.35983 10.2411 1.91782 10.8152 1.4805 11.393C0.5295 12.6505 0.479 14.404 1.4955 15.672C2.20815 16.564 2.96878 17.4166 3.774 18.226C4.58325 19.0312 5.43567 19.7918 6.3275 20.5045C7.5955 21.521 9.3495 21.4705 10.6065 20.5195C13.7298 18.1505 16.7558 15.6558 19.677 13.0415C20.4255 12.369 20.434 11.223 19.737 10.526L11.474 2.263ZM18.853 15.559C19.0009 15.4035 19.1788 15.2798 19.376 15.1952C19.5731 15.1106 19.7855 15.067 20 15.067C20.2145 15.067 20.4269 15.1106 20.624 15.1952C20.8212 15.2798 20.9991 15.4035 21.147 15.559C21.539 15.9655 22.053 16.559 22.473 17.255C22.888 17.9425 23.25 18.7935 23.25 19.7C23.25 21.5785 21.8725 23.25 20 23.25C18.1275 23.25 16.75 21.5785 16.75 19.7C16.75 18.7935 17.112 17.9425 17.527 17.255C17.947 16.559 18.461 15.9655 18.853 15.559Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg><span class="main-nav__text">Kubos</span></a></li>
+      <li class="main-nav__item--registro"><a class="main-nav__link main-nav__link--registro" href="registro.html"><svg class="main-nav__icon main-nav__icon--registro" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><path d="M12 20V12M12 12V4M12 12H20M12 12H4" stroke-width="2" stroke-linecap="round" stroke="currentColor"/></svg><span class="main-nav__text">Registro</span></a></li>
+      <li><a class="main-nav__link" href="revision.html"><svg class="main-nav__icon main-nav__icon--revision" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><path d="M3 8.53846V4.38462C3 4.01739 3.14588 3.66521 3.40554 3.40554C3.66521 3.14588 4.01739 3 4.38462 3H8.53846C8.90568 3 9.25787 3.14588 9.51753 3.40554C9.7772 3.66521 9.92308 4.01739 9.92308 4.38462V8.53846C9.92308 8.90568 9.7772 9.25787 9.51753 9.51753C9.25787 9.7772 8.90568 9.92308 8.53846 9.92308H4.38462C4.01739 9.92308 3.66521 9.7772 3.40554 9.51753C3.14588 9.25787 3 8.90568 3 8.53846ZM14.0769 8.53846V4.38462C14.0769 4.01739 14.2228 3.66521 14.4825 3.40554C14.7421 3.14588 15.0943 3 15.4615 3H19.6154C19.9826 3 20.3348 3.14588 20.5945 3.40554C20.8541 3.66521 21 4.01739 21 4.38462V8.53846C21 8.90568 20.8541 9.25787 20.5945 9.51753C20.3348 9.7772 19.9826 9.92308 19.6154 9.92308H15.4615C15.0943 9.92308 14.7421 9.7772 14.4825 9.51753C14.2228 9.25787 14.0769 8.90568 14.0769 8.53846ZM14.0769 19.6154V15.4615C14.0769 15.0943 14.2228 14.7421 14.4825 14.4825C14.7421 14.2228 15.0943 14.0769 15.4615 14.0769H19.6154C19.9826 14.0769 20.3348 14.2228 20.5945 14.4825C20.8541 14.7421 21 15.0943 21 15.4615V19.6154C21 19.9826 20.8541 20.3348 20.5945 20.5945C20.3348 20.8541 19.9826 21 19.6154 21H15.4615C15.0943 21 14.7421 20.8541 14.4825 20.5945C14.2228 20.3348 14.0769 19.9826 14.0769 19.6154ZM3 19.6154V15.4615C3 15.0943 3.14588 14.7421 3.40554 14.4825C3.66521 14.2228 4.01739 14.0769 4.38462 14.0769H8.53846C8.90568 14.0769 9.25787 14.2228 9.51753 14.4825C9.7772 14.7421 9.92308 15.0943 9.92308 15.4615V19.6154C9.92308 19.9826 9.7772 20.3348 9.51753 20.5945C9.25787 20.8541 8.90568 21 8.53846 21H4.38462C4.01739 21 3.66521 20.8541 3.40554 20.5945C3.14588 20.3348 3 19.9826 3 19.6154Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg><span class="main-nav__text">Revisión</span></a></li>
+      <li><a class="main-nav__link" href="mi-mes.html"><svg class="main-nav__icon main-nav__icon--mimes" aria-hidden="true" focusable="false" viewBox="0 0 19 19" fill="none"><path d="M18.5 7.86364C18.5 5.91068 17.7242 4.03771 16.3432 2.65676C14.9623 1.27581 13.0893 0.5 11.1364 0.5V7.86364H18.5Z" stroke="currentColor"/>
+<path d="M7.86364 3.77273C6.40725 3.77273 4.98357 4.2046 3.77262 5.01372C2.56168 5.82285 1.61786 6.97289 1.06053 8.31842C0.503191 9.66395 0.357366 11.1445 0.641494 12.5729C0.925621 14.0013 1.62694 15.3134 2.65676 16.3432C3.68658 17.3731 4.99866 18.0744 6.42706 18.3585C7.85547 18.6426 9.33605 18.4968 10.6816 17.9395C12.0271 17.3821 13.1772 16.4383 13.9863 15.2274C14.7954 14.0164 15.2273 12.5928 15.2273 11.1364H7.86364V3.77273Z" stroke="currentColor"/></svg><span class="main-nav__text">Mi mes</span></a></li>
+    </ul>
+  </nav>
+
+  <main id="main" class="o-container o-stack pagina--apartar">
+        <div class="pagina-cabecera u-desktop-only">
+      <div>
+        <h1 class="pagina-titulo">Apartar Kubo con fecha</h1>
+        <p class="pagina-subtitulo">Reserva dinero disponible para un gasto futuro y elige cuándo lo necesitarás.</p>
+      </div>
+    </div>
+    <form class="formulario-crear formulario-apartar" action="kubos.html" method="get">
+      <a class="volver" href="kubos.html">&lt; Volver</a>
+      <div>
+        <p class="text text--principal">¿PARA QUÉ ES?</p>
+        <div class="campo campo--alto"><label class="u-visually-hidden" for="para-que">¿Para qué es?</label><input class="campo__entrada" id="para-que" name="para-que" type="text" placeholder="Ej. Regalo María"><span class="campo__icono" aria-hidden="true"></span></div>
+      </div>
+      <div class="bloque-crear">
+        <p class="text text--principal">¿CUÁNTO NECESITAS?</p>
+        <div class="campo-valor campo-valor--alto">
+          <label class="u-visually-hidden" for="necesitas">¿Cuánto necesitas?</label>
+          <input class="campo-valor__entrada" id="necesitas" name="necesitas" type="text" inputmode="decimal" value="50"><span class="field__sufijo" aria-hidden="true">€</span>
+        </div>
+      </div>
+      <div class="bloque-crear apartar-iconos">
+        <p class="text text--principal" id="icono-label">ELIGE UN ICONO</p>
+        <div class="selector-iconos" role="group" aria-labelledby="icono-label">
+          <label class="selector-icono"><input class="u-visually-hidden" type="radio" name="icono" value="perro" aria-label="Perro"><img class="selector-icono__imagen" src="img/categoria-perro.svg" alt="" width="32" height="32"></label>
+          <label class="selector-icono"><input class="u-visually-hidden" type="radio" name="icono" value="gato" aria-label="Gato"><img class="selector-icono__imagen" src="img/categoria-gato.svg" alt="" width="32" height="32"></label>
+          <label class="selector-icono"><input class="u-visually-hidden" type="radio" name="icono" value="ropa" aria-label="Ropa"><img class="selector-icono__imagen" src="img/categoria-ropa.svg" alt="" width="32" height="32"></label>
+          <label class="selector-icono"><input class="u-visually-hidden" type="radio" name="icono" value="gym" aria-label="Gimnasio"><img class="selector-icono__imagen" src="img/categoria-gym.svg" alt="" width="32" height="32"></label>
+          <label class="selector-icono"><input class="u-visually-hidden" type="radio" name="icono" value="suscripciones" aria-label="Suscripciones"><img class="selector-icono__imagen" src="img/categoria-suscripciones.svg" alt="" width="32" height="32"></label>
+          <label class="selector-icono"><input class="u-visually-hidden" type="radio" name="icono" value="regalo" aria-label="Regalo" checked><img class="selector-icono__imagen" src="img/categoria-regalo.svg" alt="" width="32" height="32"></label>
+          <label class="selector-icono"><input class="u-visually-hidden" type="radio" name="icono" value="viaje" aria-label="Viaje"><img class="selector-icono__imagen" src="img/categoria-viaje.svg" alt="" width="32" height="32"></label>
+          <button class="selector-icono" type="button" aria-label="Añadir icono personalizado"><img class="selector-icono__imagen" src="img/categoria-plus.svg" alt="" width="32" height="32"></button>
+        </div>
+      </div>
+      <div class="bloque-crear">
+        <p class="text text--principal">¿PARA CUANDO?</p>
+        <button class="campo-valor campo-valor--media campo-valor--variante" type="button" data-dialog="dialogo-fecha" aria-haspopup="dialog" aria-label="Cambiar la fecha: 20 de Noviembre"><span class="campo-valor__texto" id="cuando-texto">20 de Noviembre</span></button>
+        <p class="campo-resumen" id="cuando-resumen" hidden></p>
+      </div>
+      <div class="bloque-crear">
+        <p class="text text--principal">¿DE DÓNDE LO APARTAS ?</p>
+        <div class="desplegable">
+          <button class="campo-valor campo-valor--media campo-valor--variante" type="button" id="origen-boton" aria-haspopup="listbox" aria-expanded="false" aria-controls="origen-lista"><span class="campo-valor__texto" id="origen-texto">Restar de un Kubo</span><span class="campo-valor__accion" aria-hidden="true">▾</span></button>
+          <ul class="desplegable__lista" id="origen-lista" role="listbox" aria-label="Origen del dinero" hidden>
+            <li><button class="desplegable__opcion desplegable__opcion--seleccionada" type="button" role="option" aria-selected="true" data-valor="kubos">Restar de un Kubo</button></li>
+            <li><button class="desplegable__opcion" type="button" role="option" aria-selected="false" data-valor="colchon">Colchón de imprevistos · 42 €</button></li>
+            <li><button class="desplegable__opcion" type="button" role="option" aria-selected="false" data-valor="objetivo">Objetivo de ahorro · 200 €</button></li>
+            <li><button class="desplegable__opcion" type="button" role="option" aria-selected="false" data-valor="semana">Recortar de tu semana · 92 €</button></li>
+          </ul>
+        </div>
+        <div class="bloque-crear" id="origen-kubo">
+          <p class="text text--principal">¿DE QUÉ KUBO?</p>
+          <div class="desplegable">
+            <button class="campo-valor campo-valor--media campo-valor--variante" type="button" id="origen-kubo-boton" aria-haspopup="listbox" aria-expanded="false" aria-controls="origen-kubo-lista"><span class="campo-valor__texto" id="origen-kubo-texto">Comida · 75 € libres</span><span class="campo-valor__accion" aria-hidden="true">▾</span></button>
+            <ul class="desplegable__lista" id="origen-kubo-lista" role="listbox" aria-label="Kubo del que restar" hidden>
+              <li><button class="desplegable__opcion desplegable__opcion--seleccionada" type="button" role="option" aria-selected="true" data-nombre="Comida" data-libre="75">Comida · 75 € libres</button></li>
+              <li><button class="desplegable__opcion" type="button" role="option" aria-selected="false" data-nombre="Ocio" data-libre="150">Ocio · 150 € libres</button></li>
+              <li><button class="desplegable__opcion" type="button" role="option" aria-selected="false" data-nombre="Transporte" data-libre="55">Transporte · 55 € libres</button></li>
+            </ul>
+          </div>
+        </div>
+        <p class="campo-resumen" id="origen-resumen"></p>
+      </div>
+      <p class="text text--caption bloque-crear nota-campo apartar-nota">Este importe quedará reservado hasta la fecha elegida</p>
+      <button class="button button--guardar" type="submit">Apartar Kubo</button>
+      <button class="boton-cancelar" type="button">Cancelar</button>
+    </form>
+  </main>
+
+  <dialog class="dialogo" id="dialogo-fecha" aria-labelledby="dialogo-fecha-title">
+    <form method="dialog" class="dialogo__panel" id="form-fecha">
+      <div class="dialogo__cabecera">
+        <h2 class="dialogo__titulo" id="dialogo-fecha-title">Elige la fecha</h2>
+        <button class="dialogo__cerrar" type="submit" aria-label="Cerrar"><svg class="dialogo__cerrar-icono" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="calendario">
+        <div class="calendario__cabecera">
+          <button class="calendario__nav" type="button" id="calendario-anterior" aria-label="Mes anterior">‹</button>
+          <p class="calendario__mes" id="calendario-mes">Diciembre 2026</p>
+          <button class="calendario__nav" type="button" id="calendario-siguiente" aria-label="Mes siguiente">›</button>
+        </div>
+        <div class="calendario__semana" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+        <div class="calendario__rejilla" id="calendario-rejilla" role="group" aria-label="Días del mes"></div>
+      </div>
+      <div class="plan" id="plan-apartado" hidden>
+        <p class="plan__titulo" id="plan-label">¿Cuándo lo quieres apartar?</p>
+        <div class="plan__opciones" role="radiogroup" aria-labelledby="plan-label">
+          <div class="plan-opcion plan-opcion--con-meses">
+            <label class="plan-opcion__fila"><input class="plan-opcion__control" type="radio" name="plan" value="todo" checked><span><span class="plan-opcion__titulo" id="plan-todo-titulo">Apartarlo entero en un mes</span><span class="plan-opcion__desc" id="plan-todo-desc">Elige el mes en el que se aparta todo el importe.</span></span></label>
+            <div class="plan-meses" id="plan-meses" role="group" aria-label="Mes para apartarlo entero"></div>
+          </div>
+          <label class="plan-opcion"><input class="plan-opcion__control" type="radio" name="plan" value="poco"><span><span class="plan-opcion__titulo" id="plan-poco-titulo">Poco a poco cada mes</span><span class="plan-opcion__desc" id="plan-poco-desc">Se cogería un poco cada mes hasta llegar al objetivo.</span></span></label>
+        </div>
+      </div>
+      <div class="dialogo__acciones">
+        <button class="dialogo__cancelar" type="submit">Cancelar</button>
+        <button class="dialogo__guardar dialogo__guardar--confirmar" type="submit" id="confirmar-fecha" disabled>Confirmar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialogo" id="dialogo-sin-saldo" aria-labelledby="dialogo-sin-saldo-title">
+    <form method="dialog" class="dialogo__panel">
+      <div class="dialogo__cabecera">
+        <h2 class="dialogo__titulo" id="dialogo-sin-saldo-title">No hay saldo suficiente</h2>
+        <button class="dialogo__cerrar" type="submit" aria-label="Cerrar"><svg class="dialogo__cerrar-icono" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <p class="dialogo__aviso" id="sin-saldo-texto"></p>
+      <div class="dialogo__acciones">
+        <button class="dialogo__guardar" type="submit">Entendido</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    var MESES_CORTOS = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+
+    function numeroDe(texto) {
+      var limpio = texto.replace('€', '').replace(/\./g, '').replace(',', '.').trim();
+      var numero = parseFloat(limpio);
+      return isNaN(numero) ? 0 : numero;
+    }
+
+    function formatearEuros(cantidad) {
+      var opciones = { maximumFractionDigits: cantidad % 1 ? 2 : 0 };
+      return cantidad.toLocaleString('es-ES', opciones) + '\u00A0€'; // espacio inseparable: el € nunca queda solo al empezar una línea
+    }
+
+    function capitalizar(texto) {
+      return texto.charAt(0).toUpperCase() + texto.slice(1);
+    }
+
+    var hoy = new Date();
+    hoy.setHours(0, 0, 0, 0);
+    var mesVisible = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+    var fechaElegida = null;
+    var mesEntero = null;
+
+    function mesesHasta(fecha) {
+      return (fecha.getFullYear() - hoy.getFullYear()) * 12 + (fecha.getMonth() - hoy.getMonth()) + 1;
+    }
+
+    function lunesDe(fecha) {
+      var copia = new Date(fecha.getFullYear(), fecha.getMonth(), fecha.getDate());
+      copia.setDate(copia.getDate() - ((copia.getDay() + 6) % 7));
+      return copia;
+    }
+
+    function semanasHasta(fecha) {
+      return Math.round((lunesDe(fecha) - lunesDe(hoy)) / (7 * 24 * 60 * 60 * 1000)) + 1;
+    }
+
+    function actualizarPlan() {
+      var importe = numeroDe(document.getElementById('necesitas').value);
+      var confirmar = document.getElementById('confirmar-fecha');
+      var planApartado = document.getElementById('plan-apartado');
+
+      if (!fechaElegida) {
+        confirmar.disabled = true;
+        planApartado.hidden = true;
+        return;
+      }
+
+      confirmar.disabled = false;
+      var meses = mesesHasta(fechaElegida);
+      var inicio = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+      var objetivo = new Date(fechaElegida.getFullYear(), fechaElegida.getMonth(), 1);
+
+      if (!mesEntero || mesEntero < inicio || mesEntero > objetivo) {
+        mesEntero = objetivo;
+      }
+
+      // Mismo mes y misma semana: no hay plan que elegir, se aparta todo ahora.
+      // Mismo mes pero más adelante: todo esta semana o poco a poco por semanas
+      var semanas = semanasHasta(fechaElegida);
+      planApartado.hidden = meses <= 1 && semanas <= 1;
+      document.getElementById('plan-meses').hidden = meses <= 1;
+
+      var mesesContenedor = document.getElementById('plan-meses');
+      mesesContenedor.innerHTML = '';
+      for (var i = 0; i < meses; i++) {
+        var mes = new Date(inicio.getFullYear(), inicio.getMonth() + i, 1);
+        var chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'plan-mes' + (mes.getTime() === mesEntero.getTime() ? ' plan-mes--seleccionado' : '');
+        chip.textContent = MESES_CORTOS[mes.getMonth()] + ' ' + String(mes.getFullYear()).slice(2);
+        chip.dataset.indice = i;
+        mesesContenedor.appendChild(chip);
+      }
+
+      var mesActual = MESES[hoy.getMonth()];
+      var mesObjetivo = MESES[fechaElegida.getMonth()];
+      var porMes = meses > 0 ? importe / meses : importe;
+
+      if (meses <= 1) {
+        document.getElementById('plan-poco-titulo').textContent = 'Poco a poco cada semana';
+        document.getElementById('plan-todo-titulo').textContent = 'Todo esta semana';
+        document.getElementById('plan-todo-desc').textContent =
+          'Se apartarán ' + formatearEuros(importe) + ' esta semana.';
+        document.getElementById('plan-poco-desc').textContent =
+          'Se cogerían ' + formatearEuros(importe / semanas) + ' cada semana durante ' + semanas + ' semanas hasta llegar a ' + formatearEuros(importe) + '.';
+      } else {
+        document.getElementById('plan-poco-titulo').textContent = 'Poco a poco cada mes';
+        document.getElementById('plan-todo-titulo').textContent = 'Apartarlo entero en ' + MESES[mesEntero.getMonth()];
+        document.getElementById('plan-todo-desc').textContent =
+          'Se apartarán ' + formatearEuros(importe) + ' en ' + MESES[mesEntero.getMonth()] + '.';
+        document.getElementById('plan-poco-desc').textContent =
+          'Se cogerían ' + formatearEuros(porMes) + ' cada mes (' + mesActual + '–' + mesObjetivo + ') hasta llegar a ' + formatearEuros(importe) + '.';
+      }
+    }
+
+    function renderizarCalendario() {
+      var rejilla = document.getElementById('calendario-rejilla');
+      document.getElementById('calendario-mes').textContent =
+        capitalizar(MESES[mesVisible.getMonth()]) + ' ' + mesVisible.getFullYear();
+      rejilla.innerHTML = '';
+
+      var primerDia = (mesVisible.getDay() + 6) % 7; // lunes = 0
+      var diasMes = new Date(mesVisible.getFullYear(), mesVisible.getMonth() + 1, 0).getDate();
+
+      var i;
+      for (i = 0; i < primerDia; i++) {
+        rejilla.appendChild(document.createElement('span'));
+      }
+
+      for (var dia = 1; dia <= diasMes; dia++) {
+        var fecha = new Date(mesVisible.getFullYear(), mesVisible.getMonth(), dia);
+        var boton = document.createElement('button');
+        boton.type = 'button';
+        boton.className = 'calendario__dia';
+        if (fecha.getTime() === hoy.getTime()) boton.classList.add('calendario__dia--hoy');
+        if (fechaElegida && fecha.getTime() === fechaElegida.getTime()) boton.classList.add('calendario__dia--seleccionado');
+        if (fecha < hoy) boton.disabled = true;
+        boton.textContent = dia;
+        boton.setAttribute('aria-label', dia + ' de ' + MESES[mesVisible.getMonth()] + ' de ' + mesVisible.getFullYear());
+        (function (fechaDia) {
+          boton.addEventListener('click', function () {
+            fechaElegida = fechaDia;
+            renderizarCalendario();
+            actualizarPlan();
+          });
+        })(fecha);
+        rejilla.appendChild(boton);
+      }
+
+      document.getElementById('calendario-anterior').disabled =
+        mesVisible <= new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+      document.getElementById('calendario-siguiente').disabled =
+        mesVisible >= new Date(hoy.getFullYear(), hoy.getMonth() + 12, 1);
+    }
+
+    document.getElementById('calendario-anterior').addEventListener('click', function () {
+      mesVisible = new Date(mesVisible.getFullYear(), mesVisible.getMonth() - 1, 1);
+      renderizarCalendario();
+    });
+
+    document.getElementById('calendario-siguiente').addEventListener('click', function () {
+      var limite = new Date(hoy.getFullYear(), hoy.getMonth() + 12, 1);
+      if (mesVisible >= limite) return;
+      mesVisible = new Date(mesVisible.getFullYear(), mesVisible.getMonth() + 1, 1);
+      renderizarCalendario();
+    });
+
+    document.querySelectorAll('input[name="plan"]').forEach(function (radio) {
+      radio.addEventListener('change', actualizarPlan);
+    });
+
+    document.getElementById('plan-meses').addEventListener('click', function (evento) {
+      var chip = evento.target.closest('.plan-mes');
+      if (!chip) return;
+      var indice = parseInt(chip.dataset.indice, 10) || 0;
+      mesEntero = new Date(hoy.getFullYear(), hoy.getMonth() + indice, 1);
+      document.querySelector('input[name="plan"][value="todo"]').checked = true;
+      actualizarPlan();
+    });
+
+    document.querySelector('[data-dialog="dialogo-fecha"]').addEventListener('click', function () {
+      renderizarCalendario();
+      actualizarPlan();
+      document.getElementById('dialogo-fecha').showModal();
+    });
+
+    document.getElementById('confirmar-fecha').addEventListener('click', function () {
+      if (!fechaElegida) return;
+      document.getElementById('cuando-texto').textContent =
+        fechaElegida.getDate() + ' de ' + capitalizar(MESES[fechaElegida.getMonth()]);
+      var resumen = document.getElementById('cuando-resumen');
+      var importe = numeroDe(document.getElementById('necesitas').value);
+      var plan = document.querySelector('input[name="plan"]:checked').value;
+      var meses = mesesHasta(fechaElegida);
+      if (plan === 'poco' && meses > 1) {
+        resumen.textContent = 'Se cogerán ' + formatearEuros(importe / meses) + ' al mes (' +
+          MESES[hoy.getMonth()] + '–' + MESES[fechaElegida.getMonth()] + ') hasta llegar a ' + formatearEuros(importe) + '.';
+      } else if (plan === 'poco') {
+        var semanas = semanasHasta(fechaElegida);
+        resumen.textContent = 'Se cogerán ' + formatearEuros(importe / semanas) + ' cada semana (' + semanas +
+          ' semanas) hasta llegar a ' + formatearEuros(importe) + ' el ' + fechaElegida.getDate() + ' de ' + MESES[fechaElegida.getMonth()] + '.';
+      } else if (meses <= 1) {
+        resumen.textContent = 'Se apartarán ' + formatearEuros(importe) + ' esta semana.';
+      } else {
+        resumen.textContent = 'Se apartarán ' + formatearEuros(importe) + ' en ' + MESES[(mesEntero || fechaElegida).getMonth()] + '.';
+      }
+      resumen.hidden = false;
+    });
+
+    var origenElegido = 'kubos';
+    var kuboElegido = { nombre: 'Comida', libre: 75 };
+    var saldosOrigen = { colchon: 42, objetivo: 200, semana: 92 };
+
+    function actualizarResumenOrigen() {
+      var importe = numeroDe(document.getElementById('necesitas').value);
+      var resumen = document.getElementById('origen-resumen');
+      var resto;
+      if (origenElegido === 'kubos') {
+        resto = kuboElegido.libre - importe;
+        resumen.innerHTML = resto >= 0
+          ? 'Si restas ' + formatearEuros(importe) + ' de <strong>' + kuboElegido.nombre + '</strong>, te quedarán <strong>' + formatearEuros(resto) + '</strong> (≈ ' + formatearEuros(resto / 4) + ' por semana).'
+          : '<strong>' + kuboElegido.nombre + '</strong> solo tiene <strong>' + formatearEuros(kuboElegido.libre) + '</strong> libres: faltarían <strong>' + formatearEuros(-resto) + '</strong> para apartar ' + formatearEuros(importe) + '.';
+      } else if (origenElegido === 'colchon') {
+        resto = saldosOrigen.colchon - importe;
+        resumen.innerHTML = resto >= 0
+          ? 'Tu colchón quedaría en <strong>' + formatearEuros(resto) + '</strong> (de ' + formatearEuros(saldosOrigen.colchon) + ').'
+          : 'Tu colchón tiene <strong>' + formatearEuros(saldosOrigen.colchon) + '</strong>: faltarían <strong>' + formatearEuros(-resto) + '</strong>.';
+      } else if (origenElegido === 'objetivo') {
+        resto = saldosOrigen.objetivo - importe;
+        resumen.innerHTML = resto >= 0
+          ? 'Tu objetivo de ahorro quedaría en <strong>' + formatearEuros(resto) + '</strong> este mes.'
+          : 'Tu objetivo de ahorro es de <strong>' + formatearEuros(saldosOrigen.objetivo) + '</strong>: faltarían <strong>' + formatearEuros(-resto) + '</strong>.';
+      } else {
+        resto = saldosOrigen.semana - importe;
+        resumen.innerHTML = resto >= 0
+          ? 'Esta semana te quedarían <strong>' + formatearEuros(resto) + '</strong>.'
+          : 'Esta semana solo te quedan <strong>' + formatearEuros(saldosOrigen.semana) + '</strong>: faltarían <strong>' + formatearEuros(-resto) + '</strong>.';
+      }
+    }
+
+    function actualizarOrigen() {
+      document.getElementById('origen-kubo').hidden = origenElegido !== 'kubos';
+      actualizarResumenOrigen();
+    }
+
+    function cerrarDesplegables() {
+      document.querySelectorAll('.desplegable__lista').forEach(function (lista) { lista.hidden = true; });
+      document.querySelectorAll('[aria-haspopup="listbox"]').forEach(function (boton) { boton.setAttribute('aria-expanded', 'false'); });
+    }
+
+    function prepararDesplegable(botonId, listaId, textoId, alElegir) {
+      var boton = document.getElementById(botonId);
+      var lista = document.getElementById(listaId);
+      boton.addEventListener('click', function () {
+        var estabaOculta = lista.hidden;
+        cerrarDesplegables();
+        if (estabaOculta) {
+          lista.hidden = false;
+          boton.setAttribute('aria-expanded', 'true');
+        }
+      });
+      lista.addEventListener('click', function (evento) {
+        var opcion = evento.target.closest('.desplegable__opcion');
+        if (!opcion) return;
+        var anterior = lista.querySelector('.desplegable__opcion--seleccionada');
+        var textoBoton = document.getElementById(textoId);
+        var textoAnterior = textoBoton.textContent;
+        lista.querySelectorAll('.desplegable__opcion').forEach(function (item) {
+          item.classList.remove('desplegable__opcion--seleccionada');
+          item.setAttribute('aria-selected', 'false');
+        });
+        opcion.classList.add('desplegable__opcion--seleccionada');
+        opcion.setAttribute('aria-selected', 'true');
+        textoBoton.textContent = opcion.textContent;
+        cerrarDesplegables();
+        if (alElegir(opcion) === false) {
+          // Sin saldo suficiente: se revierte la selección y se avisa
+          opcion.classList.remove('desplegable__opcion--seleccionada');
+          opcion.setAttribute('aria-selected', 'false');
+          if (anterior) {
+            anterior.classList.add('desplegable__opcion--seleccionada');
+            anterior.setAttribute('aria-selected', 'true');
+          }
+          textoBoton.textContent = textoAnterior;
+        }
+      });
+    }
+
+    function mensajeSinSaldo(valor, nombre, saldo, importe) {
+      var faltan = formatearEuros(importe - saldo);
+      if (valor === 'kubos') {
+        return nombre + ' solo tiene ' + formatearEuros(saldo) + ' libres: faltarían ' + faltan + ' para apartar ' + formatearEuros(importe) + '. Elige otro Kubo o baja el importe.';
+      }
+      if (valor === 'colchon') {
+        return 'Tu colchón tiene ' + formatearEuros(saldo) + ': faltarían ' + faltan + ' para apartar ' + formatearEuros(importe) + '. Elige otro origen o baja el importe.';
+      }
+      if (valor === 'objetivo') {
+        return 'Tu objetivo de ahorro es de ' + formatearEuros(saldo) + ': faltarían ' + faltan + ' para apartar ' + formatearEuros(importe) + '. Elígelo de otro sitio o baja el importe.';
+      }
+      return 'Esta semana te quedan ' + formatearEuros(saldo) + ': faltarían ' + faltan + ' para apartar ' + formatearEuros(importe) + '. Elígelo de otro sitio o baja el importe.';
+    }
+
+    function avisarSinSaldo(mensaje) {
+      document.getElementById('sin-saldo-texto').textContent = mensaje;
+      document.getElementById('dialogo-sin-saldo').showModal();
+    }
+
+    prepararDesplegable('origen-boton', 'origen-lista', 'origen-texto', function (opcion) {
+      var valor = opcion.dataset.valor;
+      var importe = numeroDe(document.getElementById('necesitas').value);
+      if (valor !== 'kubos') {
+        var saldo = saldosOrigen[valor];
+        if (importe > saldo) {
+          avisarSinSaldo(mensajeSinSaldo(valor, null, saldo, importe));
+          return false;
+        }
+      }
+      origenElegido = valor;
+      actualizarOrigen();
+    });
+
+    prepararDesplegable('origen-kubo-boton', 'origen-kubo-lista', 'origen-kubo-texto', function (opcion) {
+      var libre = numeroDe(opcion.dataset.libre);
+      var importe = numeroDe(document.getElementById('necesitas').value);
+      if (importe > libre) {
+        avisarSinSaldo(mensajeSinSaldo('kubos', opcion.dataset.nombre, libre, importe));
+        return false;
+      }
+      kuboElegido = { nombre: opcion.dataset.nombre, libre: libre };
+      actualizarResumenOrigen();
+    });
+
+    document.addEventListener('click', function (evento) {
+      if (!evento.target.closest('.desplegable')) cerrarDesplegables();
+    });
+
+    document.addEventListener('keydown', function (evento) {
+      if (evento.key === 'Escape') cerrarDesplegables();
+    });
+
+    document.getElementById('necesitas').addEventListener('input', actualizarResumenOrigen);
+    actualizarOrigen();
+
+    renderizarCalendario();
+    actualizarPlan();
+  </script>
+  <script>
+    // Interruptor de modo (el sidebar lo abre js/sidebar.js de DWEC)
+    var interruptorModo = document.getElementById('interruptor-modo');
+    if (interruptorModo) {
+      if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        interruptorModo.setAttribute('aria-checked', 'true');
+      }
+      interruptorModo.addEventListener('click', function () {
+        var oscuro = interruptorModo.getAttribute('aria-checked') !== 'true';
+        interruptorModo.setAttribute('aria-checked', String(oscuro));
+        document.documentElement.style.colorScheme = oscuro ? 'dark' : 'light';
+      });
+    }
+  </script>
+  <script>
+    var botonMenuNav = document.getElementById('abrir-menu-nav');
+    var menuNav = document.getElementById('menu-nav');
+    if (botonMenuNav && menuNav) {
+      function cerrarMenuNav() {
+        menuNav.classList.remove('menu-nav--abierta');
+        botonMenuNav.setAttribute('aria-expanded', 'false');
+      }
+      botonMenuNav.addEventListener('click', function () {
+        var abierta = menuNav.classList.toggle('menu-nav--abierta');
+        botonMenuNav.setAttribute('aria-expanded', String(abierta));
+      });
+      menuNav.addEventListener('click', function (evento) {
+        if (evento.target.closest('a')) cerrarMenuNav();
+      });
+      document.addEventListener('keydown', function (evento) {
+        if (evento.key === 'Escape' && menuNav.classList.contains('menu-nav--abierta')) {
+          cerrarMenuNav();
+          botonMenuNav.focus();
+        }
+      });
+    }
+  </script>
+  <script src="js/sesion.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/ayuda.js"></script>
+</body>
+</html>

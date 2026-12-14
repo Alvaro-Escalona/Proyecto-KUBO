@@ -1,0 +1,11 @@
+@use "../tools" as *;
+@layer utilities {
+.u-visually-hidden { @include visually-hidden; }
+.u-skip-link { @include visually-hidden; &:focus { position: static; inline-size: auto; block-size: auto; clip-path: none; } }
+// Modos forzados para enseñar componentes en claro y en oscuro en la misma página (catálogo)
+.u-modo-claro { color-scheme: light; }
+.u-modo-oscuro { color-scheme: dark; background-color: var(--color-background); padding: var(--space-4); border-radius: var(--radius-lg); }
+// El fondo del marco usa el primitivo oscuro para que se vea el modo aunque el sistema vaya en claro
+.u-modo-oscuro { --color-background: var(--color-navy-900); }
+
+}

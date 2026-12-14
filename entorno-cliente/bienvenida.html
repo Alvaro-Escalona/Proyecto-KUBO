@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Bienvenida · KUBO</title>
+  <meta name="description" content="KUBO: una forma más tranquila de organizar tu dinero.">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/spa.css">
+</head>
+<body>
+  <a class="u-skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- La flecha de volver y los puntos de progreso los actualiza js/bienvenida.js según la vista -->
+  <header class="back-link" id="bienvenida-volver" hidden>
+    <a class="back-link__enlace" href="#/nombre" id="bienvenida-volver-enlace" aria-label="Volver"><span class="back-link__icono" aria-hidden="true"></span></a>
+  </header>
+
+  <ol class="pasos" id="bienvenida-pasos" aria-label="Progreso del registro" hidden>
+    <li class="pasos__punto"></li>
+    <li class="pasos__punto"></li>
+    <li class="pasos__punto"></li>
+    <li class="pasos__punto"></li>
+    <li class="pasos__punto"></li>
+  </ol>
+
+  <main id="main" class="o-container auth-pagina">
+
+    <!-- 1. Nombre de usuario -->
+    <section class="vista" data-vista id="vista-nombre" hidden>
+      <h1 class="cabecera-bienvenida cabecera-bienvenida--nombre"><span class="cabecera-bienvenida__intro">Bienvenido a</span><span class="cabecera-bienvenida__marca">KUBO</span></h1>
+      <p class="auth-subtitulo u-desktop-only">Elige tu nombre de usuario: con él entrarás y te veremos en la app.</p>
+      <form class="formulario formulario--nombre" id="form-nombre" novalidate>
+        <div class="field field--primero">
+          <label class="field__label u-visually-hidden" for="usuario">Nombre de usuario</label>
+          <input class="input" id="usuario" name="usuario" type="text" required minlength="3" maxlength="20" autocomplete="username" placeholder="Tu nombre de usuario" aria-describedby="ayuda-usuario error-usuario">
+        </div>
+        <p class="dwec-ayuda" id="ayuda-usuario">Letras, números, punto, guion o guion bajo. De 3 a 20 caracteres.</p>
+        <p class="field__error" id="error-usuario" aria-live="polite"></p>
+        <p class="aviso" id="estado-nombre" role="status" aria-live="polite" hidden></p>
+        <button class="button button--empezar" type="submit" id="boton-nombre">Empezar</button>
+      </form>
+    </section>
+
+    <!-- 2. Explicación -->
+    <section class="vista" data-vista id="vista-explicacion" hidden>
+      <h1 class="cabecera-pregunta cabecera-pregunta--explicacion"><span class="cabecera-pregunta__marca">KUBO</span></h1>
+      <section class="tarjeta-explicacion" aria-label="La app que te dice cuánto puedes gastar esta semana sin dejar de ahorrar">
+        <p class="tarjeta-explicacion__texto">La app que te dice cuánto puedes gastar esta semana sin dejar de ahorrar.</p>
+      </section>
+      <p class="explicacion-sin-banco">
+        <span class="explicacion-sin-banco__frase" data-frase-explicacion>Sin banco</span>
+        <span class="explicacion-sin-banco__frase" data-frase-explicacion>Sin apuntarlo todo</span>
+        <span class="explicacion-sin-banco__frase" data-frase-explicacion>Sin complicaciones</span>
+      </p>
+      <button class="button button--empezar explicacion-siguiente" type="button" id="boton-explicacion" hidden>Siguiente</button>
+    </section>
+
+    <!-- 3. Ingresos -->
+    <section class="vista" data-vista id="vista-ingreso" hidden>
+      <h1 class="cabecera-pregunta"><span class="cabecera-pregunta__marca">KUBO</span><span class="cabecera-pregunta__texto">¿Cuánto cobras al mes?</span></h1>
+      <p class="auth-subtitulo u-desktop-only">Lo que entra neto este mes.</p>
+      <form class="formulario formulario--pregunta" id="form-ingreso" novalidate>
+        <div class="field field--primero">
+          <label class="field__label u-visually-hidden" for="ingreso">Ingresos mensuales</label>
+          <input class="input input--pregunta" id="ingreso" name="ingreso" type="text" inputmode="decimal" placeholder="Lo que entra neto este mes" autocomplete="off" aria-describedby="error-ingreso">
+          <p class="field__error" id="error-ingreso" aria-live="polite"></p>
+        </div>
+        <p class="aviso" id="estado-ingreso" role="status" aria-live="polite" hidden></p>
+        <button class="button button--empezar" type="submit">Siguiente</button>
+      </form>
+    </section>
+
+    <!-- 4. Gastos fijos -->
+    <section class="vista" data-vista id="vista-gastos" hidden>
+      <h1 class="cabecera-pregunta"><span class="cabecera-pregunta__marca">KUBO</span><span class="cabecera-pregunta__texto">¿Total de gastos fijos?</span></h1>
+      <p class="auth-subtitulo u-desktop-only">Una cifra aproximada.</p>
+      <form class="formulario formulario--pregunta" id="form-gastos" novalidate>
+        <div class="field field--primero">
+          <label class="field__label u-visually-hidden" for="fijos">Gastos fijos mensuales</label>
+          <input class="input input--pregunta" id="fijos" name="fijos" type="text" inputmode="decimal" placeholder="Una cifra aproximada" autocomplete="off" aria-describedby="error-fijos">
+          <p class="field__error" id="error-fijos" aria-live="polite"></p>
+        </div>
+        <p class="aviso" id="estado-gastos" role="status" aria-live="polite" hidden></p>
+        <button class="button button--empezar" type="submit">Siguiente</button>
+      </form>
+    </section>
+
+    <!-- 5. Ahorro -->
+    <section class="vista" data-vista id="vista-ahorro" hidden>
+      <h1 class="cabecera-pregunta"><span class="cabecera-pregunta__marca">KUBO</span><span class="cabecera-pregunta__texto">¿Cuánto quieres ahorrar?</span></h1>
+      <p class="auth-subtitulo u-desktop-only">Lo que quieres ahorrar este mes.</p>
+      <form class="formulario formulario--pregunta" id="form-ahorro" novalidate>
+        <div class="field field--primero">
+          <label class="field__label u-visually-hidden" for="ahorro">Objetivo de ahorro</label>
+          <input class="input input--pregunta" id="ahorro" name="ahorro" type="text" inputmode="decimal" placeholder="Lo que quieres ahorrar este mes" autocomplete="off" aria-describedby="error-ahorro">
+          <p class="field__error" id="error-ahorro" aria-live="polite"></p>
+        </div>
+        <p class="aviso" id="estado-ahorro" role="status" aria-live="polite" hidden></p>
+        <button class="button button--empezar" type="submit">Siguiente</button>
+      </form>
+    </section>
+
+    <!-- 6. Carga antes de entrar en la app -->
+    <section class="vista" data-vista id="vista-carga" hidden>
+      <h1 class="cargando-titulo" id="cargando-titulo">Bienvenido de nuevo</h1>
+      <div class="cargando-linea" aria-hidden="true"></div>
+      <img class="cargando__icono" src="img/cargando.svg" alt="" width="75" height="75">
+      <p class="u-visually-hidden" role="status">Cargando sesión…</p>
+    </section>
+
+  </main>
+
+  <script src="js/sesion.js"></script>
+  <script src="js/almacen.js"></script>
+  <script src="js/validacion.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/bienvenida.js"></script>
+</body>
+</html>

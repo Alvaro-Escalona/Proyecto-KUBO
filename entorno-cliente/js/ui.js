@@ -51,7 +51,41 @@ function limpiarHTML(contenedor) {
     }
 }
 
-// crear la tarjeta de un kubo
+// el icono de un kubo: la imagen de su categoría en img/; si no hay para esa categoría, su emoji de db.json
+const ICONOS_KUBOS = {
+    comida: 'comida',
+    ocio: 'cine',
+    transporte: 'transporte',
+    salud: 'gym',
+    ropa: 'ropa',
+    restaurantes: 'comida',
+    mascotas: 'perro',
+    suscripciones: 'suscripciones',
+    imprevistos: 'plus',
+    'regalo-maria': 'regalo',
+    veterinario: 'veterinario'
+};
+
+function crearIconoKubo(kubo) {
+    const categoria = ICONOS_KUBOS[kubo.id];
+    if (categoria) {
+        const icono = document.createElement('img');
+        icono.className = 'card__icon';
+        icono.src = `img/categoria-${categoria}.svg`;
+        icono.alt = '';
+        icono.width = 32;
+        icono.height = 32;
+        return icono;
+    }
+
+    const emoji = document.createElement('span');
+    emoji.className = 'card__icon card__icon--emoji';
+    emoji.setAttribute('aria-hidden', 'true');
+    emoji.textContent = kubo.icono;
+    return emoji;
+}
+
+// crear la tarjeta de un kubo (misma estructura que las tarjetas de kubo-movil)
 function crearTarjetaKubo(kubo, registros, enlace, semanal, resumen) {
     let gastado;
     let tope;
@@ -63,133 +97,144 @@ function crearTarjetaKubo(kubo, registros, enlace, semanal, resumen) {
         tope = kubo.presupuesto;
     }
 
-    const porcentaje = Math.min(100, (gastado / tope) * 100);
+    const porcentaje = Math.round(Math.min(100, (gastado / tope) * 100));
 
-    const tarjeta = document.createElement(enlace ? 'a' : 'article');
-    tarjeta.className = 'kubo';
-    if (enlace) {
-        tarjeta.href = `kubo.html?id=${kubo.id}`;
-    }
+    const tarjeta = document.createElement('article');
+    tarjeta.className = 'card card--kubo';
 
     const fila = document.createElement('div');
-    fila.className = 'kubo__fila';
+    fila.className = 'card__row';
 
-    const icono = document.createElement('span');
-    icono.className = 'kubo__icono';
-    icono.textContent = kubo.icono;
+    const info = document.createElement('div');
+    info.className = 'card__info';
 
-    const texto = document.createElement('div');
-    texto.className = 'kubo__texto';
+    const cabecera = document.createElement('div');
+    cabecera.className = 'card__heading';
+    cabecera.appendChild(crearIconoKubo(kubo));
 
     const nombre = document.createElement('h3');
-    nombre.className = 'kubo__nombre';
+    nombre.className = 'card__title';
     nombre.textContent = kubo.nombre;
-
-    texto.appendChild(nombre);
+    cabecera.appendChild(nombre);
+    info.appendChild(cabecera);
 
     const importe = document.createElement('p');
-    importe.className = 'kubo__importe';
-
-    const cantidad = document.createElement('span');
-    cantidad.className = 'kubo__cantidad';
-    cantidad.textContent = formatearEuros(gastado);
+    importe.className = 'card__amount';
+    importe.textContent = formatearEuros(gastado);
 
     const objetivo = document.createElement('span');
-    objetivo.className = 'kubo__objetivo';
-    objetivo.textContent = `de ${formatearEuros(tope)}`;
-
-    importe.appendChild(cantidad);
-    importe.appendChild(document.createTextNode(' '));
+    objetivo.className = 'card__amount-rest';
+    objetivo.textContent = ` de ${formatearEuros(tope)}`;
     importe.appendChild(objetivo);
-
-    fila.appendChild(icono);
-    fila.appendChild(texto);
-    fila.appendChild(importe);
-
-    const barra = document.createElement('div');
-    barra.className = 'barra';
-
-    const relleno = document.createElement('span');
-    relleno.className = 'barra__relleno';
-    relleno.style.width = `${porcentaje}%`;
-
-    barra.appendChild(relleno);
-
-    tarjeta.appendChild(fila);
+    info.appendChild(importe);
 
     if (!enlace) {
         const gastos = registros.filter(registro => registro.kuboId === kubo.id);
         const suma = gastos.reduce((total, registro) => total + registro.importe, 0);
         const detalle = document.createElement('p');
-        detalle.className = 'kubo__gastos';
+        detalle.className = 'card__meta';
         detalle.textContent = `${gastos.length} gastos · ${formatearEuros(suma)}`;
-        tarjeta.appendChild(detalle);
+        info.appendChild(detalle);
     }
 
-    tarjeta.appendChild(barra);
+    fila.appendChild(info);
+
+    const barra = document.createElement('div');
+    barra.className = 'card__bar';
+    barra.setAttribute('role', 'progressbar');
+    barra.setAttribute('aria-label', `Progreso del kubo ${kubo.nombre}`);
+    barra.setAttribute('aria-valuenow', String(porcentaje));
+    barra.setAttribute('aria-valuemin', '0');
+    barra.setAttribute('aria-valuemax', '100');
+
+    const relleno = document.createElement('span');
+    relleno.className = porcentaje < 50 ? 'card__fill card__fill--bajo' : 'card__fill';
+    relleno.style.setProperty('--avance', `${porcentaje}%`);
+    barra.appendChild(relleno);
+
+    if (enlace) {
+        const enlaceTarjeta = document.createElement('a');
+        enlaceTarjeta.className = 'card__enlace';
+        // en la SPA la ficha es una ruta; en kubo.html, un parámetro
+        enlaceTarjeta.href = document.body.classList.contains('spa')
+            ? `#/kubo/${kubo.id}`
+            : `kubo.html?id=${kubo.id}`;
+        enlaceTarjeta.setAttribute('aria-label', `Ver el detalle de ${kubo.nombre}`);
+        enlaceTarjeta.appendChild(fila);
+        enlaceTarjeta.appendChild(barra);
+        tarjeta.appendChild(enlaceTarjeta);
+    } else {
+        tarjeta.appendChild(fila);
+        tarjeta.appendChild(barra);
+    }
 
     return tarjeta;
 }
 
-// crear la tarjeta de un kubo con fecha
+// crear la tarjeta de un kubo con fecha (misma estructura que en kubo-movil)
 function crearTarjetaFecha(kuboFecha) {
     const tarjeta = document.createElement('article');
-    tarjeta.className = 'kubo';
+    tarjeta.className = 'card card--kubo card--fecha';
 
     const fila = document.createElement('div');
-    fila.className = 'kubo__fila';
+    fila.className = 'card__row';
 
-    const icono = document.createElement('span');
-    icono.className = 'kubo__icono';
-    icono.textContent = kuboFecha.icono;
-
-    const texto = document.createElement('div');
-    texto.className = 'kubo__texto';
+    const cabecera = document.createElement('div');
+    cabecera.className = 'card__heading';
+    cabecera.appendChild(crearIconoKubo(kuboFecha));
 
     const nombre = document.createElement('h3');
-    nombre.className = 'kubo__nombre';
-    nombre.textContent = `${kuboFecha.nombre} · ${formatearEuros(kuboFecha.importe)}`;
+    nombre.className = 'card__title';
+    nombre.textContent = kuboFecha.nombre;
+    cabecera.appendChild(nombre);
+    fila.appendChild(cabecera);
 
-    texto.appendChild(nombre);
+    const lado = document.createElement('div');
+    lado.className = 'card__fecha-lado';
 
-    const dia = document.createElement('span');
-    dia.className = 'kubo__dia';
-    dia.textContent = `día ${kuboFecha.dia}`;
+    const importe = document.createElement('p');
+    importe.className = 'card__fecha-importe';
+    importe.textContent = formatearEuros(kuboFecha.importe);
+    lado.appendChild(importe);
 
-    fila.appendChild(icono);
-    fila.appendChild(texto);
-    fila.appendChild(dia);
+    const dia = document.createElement('p');
+    dia.className = 'card__fecha';
+    dia.textContent = `dia ${kuboFecha.dia}`;
+    lado.appendChild(dia);
 
+    fila.appendChild(lado);
     tarjeta.appendChild(fila);
 
     return tarjeta;
 }
 
-// crear una fila de gasto del detalle
+// crear una fila de gasto del detalle (misma estructura que en el detalle de kubo-movil)
 function crearRegistro(registro) {
     const fila = document.createElement('li');
-    fila.className = 'registro';
 
-    const texto = document.createElement('div');
-    texto.className = 'registro__texto';
+    const tarjeta = document.createElement('article');
+    tarjeta.className = 'card card--registro';
 
-    const concepto = document.createElement('p');
-    concepto.className = 'registro__concepto';
+    const textos = document.createElement('div');
+    textos.className = 'card__registro-textos';
+
+    const concepto = document.createElement('h3');
+    concepto.className = 'text text--heading-2';
     concepto.textContent = registro.concepto;
+    textos.appendChild(concepto);
 
     const fecha = document.createElement('p');
-    fecha.className = 'registro__fecha';
+    fecha.className = 'card__meta';
     fecha.textContent = formatearFecha(registro.fecha);
-
-    texto.appendChild(concepto);
-    texto.appendChild(fecha);
+    textos.appendChild(fecha);
 
     const importe = document.createElement('p');
-    importe.className = 'registro__importe';
+    importe.className = 'card__registro-importe';
     importe.textContent = `-${formatearEuros(registro.importe)}`;
 
-    fila.appendChild(texto);
-    fila.appendChild(importe);
+    tarjeta.appendChild(textos);
+    tarjeta.appendChild(importe);
+    fila.appendChild(tarjeta);
 
     return fila;
 }

@@ -1,0 +1,28 @@
+/* SPA: las vistas van dentro de <main>, pero no deben crear una caja nueva
+   (display: contents) para que el layout de cada página siga siendo el mismo. */
+.vista {
+    display: contents;
+}
+
+.vista[hidden] {
+    display: none;
+}
+
+/* en Kubos y en el detalle la cabecera móvil no enseña el punto ni la fecha */
+.header__punto[hidden],
+.header__fecha[hidden] {
+    display: none;
+}
+
+/* icono relleno solo en la sección activa de la barra inferior */
+.main-nav__link .main-nav__icon--activo {
+    display: none;
+}
+
+.main-nav__link[aria-current="page"] .main-nav__icon--activo {
+    display: block;
+}
+
+.main-nav__link[aria-current="page"] .main-nav__icon--inactivo {
+    display: none;
+}

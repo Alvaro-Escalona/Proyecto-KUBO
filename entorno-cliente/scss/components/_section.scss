@@ -1,0 +1,56 @@
+@layer components {
+// Sección · bloque de contenido del mockup móvil (Frame 232: apilado con gap 8)
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2); /* 8 px */
+}
+
+// Bloques semanales del historial (detalle de kubo): primera a 24 px de la tarjeta, siguientes a 16 px
+.semana {
+  margin-block-start: var(--space-6); /* 24 px */
+  gap: var(--space-3); /* 12 px entre la cabecera y los registros */
+}
+
+.semana--siguiente {
+  margin-block-start: var(--space-4); /* 16 px */
+}
+
+// Sección pegada a la anterior: el hueco entre bloques es de 8 px en vez de los 16 del stack
+.section--pegada {
+  margin-block-start: calc(-1 * var(--space-2));
+}
+
+// Última sección de la página de Kubos: aire debajo al llegar al final del scroll
+.kubos-fecha {
+  margin-block-end: var(--space-6);
+}
+
+// Destino de los enlaces «Ver todo» de la Principal: al saltar por ancla, la sección
+// no queda pegada al borde superior de la ventana
+#tus-kubos,
+#kubos-con-fecha {
+  scroll-margin-block-start: var(--space-6);
+}
+
+.section[hidden] {
+  display: none;
+}
+
+// Cabecera de sección · molécula de Figma (380 × 24, SPACE_BETWEEN, centrado)
+.section__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2); /* 8 px: mínimo si la fila se parte */
+}
+
+// «Historial» es un <button> con aspecto de enlace: sin fondo ni borde por defecto
+.fecha-historial {
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+}

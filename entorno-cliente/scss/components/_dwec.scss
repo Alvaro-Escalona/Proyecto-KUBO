@@ -1,0 +1,261 @@
+@layer components {
+// Piezas que el JS de DWEC crea o pinta (ayuda, sesión, avisos, pie del sidebar)
+// Tienen el mismo aspecto que el resto de la app porque usan los tokens de kubo-movil
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal__fondo {
+  position: absolute;
+  inset: 0;
+  background-color: color-mix(in srgb, var(--color-navy-900) 60%, transparent);
+}
+
+.modal__caja {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 22rem;
+  max-block-size: 80vh;
+  overflow: auto;
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+}
+
+.modal__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-block-end: var(--space-3);
+}
+
+.modal__titulo {
+  margin: 0;
+  font-size: var(--font-size-title-2);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-title-2);
+}
+
+.modal__cerrar {
+  padding: 0;
+  font-size: var(--font-size-24);
+  line-height: 1;
+  color: var(--color-on-surface-variant);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.ayuda__texto {
+  margin: 0;
+  padding: var(--space-4);
+  font-family: inherit;
+  font-size: var(--font-size-body-sm);
+  line-height: var(--font-line-body);
+  white-space: pre-wrap;
+  color: var(--color-on-surface);
+  background-color: var(--color-surface-variant);
+  border-radius: var(--radius-card);
+}
+
+.sidebar__nombre {
+  margin: var(--space-2) 0 0;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-on-primary);
+}
+
+.cabecera-sesion {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 1.75rem;
+  margin-block-start: var(--space-1);
+}
+
+.cabecera__usuario {
+  max-inline-size: 9rem;
+  overflow: hidden;
+  font-size: var(--font-size-body-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-on-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cabecera__salir {
+  padding: var(--space-1) var(--space-3);
+  font: inherit;
+  font-size: var(--font-size-body-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-on-primary);
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.cabecera__salir:hover,
+.cabecera__salir:focus-visible {
+  background-color: color-mix(in srgb, var(--color-gray-0) 15%, transparent);
+}
+
+.sidebar__pie {
+  order: 4; /* en el cajón móvil va tras Usuario/Ajustes/Ayuda/modo */
+  margin-block-start: auto;
+  padding-block-start: var(--space-4);
+}
+
+// El botón Ayuda del sidebar es un <button>, no un enlace: sin fondo de botón
+button.sidebar__enlace {
+  background: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  text-align: start;
+}
+
+// Ayuda tras Ajustes en el cajón móvil (la lista no tiene orden en móvil salvo los item--*)
+.sidebar__lista li:has(> #sidebar-ayuda) {
+  order: 2;
+}
+
+.sidebar__salir {
+  display: block;
+  padding: var(--space-2) 0;
+  font: inherit;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+  color: inherit;
+  background: none;
+  border: 0;
+  text-align: start;
+  cursor: pointer;
+}
+
+.sidebar__salir:hover,
+.sidebar__salir:focus-visible {
+  color: var(--color-secondary);
+}
+
+.aviso {
+  margin: 0;
+  padding: var(--space-4);
+  color: var(--color-on-surface-variant);
+  text-align: center;
+}
+
+// Categorías sin imagen propia en img/: se usa su emoji de db.json
+.card__icon--emoji {
+  font-size: var(--font-size-title-1);
+  line-height: 2rem;
+  text-align: center;
+}
+
+// Al filtrar en Kubos se ocultan las secciones de kubos (tus-kubos / kubos-con-fecha)
+.section[hidden] {
+  display: none;
+}
+
+// Formularios de DWEC (Registrarse / Contacto): etiqueta visible, campo píldora de kubo-movil y ayudas
+.dwec-campo {
+  margin-block-start: var(--space-4);
+}
+
+.dwec-etiqueta {
+  display: block;
+  margin-block-end: var(--space-1);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-on-surface);
+}
+
+.dwec-ayuda {
+  margin: var(--space-1) 0 0;
+  font-size: var(--font-size-body-sm);
+  line-height: var(--font-line-body-sm);
+  color: var(--color-on-surface-variant);
+}
+
+.dwec-textarea {
+  inline-size: 100%;
+  min-block-size: 6rem;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-variant);
+  color: var(--color-on-surface);
+  font: inherit;
+
+  &[aria-invalid="true"] {
+    border-color: var(--color-error-texto);
+  }
+}
+
+.choice__control[aria-invalid="true"] {
+  outline: 2px solid var(--color-error-texto);
+  outline-offset: 2px;
+}
+
+// Acciones de las tarjetas que pinta el JS (Editar/Borrar) y botón de peligro
+.dwec-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-start: var(--space-2);
+}
+
+.dwec-boton-peligro {
+  border-color: var(--color-error-texto);
+  color: var(--color-error-texto);
+
+  &:hover {
+    border-color: var(--color-error-texto);
+    background-color: color-mix(in srgb, var(--color-error) 12%, var(--color-surface));
+  }
+}
+
+.dwec-texto-mensaje {
+  margin: var(--space-1) 0 0;
+  color: var(--color-on-surface);
+}
+
+// En escritorio el sidebar fijo ordena sus piezas (marca 1, presupuesto 2, primaria 3,
+// modo 4, ahorro 5, usuario 6, ajustes 7): las de DWEC van en el grupo inferior
+@media (width >= 48rem), (hover: hover) and (pointer: fine) {
+  .sidebar__lista li:has(> #sidebar-ayuda) {
+    order: 8;
+    padding-inline-start: var(--space-3);
+  }
+
+  .sidebar__nombre {
+    order: 9;
+    margin: 0;
+    padding-inline-start: var(--space-3);
+  }
+
+  // en escritorio la sesión se enseña en el pie del sidebar, no en una fila propia
+  .cabecera-sesion {
+    display: none;
+  }
+
+  .sidebar__pie {
+    order: 10;
+    margin-block-start: 0;
+    padding-block-start: 0;
+    padding-inline-start: var(--space-3);
+  }
+}
+}

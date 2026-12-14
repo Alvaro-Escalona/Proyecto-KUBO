@@ -1,0 +1,23 @@
+@use "../tools" as *;
+@layer objects {
+
+.o-container { container-type: inline-size; inline-size: min(100% - 2rem, 48rem); margin-inline: auto; }
+
+// Nada puede ensanchar la página más allá del viewport (con clip no se crea
+// contenedor de scroll, así el header sticky de escritorio sigue funcionando)
+body { overflow-x: clip; }
+
+// A partir de md (48 rem) el contenedor se ensancha hasta 64 rem y respira con más margen
+@include from(md) {
+  .o-container { inline-size: min(100% - 4rem, 64rem); }
+}
+.o-stack { display: flex; flex-direction: column; gap: var(--space-4); }
+.o-stack--compact { gap: var(--space-2); /* 8 px: hueco entre la tarjeta de saldo y Tus Kubos en Principal */ }
+.o-stack--principal { margin-block-start: 0.9375rem; /* 15 px entre la cabecera (50) y el contenido (65) */ }
+.o-stack--kubos { margin-block-start: 1.125rem; /* 18 px entre la cabecera (50) y el contenido (68) */ }
+.o-stack--auth { margin-block-start: 4.375rem; /* 70 px: el bloque de título de las pantallas de acceso empieza en y=70 */ }
+.o-grid { display: grid; gap: var(--space-2); /* 8 px: Lista de Kubos del mockup */ grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); padding: 0; margin: 0; list-style: none; }
+.o-grid--filas { grid-template-columns: minmax(0, 1fr); /* una tarjeta por fila y sin desbordar: el mínimo 0 impide que el contenido empuje la pista fuera del contenedor en pantallas estrechas */ }
+.o-cluster { display: flex; flex-wrap: wrap; gap: var(--space-2); border: 0; padding: 0; margin: 0; }
+
+}

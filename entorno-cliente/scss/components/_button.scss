@@ -1,0 +1,164 @@
+@layer components {
+// Botón · CTA principal dorado (alto 88, radio 28, texto 36)
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1); /* 4 px entre icono y texto (grupo interior del CTA en Figma) */
+  inline-size: 100%;
+  min-block-size: 5.5rem; /* 88 px: alto del CTA en el mockup */
+  margin: 0;
+  padding-block: var(--space-nav-item-block); /* 9 px */
+  padding-inline: var(--space-nav-item-inline); /* 21 px */
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill); /* 28 px */
+  background-color: var(--color-secondary);
+  color: var(--color-on-secondary);
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-36);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    background-color: var(--color-gold-600);
+  }
+
+  &:active {
+    background-color: var(--color-gold-700);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    background-color: var(--color-gray-300);
+    color: var(--color-gray-700);
+    cursor: not-allowed;
+  }
+}
+
+// El atributo hidden manda sobre el display del botón
+.button[hidden] {
+  display: none;
+}
+
+// Botón guardar · CTA dorado de formularios cortos (alto 56, texto 20; Crear/Apartar Kubo)
+.button--guardar {
+  min-block-size: 3.5rem; /* 56 px */
+  font-size: var(--font-size-title-2); /* 20 px */
+  line-height: var(--font-line-title-2); /* 28 px */
+}
+
+// Botón empezar · CTA dorado estrecho y centrado (Nombre: 192 × 88, a 36 px del campo)
+.button--empezar {
+  align-self: center;
+  inline-size: auto;
+  margin-block-start: 2.25rem; /* 36 px */
+}
+
+// Botón de registro · CTA dorado compacto de Guardar (alto 72, texto 32, gap 10)
+.button--registro {
+  min-block-size: 4.5rem; /* 72 px */
+  gap: var(--space-keypad-gap); /* 10 px */
+  font-size: var(--font-size-number); /* 32 px */
+  line-height: var(--font-line-number); /* 40 px */
+}
+
+// Icono del botón · símbolo «+» del CTA (caja 36 × 36)
+.button__icon {
+  display: block;
+  flex-shrink: 0;
+  inline-size: 2.25rem; /* 36 px */
+  block-size: 2.25rem;
+}
+
+// CTA separado · en Principal el botón va 24 px tras el ahorro (16 del stack + 8 de margen)
+.button--separada {
+  margin-block-start: var(--space-2); /* 8 px */
+}
+
+// Botón secundario · contorno (alto 76, radio 38, texto 40)
+.button--secondary {
+  min-block-size: 4.75rem; /* 76 px */
+  border-radius: var(--radius-button); /* 38 px */
+  gap: var(--space-checkbox-gap); /* 22 px */
+  padding-block: var(--space-keypad-gap) var(--space-nav-item-block); /* 10 px arriba, 9 px abajo */
+  padding-inline: var(--space-button-padding); /* 78 px */
+  border-color: var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-size: var(--font-size-40);
+  line-height: var(--font-line-48);
+  white-space: nowrap; /* en Figma el texto no salta de línea: desborda el padding si hace falta */
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--color-secondary);
+    background-color: var(--color-surface);
+  }
+
+  &:active {
+    border-color: var(--color-secondary);
+    background-color: var(--color-surface-variant);
+  }
+
+  &:disabled {
+    border-color: var(--color-border);
+    background-color: var(--color-surface-variant);
+    color: var(--color-on-surface-variant);
+  }
+}
+
+// Botón secundario compacto · botones de proveedor (Google / Apple): icono de 32 + gap 8 + texto 32
+.button--sm {
+  gap: var(--space-2); /* 8 px entre icono y texto */
+  padding-inline: var(--space-4); /* 16 px: el grupo va centrado, sin el padding de 78 del secundario */
+  font-size: var(--font-size-number);
+  line-height: var(--font-line-number);
+}
+
+// Icono de proveedor · caja 32 × 32
+.button__icon--sm {
+  inline-size: 2rem; /* 32 px */
+  block-size: 2rem;
+}
+
+// Botón de filtro · contorno compacto (abre el panel de filtros de Kubos)
+.button--filtro {
+  inline-size: auto;
+  min-block-size: 2.75rem; /* 44 px táctiles */
+  padding-block: var(--space-2);
+  padding-inline: var(--space-4);
+  border-color: var(--color-border);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-size: var(--font-size-body-sm); /* 14 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-body-sm); /* 20 px */
+  white-space: nowrap;
+
+  &:hover {
+    border-color: var(--color-secondary);
+    background-color: color-mix(in srgb, var(--color-secondary) 12%, var(--color-surface));
+  }
+
+  &[aria-expanded="true"] {
+    border-color: var(--color-secondary);
+    background-color: color-mix(in srgb, var(--color-secondary) 25%, var(--color-surface));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}
+
+}

@@ -797,6 +797,37 @@
       "buenRitmo": true
     }
   ],
-  "usuarios": [],
-  "mensajes": []
+  "usuarios": [
+    {
+      "nombre": "alvaro",
+      "usuario": "gali",
+      "email": "alvaroescalona1@gmail.com",
+      "nacimiento": "2001-05-08",
+      "notificaciones": false,
+      "id": 1
+    },
+    {
+      "nombre": "alvaro",
+      "email": "alvaroescalonavs@gmail.com",
+      "nacimiento": "0001-05-18",
+      "notificaciones": false,
+      "id": 2,
+      "usuario": "gali1",
+      "ingresos": 1500,
+      "gastosFijos": 750,
+      "objetivoAhorro": 300
+    }
+  ],
+  "mensajes": [
+    {
+      "nombre": "Alvaro Escalona Comesaña",
+      "email": "alvaroescalona1@gmail.com",
+      "telefono": "+34 600123456",
+      "llamada": true,
+      "motivo": "Problema con un kubo",
+      "mensaje": "fwfwqfwqeefqf qfw fewfwe fqwf",
+      "fecha": "2026-12-14T09:26:28.767Z",
+      "id": 1
+    }
+  ]
 }

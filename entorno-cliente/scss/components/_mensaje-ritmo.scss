@@ -1,0 +1,88 @@
+@layer components {
+// Mensaje de ritmo semanal · átomo de Figma (píldora de estado, 24 px de alto)
+// Estados de Figma: success, warning y error. Siempre va dentro de la tarjeta de saldo (navy).
+.mensaje-ritmo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1); /* 4 px entre punto y texto */
+  margin: 0;
+  padding-inline: var(--space-nav-item-block); /* 9 px */
+  /* Sombra interior en vez de border: en Figma el borde está dentro de los 24 px */
+  box-shadow: inset 0 0 0 1px var(--mensaje-ritmo-texto);
+  border-radius: var(--radius-surface-bg); /* 12,5 px */
+  background-color: color-mix(in srgb, var(--mensaje-ritmo-fondo) 36%, transparent);
+  color: var(--mensaje-ritmo-texto);
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-body-sm); /* 14 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-body); /* 24 px */
+}
+
+// Estado correcto: fondo color/success al 36 %, borde y texto color/on-success (7,18:1)
+.mensaje-ritmo--success {
+  --mensaje-ritmo-fondo: var(--color-success);
+  --mensaje-ritmo-texto: var(--color-on-success);
+}
+
+// Estado de aviso: fondo color/warning al 36 %, borde y texto color/on-warning
+.mensaje-ritmo--warning {
+  --mensaje-ritmo-fondo: var(--color-warning);
+  --mensaje-ritmo-texto: var(--color-on-warning);
+}
+
+// Estado de error: fondo color/error al 36 %, borde y texto color/on-error
+.mensaje-ritmo--error {
+  --mensaje-ritmo-fondo: var(--color-error);
+  --mensaje-ritmo-texto: var(--color-on-error);
+}
+
+// Estado neutro (sin diferencia, p. ej. Revisión al coincidir real y previsto):
+// fondo surface-variant al 36 %, borde y texto on-surface-variant — ni rojo ni verde
+.mensaje-ritmo--neutro {
+  --mensaje-ritmo-fondo: var(--color-surface-variant);
+  --mensaje-ritmo-texto: var(--color-on-surface-variant);
+}
+
+// Sobre la tarjeta de informe (superficie surface): en claro se usan los tonos oscuros *-claro
+// para que el texto se lea sobre el fondo tintado; en oscuro se mantienen los tonos brillantes on-*
+.card--informe {
+  .mensaje-ritmo--success {
+    --mensaje-ritmo-texto: light-dark(var(--color-on-success-claro), var(--color-on-success));
+  }
+
+  .mensaje-ritmo--warning {
+    --mensaje-ritmo-texto: light-dark(var(--color-on-warning-claro), var(--color-on-warning));
+  }
+
+  .mensaje-ritmo--error {
+    --mensaje-ritmo-texto: light-dark(var(--color-on-error-claro), var(--color-on-error));
+  }
+}
+
+// Punto indicador (akar-icons:circle-fill, 12 px)
+.mensaje-ritmo__punto {
+  inline-size: 0.75rem; /* 12 px */
+  block-size: 0.75rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+// Caja de texto: 231 px en Figma (ancho fijo centrado); con min-width crece si el mensaje es más largo
+// El desplazamiento baja los glifos 2 px: Abhaya Libre los deja altos en la caja de 24 px
+// (mockup: glifos y266..277 dentro de la píldora y259..282, centrados con el punto)
+.mensaje-ritmo__texto {
+  min-inline-size: 14.4375rem; /* 231 px */
+  text-align: center;
+  transform: translateY(0.125rem); /* 2 px */
+}
+
+// Solo móvil táctil: la píldora se ajusta a su texto; con el mínimo de 231 px
+// salía más ancha que el contenido en pantallas estrechas
+@media (width < 36rem) and (hover: none) {
+  .mensaje-ritmo__texto {
+    min-inline-size: 0;
+  }
+}
+
+}

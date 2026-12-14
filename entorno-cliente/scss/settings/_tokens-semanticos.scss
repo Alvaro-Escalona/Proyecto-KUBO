@@ -1,0 +1,34 @@
+@layer settings {
+// Semánticos: Claro / Oscuro con light-dark()
+// Cada valor apunta a un token primitivo (var(--color-...)), nunca a un hex suelto:
+// si cambia el primitivo en Figma, aquí se cambia una sola vez (Órbita 3, paso 3).
+:root {
+  color-scheme: light dark;
+
+  --color-background: light-dark(var(--color-gray-50), var(--color-navy-900)); /* Token semántico Claro/Oscuro. Fondo general de la aplicación (alias de Color/gray/50 en Claro y Color/navy/900 en Oscuro). */
+  --color-border: light-dark(var(--color-gray-200), var(--color-navy-300)); /* Token semántico Claro/Oscuro. Bordes de tarjetas, separadores y contornos de campos. */
+  --color-error: light-dark(var(--color-error-bg-500), var(--color-error-bg-500)); /* Token semántico Claro/Oscuro. Fondo de errores y validaciones de formulario. */
+  --color-error-texto: light-dark(var(--color-error-bg-500), var(--color-error-300)); /* Token semántico Claro/Oscuro. Texto y bordes de error sobre el fondo de la página: alias error/bg-500 (15,4:1 sobre gray/50) y error/300 (7,2:1 sobre navy/900). No usar error/bg-500 en oscuro: sobre navy/900 se queda en 1,17:1. */
+  --color-on-background: light-dark(var(--color-gray-900), var(--color-gray-0)); /* Token semántico Claro/Oscuro. Texto principal sobre el fondo general (gray/900 en Claro, gray/0 en Oscuro). */
+  --color-on-error: light-dark(var(--color-error-400), var(--color-error-400)); /* Token semántico Claro/Oscuro. Texto e iconos sobre el fondo de error. Alias error/400 (no error/450): con 450 el aviso de ritmo en error se quedaba en 4,49:1 sobre su fondo tintado; con 400 sube a 4,99:1. Reflejar el mismo alias en Figma. */
+  --color-on-success-claro: var(--color-success-text-500); /* Token semántico. Texto del aviso success sobre superficie clara (contraste 7,07:1 sobre su fondo al 36,5 % en blanco); en oscuro manda on-success. */
+  --color-on-warning-claro: var(--color-warning-text-500); /* Token semántico. Texto del aviso warning sobre superficie clara (7,00:1 sobre su fondo al 36,5 % en blanco). */
+  --color-on-error-claro: var(--color-error-text-500); /* Token semántico. Texto del aviso error sobre superficie clara (7,04:1 sobre su fondo al 36,5 % en blanco). */
+  --color-on-primary: light-dark(var(--color-gray-0), var(--color-gray-0)); /* Token semántico Claro/Oscuro. Texto e iconos sobre las superficies de marca. */
+  --color-on-secondary: light-dark(var(--color-navy-900), var(--color-navy-900)); /* Token semántico Claro/Oscuro. Texto e iconos sobre el color de acento. */
+  --color-on-success: light-dark(var(--color-success-500), var(--color-success-500)); /* Token semántico Claro/Oscuro. Texto e iconos sobre el fondo de confirmación. */
+  --color-on-surface: light-dark(var(--color-gray-900), var(--color-gray-0)); /* Token semántico Claro/Oscuro. Textos e iconos dentro de las tarjetas. */
+  --color-on-surface-accent: light-dark(var(--color-navy-800), var(--color-gray-0)); /* Token semántico Claro/Oscuro. Texto de ahorro y atributos dentro de tarjetas. */
+  --color-on-surface-variant: light-dark(var(--color-gray-650), var(--color-navy-100)); /* Token semántico Claro/Oscuro. Texto secundario, descripciones y metadatos sobre superficies. */
+  --color-on-warning: light-dark(var(--color-warning-500), var(--color-warning-500)); /* Token semántico Claro/Oscuro. Texto e iconos sobre el fondo de advertencia. */
+  --color-primary: light-dark(var(--color-navy-800), var(--color-navy-800)); /* Token semántico Claro/Oscuro. Color de marca: cabecera, tarjeta de saldo y navegación Seleccionada. */
+  --color-secondary: light-dark(var(--color-gold-500), var(--color-gold-500)); /* Token semántico Claro/Oscuro. Color de acento: CTA principal, importes y pastillas activas. */
+  --color-success: light-dark(var(--color-success-bg-500), var(--color-success-bg-500)); /* Token semántico Claro/Oscuro. Fondo de confirmación y de estado de ritmo favorable. */
+  --color-surface: light-dark(var(--color-gray-0), var(--color-navy-800)); /* Token semántico Claro/Oscuro. Fondo de tarjetas y superficies elevadas (gray/0 en Claro, navy/800 en Oscuro). */
+  --color-surface-variant: light-dark(var(--color-gray-100), var(--color-navy-800)); /* Token semántico Claro/Oscuro. Fondo de superficies secundarias: chips, campos y bloques de apoyo. */
+  --color-track: light-dark(var(--color-gray-300), var(--color-gray-300)); /* Token semántico Claro/Oscuro. Pista de las barras de progreso de los Kubos. */
+  --color-valor-destacado: light-dark(var(--color-navy-800), var(--color-gold-500)); /* Token semántico Claro/Oscuro. Cifra destacada dentro de las tarjetas (navy en Claro, oro en Oscuro). */
+  --color-warning: light-dark(var(--color-warning-bg-500), var(--color-warning-bg-500)); /* Token semántico Claro/Oscuro. Fondo de avisos de advertencia no bloqueantes. */
+}
+
+}

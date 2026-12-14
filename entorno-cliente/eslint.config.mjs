@@ -7,6 +7,7 @@ export default [
       globals: {
         document: "readonly",
         window: "readonly",
+        history: "readonly",
         URLSearchParams: "readonly",
         URL: "readonly",
         fetch: "readonly",
@@ -29,11 +30,18 @@ export default [
         crearTarjetaKubo: "readonly",
         crearTarjetaFecha: "readonly",
         crearRegistro: "readonly",
+        // Pintado (js/main.js), lo llama el enrutador (js/router.js)
+        pintarPortada: "readonly",
+        pintarKubos: "readonly",
+        pintarDetalle: "readonly",
+        iniciarFiltrosKubos: "readonly",
         // Almacén (js/almacen.js)
+        URL_API: "readonly",
         obtenerTodos: "readonly",
         obtenerPorId: "readonly",
         crear: "readonly",
         actualizar: "readonly",
+        parchear: "readonly",
         borrar: "readonly",
         // Validación (js/validacion.js)
         validarRequerido: "readonly",
@@ -49,11 +57,17 @@ export default [
         validarMensaje: "readonly",
         calcularEdad: "readonly",
         // Sesión (js/sesion.js)
+        CLAVE_RUTA_PENDIENTE: "readonly",
+        CLAVE_CUENTA_NUEVA: "readonly",
         leerSesion: "readonly",
         haySesion: "readonly",
         guardarSesion: "readonly",
         cerrarSesion: "readonly",
         actualizarCabecera: "readonly",
+        tieneImporte: "readonly",
+        pasoOnboardingPendiente: "readonly",
+        // Enrutador (js/router.js)
+        Router: "readonly",
         // Sidebar (js/sidebar.js)
         abrirSidebar: "readonly",
         cerrarSidebar: "readonly",

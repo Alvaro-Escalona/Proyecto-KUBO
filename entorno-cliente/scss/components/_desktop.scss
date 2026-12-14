@@ -1,0 +1,3152 @@
+@use "../tools" as *;
+@layer components {
+
+// Escritorio (≥48 rem o puntero fino) · capa de adaptación web sobre los mockups de 1440 de Figma.
+// En móvil no cambia nada: todo el layout de escritorio vive en el media query de abajo.
+// Los bloques que solo existen en web llevan .u-desktop-only (ocultos en móvil) y
+// los que solo existen en móvil llevan .u-movil-only (ocultos en escritorio).
+
+// Solo web: oculto por defecto, se muestra en escritorio (bloque genérico; los casos flex/grid lo afinan más abajo)
+.u-desktop-only {
+  display: none;
+}
+
+// Botón y desplegable de navegación de la topbar: solo existen en ventana estrecha de ordenador (<40 rem)
+.header__menu,
+.menu-nav {
+  display: none;
+}
+
+// Título de página de la app: en móvil va oculto (la cabecera ya dice la pantalla), en web se ve
+.pagina-titulo {
+  @include visually-hidden;
+}
+
+// Paneles envolventes de Registro: en móvil no pintan (display contents) y en web son las dos tarjetas
+.registro-panel {
+  display: contents;
+}
+
+// Escritorio: pantallas desde 36 rem (576 px) o cualquier ventana con ratón/puntero fino (ordenador).
+// El diseño móvil solo aparece en móvil táctil estrecho: nunca en un ordenador, aunque la ventana sea pequeña.
+@media (width >= 36rem), (hover: hover) and (pointer: fine) {
+  // Mostrar los bloques web como bloque; los flex/grid concretos se afinan después en este mismo archivo
+  .u-desktop-only {
+    display: block;
+  }
+
+  .u-movil-only {
+    display: none;
+  }
+
+  // Ocultación temporal desde JS (panel de teclado de Principal): especificidad mayor
+  // que .card--factura y .u-desktop-only para que siempre gane
+  .principal-lateral .is-oculto,
+  .principal-lateral [hidden] {
+    display: none;
+  }
+
+  // Contenedor más ancho: en 1440 ocupa de x=264 a x=1416 (1152 px), como los marcos web
+  .o-container {
+    inline-size: min(100% - 3rem, 72rem);
+  }
+
+  // En pantallas grandes el contenedor crece hasta 1376 px para no dejar bandas
+  // laterales y dar aire a la tarjeta de saldo (título, fecha y ritmos a la vez)
+  @media (width >= 90rem) {
+    .o-container {
+      inline-size: min(100% - 3rem, 86rem);
+    }
+  }
+
+  // Barra de navegación inferior fuera: en web manda la barra lateral
+  body:has(.main-nav) {
+    padding-block-end: 0;
+  }
+
+  .main-nav {
+    display: none;
+  }
+
+  // En el catálogo los ejemplos de navegación se siguen enseñando en estático
+  .main-nav--ejemplo {
+    display: block;
+  }
+
+  // Hueco para la barra lateral permanente de 240 px
+  body:has(.sidebar) {
+    margin-inline-start: 15rem;
+  }
+
+  // Fondo del cajón móvil fuera: en escritorio la barra lateral está siempre visible
+  .sidebar-fondo {
+    display: none;
+  }
+
+  // Barra lateral de escritorio · navy fija de 240 px (mockups web)
+  .sidebar {
+    transform: none;
+    visibility: visible;
+    inline-size: 15rem;
+    padding: 1.375rem 1.375rem 1.5rem; /* 22 px laterales, como en Figma */
+    gap: 1.75rem; /* 28 px entre bloques: los enlaces quedan a 48 px de pitch */
+  }
+
+  // Raya interior de la sidebar solo desde la esquina hacia abajo:
+  // por encima (junto a la topbar) no hay línea, para que ambas formen una sola pieza
+  .sidebar::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 4.5rem; /* 72 px: la esquina con el borde inferior de la topbar */
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    inline-size: 0.0625rem; /* 1 px */
+    background-color: var(--color-border);
+  }
+
+  .sidebar__avatar {
+    display: none;
+  }
+
+  .sidebar__marca {
+    order: 1;
+    margin: 0;
+    font-size: 1.75rem; /* 28 px */
+    font-weight: var(--font-weight-bold);
+    line-height: 2rem;
+  }
+
+  .sidebar__presupuesto {
+    order: 2;
+    margin: 0;
+    font-size: 0.8125rem; /* 13 px */
+    line-height: 1.25rem;
+  }
+
+  .sidebar__primaria {
+    order: 3;
+  }
+
+  .sidebar__primaria-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sidebar__primaria-enlace {
+    display: block;
+    padding-block: var(--space-2);
+    padding-inline-start: 0.75rem; /* el texto empieza en x=34, como en el mockup */
+    border-radius: var(--radius-lg);
+    color: var(--color-on-primary);
+    font-size: var(--font-size-body); /* 16 px */
+    line-height: var(--font-line-body-sm);
+    text-decoration: none;
+
+    &:focus-visible {
+      outline: 2px solid var(--color-on-primary);
+      outline-offset: 2px;
+    }
+
+    // Página actual: tarjetita amarilla redondeada (como en el wireframe), no texto amarillo
+    &[aria-current="page"] {
+      background-color: var(--color-secondary);
+      color: var(--color-on-secondary);
+      font-weight: var(--font-weight-bold);
+    }
+  }
+
+  // La lista de cuenta se disuelve en la columna: cada fila se ordena en la barra lateral web
+  .sidebar__nav,
+  .sidebar__lista {
+    display: contents;
+  }
+
+  .sidebar__modo {
+    order: 4;
+    padding-block: 0;
+    padding-inline-start: 0.75rem;
+    font-size: var(--font-size-body);
+    line-height: var(--font-line-body-sm);
+  }
+
+  // Tarjeta de ahorro de septiembre sobre el grupo inferior: amarilla en ambos modos
+  .sidebar__ahorro {
+    order: 5;
+    margin-block-start: auto;
+    padding: var(--space-3); /* 12 px */
+    border-radius: var(--radius-lg);
+    background-color: var(--color-secondary);
+    color: var(--color-on-secondary);
+  }
+
+  .sidebar__ahorro-titulo {
+    margin: 0;
+    font-size: 0.8125rem; /* 13 px */
+    font-weight: var(--font-weight-bold);
+    line-height: var(--font-line-body-sm);
+  }
+
+  .sidebar__ahorro-texto {
+    margin: 0;
+    font-size: var(--font-size-body-sm);
+    line-height: var(--font-line-body-sm);
+  }
+
+  // Cifra destacada del cuadro de la sidebar según la página (1 octubre, 70 €, 18 movimientos…)
+  .sidebar__ahorro-texto strong {
+    font-family: var(--font-family-number);
+    font-size: var(--font-size-title-2); /* 20 px: a 24 px, «18 movimientos» desbordaba la tarjeta */
+    font-weight: var(--font-weight-bold);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .sidebar__item--usuario {
+    order: 6;
+    padding-inline-start: 0.75rem;
+  }
+
+  .sidebar__item--ajustes {
+    order: 7;
+    padding-inline-start: 0.75rem;
+  }
+
+  .sidebar__enlace {
+    font-size: var(--font-size-body);
+    line-height: var(--font-line-body-sm);
+  }
+
+  .sidebar__cerrar {
+    order: 8;
+    margin-block-start: 0;
+    padding-inline-start: 0.75rem;
+    font-size: var(--font-size-body);
+    line-height: var(--font-line-body-sm);
+  }
+
+  // Cabecera móvil fuera: en web es la franja superior de 72 px con la fecha a la derecha,
+  // en el mismo navy que la barra lateral para que se vean como una sola pieza (claro y oscuro)
+  .header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 20;
+    min-block-size: 4.5rem; /* 72 px */
+    padding-inline: var(--space-6);
+    border-block-end: 1px solid var(--color-border); /* raya interior: se junta con la de la sidebar haciendo esquina */
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .header__perfil,
+  .header__semana,
+  .header__punto,
+  .header__fecha {
+    display: none;
+  }
+
+  .header__fecha-web {
+    margin: 0;
+    font-size: var(--font-size-body-sm);
+    line-height: var(--font-line-body-sm);
+    color: var(--color-on-primary);
+    white-space: nowrap;
+  }
+
+
+  // «< Volver» no sale en los mockups web: manda el título de la página
+  .volver {
+    display: none;
+  }
+
+  // Título y subtítulo de página en escritorio (mockups web: título grande + línea pequeña)
+  .pagina-titulo {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    margin: 0;
+    color: var(--color-on-background);
+    font-size: var(--font-size-title-1); /* 28 px */
+    font-weight: var(--font-weight-bold);
+    line-height: var(--font-line-title-1);
+  }
+
+  .pagina-subtitulo {
+    margin: 0;
+    margin-block-start: var(--space-1);
+    font-size: var(--font-size-body-sm);
+    line-height: var(--font-line-body-sm);
+    color: var(--color-on-surface-variant);
+  }
+
+  .pagina-cabecera {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    margin-block-end: var(--space-2);
+  }
+
+  /* Detalle de kubo: ritmos a la derecha de la tarjeta grande, en columna */
+  .pagina--comida .card--kubo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "principal stats";
+    column-gap: var(--space-6);
+    align-items: center;
+  }
+
+  .pagina--comida .card--kubo .card__row {
+    grid-area: principal;
+  }
+
+  .detalle-stats {
+    display: flex;
+    grid-area: stats;
+    flex-direction: row; /* los tres ritmos uno al lado del otro, a la derecha */
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-6);
+    text-align: end;
+  }
+
+  /* Cabecera del detalle: título, subtítulo y botón centrados en vertical en el
+     hueco entre la franja superior y la tarjeta (mismo aire arriba que abajo) */
+  .pagina--comida .pagina-cabecera {
+    align-items: center;
+    margin-block-end: 2rem;
+  }
+
+  /* Detalle de kubo: icono del kubo junto a su título, acorde al tamaño del título */
+  .detalle-titulo-fila {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .detalle-titulo__icono {
+    display: block;
+    flex-shrink: 0;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    object-fit: contain;
+  }
+
+  // Acción dorada de la cabecera (Nuevo Kubo, Registrar en Comida, Editar mes…)
+  .pagina-accion {
+    inline-size: auto;
+    min-block-size: 2.75rem;
+    margin-inline-start: auto;
+    padding-inline: var(--space-6);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-body-sm);
+    line-height: var(--font-line-body-sm);
+    white-space: nowrap;
+  }
+
+  .o-stack--principal,
+  .o-stack--kubos,
+  .pagina--crear,
+  .pagina--apartar,
+  .pagina--comida {
+    margin-block-start: 2rem; /* 32 px bajo la franja superior, como el resto de títulos */
+  }
+
+  /* Panel de filtros de Kubos en escritorio ancho: buscar ancho, importes y orden en fila */
+  @media (width >= 71.875rem) {
+    .pagina--kubos .panel-filtro__campos {
+      grid-template-columns: 2fr repeat(2, minmax(0, 1fr)) 1.25fr;
+    }
+  }
+
+  #tus-kubos,
+  #kubos-con-fecha {
+    scroll-margin-block-start: 5rem; /* al saltar por ancla, la sección no queda bajo la franja superior */
+  }
+
+  // — Principal · rejilla de dos columnas con registro rápido a la derecha —
+  // Principal llena el alto de la ventana (salvo la topbar y el margen superior):
+  // el sobrante lo absorbe solo la tarjeta de saldo (abajo), no las de kubos.
+  .pagina--principal {
+    min-block-size: calc(100dvh - 6.5rem);
+  }
+
+  .principal-rejilla {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr) 24.5rem;
+    gap: var(--space-6);
+    align-items: stretch;
+    min-block-size: 0;
+  }
+
+  .principal-columna {
+    gap: var(--space-4);
+    min-inline-size: 0;
+    min-block-size: 0;
+  }
+
+  // El alto sobrante de la ventana se reparte entre todas las tarjetas de la
+  // columna (saldo, kubos y kubos con fecha), para que ninguna fila se coma
+  // todo el alto y el resto se quede pequeño. Base automática en todas: cada
+  // tarjeta mide su contenido más una parte igual del sobrante (con base 0,
+  // alguna quedaba más baja que su contenido y se desbordaba). Dentro de cada
+  // tarjeta alta el contenido se reparte (space-between), no pegado arriba.
+  .principal-columna .card--saldo {
+    flex: 1 1 auto;
+  }
+
+  .principal-columna .section {
+    flex: 1 1 auto;
+  }
+
+  .principal-columna .o-grid {
+    flex: 1;
+  }
+
+  .principal-columna .card--kubo {
+    block-size: 100%;
+  }
+
+  .principal-columna .kubos-fecha-principal {
+    flex: 1 1 auto; /* comparte el sobrante con saldo y kubos desde su alto natural */
+  }
+
+  .kubos-fecha-principal {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0; /* la fila no puede desbordar la columna: las tarjetas encogen al basis */
+  }
+
+  .principal-lateral {
+    position: relative; /* ancla del panel numérico en absoluto, fuera del flujo */
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-inline-size: 0;
+
+    /* Igual que a la izquierda: registro, colchón/ahorro y factura comparten
+       el alto sobrante a partes iguales, en vez de que todo vaya a registro */
+    .section {
+      flex: 1 1 auto;
+    }
+
+    .o-cluster {
+      flex: 1;
+    }
+  }
+
+  /* Colchón y ahorro: si la tarjeta crece, título, cifra y pie se reparten */
+  .pagina--principal .card--dato {
+    justify-content: space-between;
+  }
+
+  .pagina--principal .pagina-accion,
+  .kubos-acciones .pagina-accion {
+    margin-inline-start: 0;
+  }
+
+  /* El botón de nuevo kubo de la sección: flex para centrar el texto en vertical
+     (el display block de .u-desktop-only lo dejaba apoyado arriba) */
+  .kubos-acciones .pagina-accion {
+    display: inline-flex;
+  }
+
+  .pagina-subtitulo--derecha {
+    margin-block-start: 0;
+    margin-inline-start: auto;
+    white-space: nowrap;
+  }
+
+  // Tarjeta de saldo en web: mismo navy y dorado que en móvil, a la izquierda, con la píldora arriba a la derecha y las tres cifras
+  .pagina--principal .card--saldo {
+    display: grid;
+    /* Columnas proporcionales (no auto): si la derecha fuera auto, al crecer los
+       ritmos la izquierda se quedaba estrecha y la píldora se partía */
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-areas:
+      "principal pill"
+      "fecha stats";
+    align-content: space-between;
+    column-gap: 3rem;
+    align-items: start;
+    align-content: space-between; /* en pantallas altas las filas se reparten el alto de la tarjeta */
+    padding: 2rem 2rem; /* alto acompasado con la tarjeta de Registro rápido de enfrente */
+    border-radius: var(--radius-card);
+    text-align: start;
+  }
+
+  .pagina--principal .card--saldo__principal {
+    grid-area: principal;
+    align-items: flex-start;
+  }
+
+  .pagina--principal .card--saldo .text--heading-1 {
+    color: var(--color-on-primary);
+    font-size: clamp(var(--font-size-body), 1.8cqw, var(--font-size-24));
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.05em;
+    line-height: 1.3;
+  }
+
+  .pagina--principal .card--saldo .text--display {
+    font-size: clamp(var(--font-size-number-lg), 11cqw, var(--font-size-display)); /* fluida con el contenedor; el dorado es de móvil (secondary) */
+    line-height: 1.15;
+  }
+
+  .saldo-fecha {
+    display: none;
+  }
+
+  // La fecha va arriba a la derecha y la píldora verde del ritmo, debajo de la cifra (intercambiadas)
+  .saldo-fecha-web {
+    grid-area: pill;
+    justify-self: end;
+    margin: 0;
+    font-size: clamp(var(--font-size-body), 1.8cqw, var(--font-size-24));
+    line-height: 1.4;
+    color: var(--color-on-primary);
+    text-align: end;
+  }
+
+  .pagina--principal .card--saldo .mensaje-ritmo {
+    grid-area: fecha;
+    /* A la izquierda solo en el layout de dos columnas (≥90rem); por debajo
+       va centrada por el justify-items de la tarjeta apilada */
+    @media (width >= 90rem) {
+      justify-self: start;
+    }
+    align-self: center; /* centrada en vertical junto a los tres ritmos: entre su etiqueta y su importe */
+    gap: var(--space-2); /* un poco más de aire entre el punto verde y el texto */
+    padding-inline: var(--space-3); /* laterales más cortos: la píldora se ajusta al contenido */
+    font-size: clamp(1rem, 1.4cqw, 1.375rem);
+    line-height: 1.4;
+  }
+
+  .pagina--principal .mensaje-ritmo__texto {
+    min-inline-size: 0; /* sin el ancho mínimo fijo de móvil: nada de hueco sobrante a los lados */
+    text-align: start;
+  }
+
+  .ritmo-texto-movil {
+    display: none;
+  }
+
+  .saldo-stats {
+    grid-area: stats;
+    display: flex;
+    flex-wrap: nowrap; /* los tres ritmos siempre en una línea: si saltan, se rompe la fila de la píldora */
+    gap: var(--space-6);
+    align-self: end; /* misma fila inferior que la píldora verde del ritmo */
+    justify-self: end;
+    text-align: end;
+  }
+
+  .saldo-stats__etiqueta {
+    margin: 0;
+    font-size: 0.75rem; /* 12 px */
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.06em;
+    line-height: 1rem;
+    color: var(--color-on-primary);
+    opacity: 0.75;
+    white-space: nowrap; /* la etiqueta nunca se parte en dos líneas */
+  }
+
+  .saldo-stats__valor {
+    margin: 0;
+    font-family: var(--font-family-number);
+    font-size: var(--font-size-24); /* 24 px: con tres datos en fila, para que quepan sin empujar la cifra */
+    line-height: var(--font-line-32);
+    color: var(--color-on-primary);
+    white-space: nowrap;
+  }
+
+
+  // Tus Kubos en Principal: cuatro tarjetas compactas (las tres + Nuevo Kubo)
+  .o-grid--principal-web {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .pagina--principal .card--kubo {
+    padding: var(--space-3);
+    border-radius: var(--radius-lg);
+    justify-content: space-between; /* tarjeta alta: cabecera arriba, barra abajo */
+  }
+
+  /* La tarjeta-enlace de Comida ocupa todo el alto y reparte igual que las demás */
+  .pagina--principal .card__enlace {
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  .pagina--principal .card--nuevo-kubo {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  // En Inicio y Kubos las tarjetas conservan el icono de categoría (como en móvil);
+  // solo el detalle de Comida va sin icono en la franja del total
+  .pagina--comida .card__icon {
+    display: none;
+  }
+
+  .pagina--principal .card__row,
+  .pagina--kubos .card--kubo .card__row {
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .pagina--principal .card__title {
+    font-family: var(--font-family-interface);
+    font-size: var(--font-size-body-sm);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--font-line-body-sm);
+  }
+
+  .pagina--principal .card__amount {
+    font-size: var(--font-size-body-sm);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--font-line-body-sm);
+  }
+
+  .pagina--principal .card__amount-rest {
+    font-size: 0.75rem;
+  }
+
+  .pagina--principal .card__meta {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  .card--nuevo-kubo {
+    display: flex;
+    block-size: 100%;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+    color: inherit;
+    text-decoration: none;
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: -2px;
+    }
+  }
+
+  .card--nuevo-kubo__texto {
+    margin: 0;
+    padding: var(--space-3);
+    color: var(--color-on-surface);
+    font-size: var(--font-size-body-sm);
+    font-weight: var(--font-weight-bold);
+  }
+
+  // Kubos con fecha en Principal: filas como en móvil (icono+título a la izquierda, día a la derecha);
+  // con el alto repartido, el título va arriba y el mensaje abajo
+  .pagina--principal .card--fecha {
+    block-size: auto;
+    padding: 1rem 1.25rem; /* un pelín más pequeñas que los kubos normales */
+    justify-content: space-between;
+  }
+
+  // En Principal, las dos fechas y el «+ Nuevo» llenan todo el ancho (3 columnas)
+  .kubos-fecha-principal .o-grid--fecha-web {
+    flex: 1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+  }
+
+  .pagina--principal .card--nuevo-fecha {
+    justify-content: center; /* gana al space-between de .card--kubo en esta tarjeta */
+  }
+
+  .card--nuevo-fecha {
+    min-block-size: 4.5rem; /* la misma altura que las tarjetas con fecha */
+    align-items: center; /* texto centrado en la tarjeta, como el «+ Nuevo Kubo» de arriba */
+    justify-content: center;
+    text-align: center;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    text-decoration: none;
+
+    &:hover {
+      border-color: var(--color-secondary);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+  }
+
+  .card--nuevo-fecha__texto {
+    font-size: var(--font-size-body-sm);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--font-line-body-sm);
+  }
+
+  // (Las tarjetas con fecha no llevan mensaje de ritmo: solo icono, nombre, importe y día)
+
+  .pagina--principal .card--fecha .card__row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  // Registro rápido de la columna derecha: comparte el sobrante con colchón/ahorro
+  // y factura desde su alto natural (sin min-block-size: 0, que lo encogía por
+  // debajo de su contenido y se desbordaba sobre la tarjeta de abajo)
+  .registro-rapido {
+    display: flex;
+    flex: 1 1 auto;
+  }
+
+  .card--registro-rapido {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between; /* el alto extra se reparte entre sus bloques, no queda hueco al final */
+    gap: var(--space-3);
+    padding: var(--space-6); /* alto acompasado con la tarjeta del 92 € de enfrente */
+    padding-block-start: var(--space-3); /* cabecera con el mismo aire arriba que abajo (gap) */
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+  }
+
+  .registro-rapido__cabecera {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .registro-rapido__titulo {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.04em;
+    line-height: 1rem;
+    color: var(--color-on-surface);
+  }
+
+  .registro-rapido__modo {
+    margin: 0;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    color: var(--color-on-surface-variant);
+  }
+
+  .registro-rapido__kubos {
+    /* Fila con scroll horizontal: se ven 3 kubos y el resto espera a la derecha */
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--space-2);
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .registro-rapido__kubo {
+    flex: 0 0 calc((100% - (2 * var(--space-2))) / 3);
+    padding: var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    text-align: start;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--color-secondary);
+      background-color: color-mix(in srgb, var(--color-secondary) 12%, var(--color-surface));
+    }
+  }
+
+  .registro-rapido__kubo--seleccionado {
+    border-color: var(--color-secondary);
+  }
+
+  .registro-rapido__nombre {
+    display: flex;
+    align-items: center;
+    gap: var(--space-field-block);
+    min-inline-size: 0;
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: var(--font-weight-bold);
+    line-height: 1.125rem;
+    color: var(--color-on-surface);
+  }
+
+  /* Nombre largo en el chip: se recorta con puntos suspensivos, no se corta en seco */
+  .registro-rapido__nombre-texto {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // Mismo icono de categoría que las tarjetas de Kubo (el SVG de móvil, a 20 px en el chip)
+  .registro-rapido__icono {
+    display: block;
+    flex-shrink: 0;
+    inline-size: 1.25rem; /* 20 px */
+    block-size: 1.25rem;
+    object-fit: contain;
+    text-align: center; /* los emoji de reserva ocupan la misma caja que los SVG */
+  }
+
+  .registro-rapido__libres {
+    display: block;
+    margin: var(--space-1) 0 0; /* 4 px de aire bajo la fila del icono y el nombre */
+    font-size: 0.6875rem;
+    line-height: 1rem;
+    color: var(--color-on-surface-variant);
+  }
+
+  .registro-rapido__importe,
+  .registro-rapido__concepto {
+    margin: 0;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    font-size: var(--font-size-body-sm);
+    line-height: var(--font-line-body-sm);
+  }
+
+  // Campo de importe del wireframe: etiqueta pequeña, cifra grande y desplegable a la derecha
+  .registro-rapido__importe {
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-family-interface);
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+  }
+
+  .registro-rapido__importe[aria-expanded="true"] .registro-rapido__importe-flecha {
+    transform: translateY(-50%) rotate(180deg);
+  }
+
+  .registro-rapido__importe-etiqueta {
+    display: block;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    color: var(--color-on-surface-variant);
+  }
+
+  .registro-rapido__importe-cifra {
+    display: block;
+    margin-block-start: var(--space-card-tight);
+    font-family: var(--font-family-number);
+    font-size: clamp(var(--font-size-24), 2.6cqw, var(--font-size-40));
+    line-height: 1.25;
+    color: var(--color-on-surface-accent); /* como en móvil: azul en claro, blanco en oscuro */
+  }
+
+  .registro-rapido__importe-resto {
+    color: var(--color-secondary); /* decimales y € en dorado, como en móvil */
+  }
+
+  .registro-rapido__importe-flecha {
+    position: absolute;
+    inset-inline-end: var(--space-4);
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    color: var(--color-on-surface-variant);
+    font-size: var(--font-size-body);
+    line-height: var(--font-line-body-sm);
+  }
+
+  // Campo de concepto: etiqueta a la izquierda y ejemplo de texto a la derecha
+  .registro-rapido__concepto {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    color: var(--color-on-surface-variant);
+  }
+
+  .registro-rapido__concepto-etiqueta {
+    color: var(--color-on-surface);
+    font-weight: var(--font-weight-bold);
+    white-space: nowrap;
+  }
+
+  .registro-rapido__concepto-ejemplo {
+    text-align: end;
+  }
+
+  .registro-rapido__nota {
+    margin: 0;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    color: var(--color-on-surface-variant);
+  }
+
+  // Panel de teclado del importe: en absoluto sobre el hueco de Colchón/Ahorro y la Factura.
+  // Al salir del flujo, abrirlo no recalcula el layout: nada se mueve ni cambia de tamaño.
+  // El JS fija su posición (bajo el Registro) y su alto (el hueco exacto) al abrir.
+  .registro-teclado {
+    position: absolute;
+    inset-inline: 0;
+    display: flex;
+    min-block-size: 0;
+  }
+
+  .card--teclado {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-block-size: 0;
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+  }
+
+  .teclado__cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .keypad--panel {
+    flex: 1;
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin-block-start: var(--space-4);
+    min-block-size: 0; /* las filas pueden encoger al alto del hueco sin desbordar el panel */
+  }
+
+  .keypad--panel .keypad__key {
+    block-size: auto;
+    min-block-size: 2rem;
+  }
+
+  // Icono de borrar del panel como SVG en línea (fill currentColor): se pinta seguro en claro y oscuro
+  .keypad__icon-svg {
+    display: block;
+    flex-shrink: 0;
+    inline-size: 1.75rem; /* 28 px */
+    block-size: 1.75rem;
+  }
+
+  .button--registro-rapido {
+    min-block-size: 2.75rem;
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-body-sm);
+    line-height: var(--font-line-body-sm);
+  }
+
+  // Colchón y ahorro en la columna derecha: mismas superficies y bordes que en móvil, cifras compactas
+  .pagina--principal .card--dato {
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+  }
+
+  .pagina--principal .card__dato-titulo {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0.04em;
+  }
+
+  .pagina--principal .card__dato-valor {
+    font-size: var(--font-size-title-2);
+    line-height: var(--font-line-title-2);
+  }
+
+  .pagina--principal .card__dato-pie {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  // Factura de la luz (tarjeta web bajo el ahorro): el aviso va como píldora de estado
+  // warning (como en móvil) y «Usar el colchón» en dorado para verse en claro y oscuro
+  .card--factura {
+    display: flex;
+    flex: 1 1 auto; /* comparte el sobrante con registro y colchón/ahorro desde su alto natural */
+    flex-direction: column;
+    justify-content: space-between; /* tarjeta alta: botones abajo, título arriba */
+    padding: var(--space-4) 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+  }
+
+  .card__factura-titulo {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.04em;
+    line-height: 1rem;
+    color: var(--color-on-surface);
+  }
+
+  .card__factura-fila {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    margin-block-start: var(--space-1);
+  }
+
+  .card__factura-cifra {
+    margin: 0;
+    font-family: var(--font-family-number);
+    font-size: var(--font-size-number); /* 32 px: el importe que ha llegado es lo importante de la tarjeta */
+    line-height: var(--font-line-number); /* 40 px */
+    color: var(--color-valor-destacado); /* navy en claro, dorado en oscuro: destaca sobre el resto */
+  }
+
+  .card__factura-previsto {
+    margin: 0;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    color: var(--color-on-surface-variant);
+  }
+
+  .card--factura .mensaje-ritmo {
+    align-self: flex-start;
+    margin-block-start: var(--space-2);
+    /* Píldora más pequeña que en la tarjeta de saldo: aquí manda el importe, no el aviso */
+    padding-inline: var(--space-2);
+    gap: var(--space-1);
+    font-size: var(--font-size-body-sm); /* 14 px */
+    line-height: var(--font-line-body-sm); /* 20 px */
+  }
+
+  .card--factura .mensaje-ritmo__punto {
+    inline-size: 0.5625rem; /* 9 px */
+    block-size: 0.5625rem;
+  }
+
+  .card--factura .mensaje-ritmo--error {
+    --mensaje-ritmo-texto: light-dark(var(--color-on-error-claro), var(--color-on-error));
+  }
+
+  .card--factura .mensaje-ritmo__texto {
+    min-inline-size: 0;
+    transform: none; /* sin el empujón de 2 px de la píldora de saldo: aquí el texto quedaba bajo el centro */
+  }
+
+  .card__factura-acciones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+    margin-block-start: var(--space-4);
+  }
+
+  .factura-usar,
+  .factura-recalcular {
+    min-block-size: 2.75rem;
+    padding-inline: var(--space-4);
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-body-sm);
+    line-height: var(--font-line-body-sm);
+    white-space: nowrap;
+  }
+
+  .factura-usar {
+    border-color: var(--color-secondary);
+    background-color: var(--color-secondary);
+    color: var(--color-on-secondary);
+
+    &:hover {
+      background-color: var(--color-gold-600);
+    }
+  }
+
+  .factura-recalcular {
+    border-color: var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+
+    &:hover {
+      border-color: var(--color-secondary);
+      background-color: var(--color-surface);
+    }
+  }
+
+  // Últimos movimientos · tabla ligera de ancho completo bajo la rejilla
+  .card--ultimos {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+  }
+
+  .ultimos__cabecera {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .ultimos__columnas,
+  .ultimos__fila {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 9rem 7rem 7rem;
+    gap: var(--space-4);
+    padding-block: 0.625rem;
+  }
+
+  .ultimos__columnas span {
+    font-size: 0.625rem;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.05em;
+    line-height: 0.875rem;
+    color: var(--color-on-surface-variant);
+  }
+
+  .ultimos__columnas span:last-child,
+  .ultimos__importe {
+    text-align: end;
+  }
+
+  .ultimos__lista {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ultimos__fila {
+    border-block-start: 1px solid var(--color-border);
+    font-size: var(--font-size-body-sm);
+    line-height: var(--font-line-body-sm);
+    color: var(--color-on-surface);
+  }
+
+  .ultimos__importe {
+    color: var(--color-on-surface-variant);
+    font-weight: var(--font-weight-bold);
+  }
+
+  // — Kubos · total en franja navy de tres cifras (mismos colores que la tarjeta de saldo móvil) —
+  .pagina--kubos .card--total {
+    flex-direction: row;
+    align-items: center;
+    block-size: auto;
+    gap: 3rem;
+    padding: 1.5rem 2rem;
+    border-radius: var(--radius-card);
+    text-align: start;
+  }
+
+  .pagina--kubos .card--total .text--heading-1 {
+    margin-block-end: 0;
+    color: var(--color-on-primary);
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.05em;
+    line-height: 1rem;
+  }
+
+  .pagina--kubos .card--total .text--display {
+    font-size: 3.5rem; /* la cifra mantiene el dorado de móvil (secondary) */
+    line-height: 4rem;
+  }
+
+  .total-sub {
+    display: none;
+  }
+
+  .total-stats {
+    display: flex;
+    /* Sin gap entre datos: la separación la dan los padding simétricos de cada
+       item, así el título y el número quedan centrados entre barra y barra */
+    gap: 0;
+    margin-inline-start: auto;
+  }
+
+  .total-stats__item {
+    /* Cada dato mide lo que ocupa su contenido: el hueco entre barras es el del
+       título o el número, el más largo, sin ensancharlo de más. Si el número
+       crece, el hueco crece con él. Título y número, centrados en ese hueco */
+    padding-inline: 2rem;
+    border-inline-start: 1px solid var(--color-border);
+    text-align: center;
+  }
+
+  .total-stats__etiqueta {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.04em;
+    line-height: 1rem;
+    color: var(--color-on-primary);
+    opacity: 0.75;
+    white-space: nowrap; /* el título nunca se parte en dos líneas */
+  }
+
+  .total-stats__valor {
+    margin: var(--space-1) 0 0;
+    font-family: var(--font-family-number);
+    font-size: 1.75rem;
+    line-height: 2.25rem;
+    color: var(--color-on-primary);
+    white-space: nowrap;
+  }
+
+  .o-grid--kubos-web {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .pagina--kubos .card--kubo {
+    padding: 1.25rem;
+    border-radius: var(--radius-card);
+  }
+
+  .pagina--kubos .card--kubo .card__title {
+    font-family: var(--font-family-interface);
+    font-size: 1.125rem;
+    font-weight: var(--font-weight-bold);
+    line-height: 1.5rem;
+  }
+
+  .pagina--kubos .card--kubo .card__amount {
+    font-size: var(--font-size-body-sm);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--font-line-body-sm);
+  }
+
+  .pagina--kubos .card--kubo .card__meta {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  // Kubos con fecha: cabecera igual que la de Kubos normales (solo título, sin tarjeta)
+
+  // «+ Apartar Kubo» en la cabecera de su sección como botón dorado (en móvil sigue siendo enlace)
+  .fecha-apartar-enlace {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding-inline: var(--space-6);
+    border-radius: var(--radius-full);
+    background-color: var(--color-secondary);
+    color: var(--color-on-secondary);
+    font-weight: var(--font-weight-bold);
+    text-decoration: none;
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--color-secondary) 88%, var(--color-black-1000));
+      color: var(--color-on-secondary); /* el hover de .link teñía el texto de dorado sobre dorado */
+    }
+
+    &:focus-visible {
+      color: var(--color-on-secondary);
+    }
+  }
+
+  // El «+ Nuevo Kubo» de la sección duplicaba el botón dorado de la cabecera: se queda solo ese
+  .kubos-nuevo-enlace {
+    display: none;
+  }
+
+  .o-grid--fecha-web {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .pagina--kubos .card--fecha {
+    block-size: auto;
+    padding: 1.25rem;
+    border-radius: var(--radius-lg);
+    justify-content: center;
+  }
+
+  /* Aire al final de la página: al hacer scroll hasta abajo, los kubos con fecha
+     no quedan pegados al borde inferior */
+  .pagina--kubos {
+    padding-block-end: 4rem;
+  }
+
+  .pagina--kubos .card--fecha .card__row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .pagina--kubos .card--fecha .card__title {
+    font-size: var(--font-size-body);
+    line-height: var(--font-line-body-sm);
+  }
+
+  .fecha-meta {
+    display: none;
+  }
+
+  .button--apartar-web,
+  .button--nuevo-kubo-web {
+    display: inline-flex;
+    inline-size: 14rem;
+    min-block-size: 2.75rem;
+    margin-block-start: var(--space-2);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-body-sm);
+    line-height: var(--font-line-body-sm);
+  }
+
+  // — Comida · franja de total, tres datos y el historial por semanas —
+  .pagina--comida .card--kubo {
+    gap: 0;
+    padding: 1.5rem 2rem;
+    border-radius: var(--radius-card);
+  }
+
+  .pagina--comida .card__meta,
+  .pagina--comida .card__bar {
+    display: none;
+  }
+
+  /* En la tarjeta grande del detalle sí se muestra el estado (porcentaje y periodo) */
+  .pagina--comida .card--kubo .card__meta {
+    display: block;
+    line-height: var(--font-line-body-sm);
+  }
+
+  .pagina--comida .card__row {
+    flex-direction: column;
+    gap: var(--space-1);
+    align-items: flex-start;
+  }
+
+  .pagina--comida .card__title {
+    color: var(--color-on-surface);
+    font-family: var(--font-family-interface);
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.05em;
+    line-height: 1rem;
+    text-transform: uppercase;
+  }
+
+  .pagina--comida .card__amount {
+    color: var(--color-on-surface);
+    font-family: var(--font-family-number);
+    font-size: var(--font-size-36);
+    line-height: var(--font-line-42);
+  }
+
+  .pagina--comida .card__amount-rest {
+    font-family: var(--font-family-interface);
+    font-size: var(--font-size-body); /* 16 px en el detalle: el «de X €» acompaña a la cifra */
+  }
+
+  .comida-datos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin-block-start: var(--space-4);
+  }
+
+  .card--dato-web {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-4) 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+  }
+
+  .card--dato-web__titulo {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.04em;
+    line-height: 1rem;
+    color: var(--color-on-surface);
+  }
+
+  .card--dato-web__valor {
+    margin: var(--space-1) 0 0;
+    font-size: var(--font-size-body);
+    line-height: var(--font-line-body-sm);
+    color: var(--color-on-surface);
+  }
+
+  .pagina--comida .semana {
+    margin-block-start: var(--space-6);
+  }
+
+  // — Registro · dos paneles: selector de Kubo a la izquierda e importe con teclado a la derecha —
+  .pagina--registro .formulario-registro {
+    display: grid;
+    grid-template-columns: 22rem minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .registro-panel--kubos {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem;
+    border-radius: var(--radius-card);
+    background-color: var(--color-background);
+  }
+
+  .registro-panel--importe {
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+  }
+
+  .pagina--registro .selector-titulo {
+    color: var(--color-on-background);
+    font-family: var(--font-family-interface);
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.04em;
+    line-height: 1rem;
+    text-transform: uppercase;
+  }
+
+  .pagina--registro .selector-kubos {
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-block-start: var(--space-4);
+  }
+
+  /* En ancho (≥72 rem) la página ocupa el alto de la ventana sin scroll de página:
+     la columna de kubos scrollea por dentro hasta la altura del recuadro de registro */
+  @media (width >= 71.875rem) {
+    .pagina--registro {
+      block-size: calc(100dvh - 6.5rem);
+    }
+
+    .pagina--registro .formulario-registro {
+      flex: 1;
+      min-block-size: 0;
+      align-items: stretch;
+    }
+
+    .registro-panel--kubos,
+    .registro-panel--importe {
+      min-block-size: 0;
+    }
+
+    .registro-panel--importe {
+      justify-content: space-between;
+      overflow-y: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    .pagina--registro .selector-kubos {
+      flex: 1;
+      min-block-size: 0;
+      overflow-y: auto;
+      padding-inline-end: var(--space-1);
+      scrollbar-width: none; /* sin barra visible: baja con rueda o arrastre */
+      -ms-overflow-style: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+  }
+
+  .pagina--registro .selector-kubo {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-3);
+    block-size: auto;
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+    text-align: start;
+  }
+
+  /* Icono y nombre en fila; los libres, al extremo derecho de la tarjeta */
+  .pagina--registro .selector-kubo__grupo {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .pagina--registro .selector-kubo__libres {
+    margin-inline-start: auto;
+    font-size: var(--font-size-body);
+    /* La base trae line-height de 8 px (caja recortada del mockup móvil):
+       con el cuerpo de 16 px de escritorio los glifos se cortaban por arriba */
+    line-height: var(--font-line-body);
+  }
+
+  .pagina--registro .selector-kubo:has(.selector-kubo__control:checked) {
+    border-color: var(--color-secondary);
+  }
+
+  .pagina--registro .selector-kubo__nombre {
+    font-size: var(--font-size-body);
+  }
+
+  .pagina--registro .importe {
+    inline-size: auto;
+    min-block-size: 0;
+    margin-block-start: 0;
+  }
+
+  .pagina--registro .importe__cifra {
+    font-size: 3.5rem;
+    line-height: 4rem;
+  }
+
+  .importe__concepto {
+    display: none;
+  }
+
+  .pagina--registro .campo {
+    block-size: 3.5rem;
+    margin-block-start: var(--space-6);
+    padding-inline: var(--space-4);
+    border-radius: 0.75rem;
+  }
+
+  .pagina--registro .keypad {
+    gap: var(--space-4);
+    margin-block-start: var(--space-6);
+  }
+
+  .pagina--registro .keypad__key {
+    block-size: 3.5rem;
+    border-radius: 0.75rem;
+  }
+
+  .pagina--registro .button--registro {
+    min-block-size: 3.5rem;
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-title-2); /* 20 px: a 14 px el texto se perdía en el botón */
+    line-height: var(--font-line-title-2);
+  }
+
+  // — Revisión · tres cifras, opciones en fila y ajuste con botón dorado —
+  .revision-cifras {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .card--revision-cifra {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+  }
+
+  .card--revision-cifra__titulo {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.04em;
+    line-height: 1rem;
+    color: var(--color-on-surface);
+  }
+
+  .card--revision-cifra__valor {
+    margin: var(--space-1) 0 0;
+    color: var(--color-on-surface);
+    font-family: var(--font-family-number);
+    font-size: var(--font-size-number);
+    line-height: var(--font-line-number);
+  }
+
+  .card--revision-cifra--diferencia {
+    border-color: var(--color-secondary);
+    background-color: var(--color-secondary);
+    color: var(--color-on-secondary);
+  }
+
+  .card--revision-cifra--diferencia .card--revision-cifra__titulo,
+  .card--revision-cifra--diferencia .card--revision-cifra__valor {
+    color: inherit;
+  }
+
+  /* En Revisión la tarjeta de la diferencia se tiñe según el sentido: roja si el
+     real supera lo previsto y verde si es menor (con diferencia 0 no lleva
+     ninguna de las dos y se queda dorada, como siempre) */
+  .card--revision-cifra--diferencia--error {
+    border-color: light-dark(var(--color-on-error-claro), var(--color-on-error));
+    background-color: color-mix(in srgb, var(--color-error) 36%, var(--color-surface));
+    color: light-dark(var(--color-on-error-claro), var(--color-on-error));
+  }
+
+  .card--revision-cifra--diferencia--success {
+    border-color: light-dark(var(--color-on-success-claro), var(--color-on-success));
+    background-color: color-mix(in srgb, var(--color-success) 36%, var(--color-surface));
+    color: light-dark(var(--color-on-success-claro), var(--color-on-success));
+  }
+
+  /* Las cuatro opciones visibles también en web (antes «Recortar de ahorro»
+     se ocultaba): dos por fila y, en pantalla ancha, las cuatro en una */
+  .o-grid--opciones-web {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .revision-kubos__lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (width >= 90rem) {
+    .o-grid--opciones-web {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .revision-kubos__lista {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .pagina--revision .card--opcion {
+    min-block-size: 11rem;
+    padding: 1.25rem;
+    border-radius: var(--radius-card);
+  }
+
+  // La opción recomendada conserva sus colores móviles (tinte success y borde verde)
+  // y también la etiqueta «RECOMENDADO», visible como en móvil; el título puede
+  // partirse en dos líneas para que la etiqueta quepa a su lado en tarjetas estrechas
+  .pagina--revision .card--recomendado .card__opcion-titulo {
+    white-space: normal;
+  }
+
+  .pagina--revision .card--aprende {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto; /* texto, «Aplicar este ajuste» y «Ahora no» */
+    align-items: center;
+    gap: var(--space-6);
+    margin-block-start: 0;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+  }
+
+  .pagina--revision .card--aprende > div {
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--radius-card);
+    background-color: light-dark(var(--color-cyan-50), var(--color-cyan-800));
+  }
+
+  .pagina--revision .card--aprende .choice {
+    display: none;
+  }
+
+  .revision-aplicar {
+    display: inline-flex;
+    inline-size: auto;
+    min-block-size: 2.75rem;
+    padding-inline: 2rem;
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-body-sm);
+    line-height: var(--font-line-body-sm);
+    white-space: nowrap;
+  }
+
+  // — Mi mes · rejilla de áreas: tres datos, progreso y colchón, ritmo y próximos gastos —
+  .pagina--mi-mes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      "cabecera cabecera cabecera"
+      "ingresos gastos objetivo"
+      "progreso progreso colchon"
+      "ritmo ritmo proximos";
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .pagina--mi-mes .pagina-cabecera {
+    grid-area: cabecera;
+  }
+
+  .mimes-datos,
+  .mimes-datos-lista {
+    display: contents;
+  }
+
+  .mimes-datos-titulo {
+    display: none;
+  }
+
+  .datos-item--ingresos { grid-area: ingresos; }
+  .datos-item--gastos { grid-area: gastos; }
+  .datos-item--objetivo { grid-area: objetivo; }
+  .datos-item--colchon { grid-area: colchon; }
+
+  .mimes-objetivo-web {
+    grid-area: progreso;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+  }
+
+  .mimes-objetivo__titulo {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.04em;
+    line-height: 1rem;
+    color: var(--color-on-surface);
+  }
+
+  .mimes-objetivo__texto {
+    margin: 0;
+    font-size: var(--font-size-body);
+    line-height: var(--font-line-body-sm);
+    color: var(--color-on-surface);
+  }
+
+  .mimes-objetivo__etiqueta {
+    margin: var(--space-2) 0 0;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    color: var(--color-on-surface-variant);
+  }
+
+  .pagina--mi-mes .card--ritmo {
+    grid-area: ritmo;
+    align-self: stretch; /* misma altura que los kubos con fecha de su fila */
+  }
+
+  .pagina--mi-mes .section--pegada {
+    grid-area: proximos;
+    align-self: stretch; /* misma altura que la tarjeta de ritmo de su fila */
+    margin-block-start: 0;
+  }
+
+  .pagina--mi-mes .card--datos {
+    min-block-size: 7.5rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--radius-card);
+  }
+
+  .pagina--mi-mes .card__datos-titulo {
+    color: var(--color-on-surface);
+    font-family: var(--font-family-interface);
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.04em;
+    line-height: 1rem;
+    text-transform: uppercase;
+  }
+
+  // Sin editar, las tarjetas van limpias; al pulsar «Editar mes» aparecen
+  // el lápiz y el «Editar» de cada tarjeta, como en móvil
+  .pagina--mi-mes .card__datos-editar {
+    display: none;
+  }
+
+  .pagina--mi-mes.mi-mes--editando .card__datos-editar {
+    display: inline-flex;
+  }
+
+  .pagina--mi-mes.mi-mes--editando .card--datos {
+    cursor: pointer; /* en edición, pulsar la tarjeta abre su diálogo */
+  }
+
+  .card__datos-desc {
+    display: none;
+  }
+
+  .pagina--mi-mes .card__informe-cifra {
+    font-size: var(--font-size-number);
+    line-height: var(--font-line-number);
+  }
+
+  .datos-item--colchon .card--datos {
+    border-color: var(--color-border);
+    background-color: var(--color-surface);
+  }
+
+  // Ritmo semanal en banda navy (mismos colores que en móvil: fondo primary y cifra dorada)
+  .pagina--mi-mes .card--ritmo {
+    flex-direction: row;
+    align-items: center;
+    gap: 3rem;
+    block-size: auto;
+    padding: 1.5rem 2rem;
+    border-radius: var(--radius-card);
+    text-align: start;
+  }
+
+  .pagina--mi-mes .card--ritmo .card--saldo__principal {
+    align-items: flex-start;
+  }
+
+  .pagina--mi-mes .card--ritmo .text--heading-2 {
+    color: var(--color-on-primary);
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.04em;
+    line-height: 1rem;
+    text-transform: uppercase;
+  }
+
+  .pagina--mi-mes .text--ritmo-cifra {
+    font-size: 2.25rem; /* la cifra mantiene el dorado de móvil (secondary) */
+    line-height: 2.75rem;
+  }
+
+  .pagina--mi-mes .card--ritmo > .text--heading-2 {
+    padding-inline-start: 2rem;
+    border-inline-start: 1px solid var(--color-border);
+    color: var(--color-on-primary);
+    font-size: var(--font-size-body-sm);
+    font-weight: var(--font-weight-regular);
+    letter-spacing: 0;
+    line-height: var(--font-line-body-sm);
+    text-transform: none;
+  }
+
+  // Próximos gastos (sección de kubos con fecha) como tarjeta de la rejilla
+  .pagina--mi-mes .section--pegada {
+    padding: 1.25rem;
+    border-radius: var(--radius-card);
+    background-color: transparent;
+  }
+
+  // «Historial» a la derecha de la cabecera, como en móvil
+  .fecha-historial {
+    display: inline-flex;
+  }
+
+  // Las tarjetas de kubos con fecha llenan el alto de la sección (el de la fila de ritmo)
+  .pagina--mi-mes .section--pegada .o-grid {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pagina--mi-mes .section--pegada .o-grid > li {
+    display: flex;
+    flex: 1;
+  }
+
+  .pagina--mi-mes .card--fecha-corta {
+    inline-size: 100%;
+    block-size: 100%;
+    justify-content: center;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+  }
+
+  .pagina--mi-mes .card--fecha-corta .card__icon {
+    display: none;
+  }
+
+  .pagina--mi-mes .card--fecha-corta .card__title {
+    font-family: var(--font-family-interface);
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--font-line-body-sm);
+  }
+
+  // — Crear Kubo · formulario en tarjeta a la izquierda y resumen a la derecha —
+  .pagina--crear {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    grid-template-areas:
+      "cabecera cabecera"
+      "formulario resumen";
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .pagina--crear .pagina-cabecera {
+    grid-area: cabecera;
+  }
+
+  .pagina--crear .formulario-crear {
+    grid-area: formulario;
+    padding: 2rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+  }
+
+  .resumen-crear {
+    grid-area: resumen;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-block-size: 12rem;
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+  }
+
+  .resumen-crear__titulo {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.04em;
+    line-height: 1rem;
+    color: var(--color-on-surface);
+  }
+
+  .resumen-crear__nombre {
+    margin: var(--space-2) 0 0;
+    font-size: var(--font-size-title-2);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--font-line-title-2);
+    color: var(--color-on-surface);
+  }
+
+  .resumen-crear__linea {
+    margin: 0;
+    font-size: var(--font-size-title-2);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--font-line-title-2);
+    color: var(--color-on-surface);
+  }
+
+  // Orden web del formulario: nombre, ideas, icono, tope y botones
+  .pagina--crear .crear-bloque--nombre { order: 1; }
+  .pagina--crear .chips-categoria { order: 2; flex-wrap: wrap; gap: var(--space-2); }
+  .pagina--crear .bloque-crear--icono { order: 3; }
+  .pagina--crear .bloque-crear--tope { order: 4; }
+  .pagina--crear .nota-campo { order: 5; }
+  .pagina--crear .button--guardar { order: 6; }
+  .pagina--crear .boton-cancelar { order: 7; }
+
+  .pagina--crear .selector-iconos {
+    grid-template-columns: repeat(5, 3.5rem);
+    gap: var(--space-4);
+  }
+
+  .pagina--crear .selector-icono {
+    inline-size: 3.5rem;
+    block-size: 3.5rem;
+  }
+
+  .pagina--crear .chip-categoria:has(input:checked) {
+    border-color: var(--color-secondary);
+    font-weight: var(--font-weight-bold);
+  }
+
+  // Botones de Crear y Apartar en web: dorados como en móvil, solo cambia el tamaño
+  .pagina--crear .button--guardar,
+  .pagina--apartar .button--guardar {
+    min-block-size: 3rem;
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-body-sm);
+    line-height: var(--font-line-body-sm);
+  }
+
+  .pagina--crear .boton-cancelar,
+  .pagina--apartar .boton-cancelar {
+    min-block-size: 3rem;
+    font-size: var(--font-size-body-sm);
+    line-height: var(--font-line-body-sm);
+  }
+
+  // — Apartar Kubo · formulario en tarjeta estrecha a la izquierda —
+  .pagina--apartar .formulario-apartar {
+    max-inline-size: 41.25rem; /* 660 px */
+    padding: 2rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+  }
+
+  .apartar-iconos,
+  .apartar-nota {
+    display: none;
+  }
+
+  // — Acceso · tarjeta centrada sobre el fondo (mockups web de login y registro) —
+  .auth-pagina {
+    max-inline-size: 37.5rem; /* 600 px */
+    min-block-size: 40rem;
+    margin-block-start: 9rem;
+    padding: 3.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+  }
+
+  .pasos {
+    display: none;
+  }
+
+  .auth-pagina .titulo-bloque {
+    inline-size: 100%;
+    margin: 0 0 var(--space-6);
+    text-align: start;
+  }
+
+  .auth-pagina .text--marca {
+    display: none;
+  }
+
+  .auth-pagina .text--titulo {
+    font-size: var(--font-size-title-1); /* 28 px */
+    line-height: var(--font-line-title-1);
+    text-align: start;
+  }
+
+  .auth-subtitulo {
+    margin: var(--space-2) 0 0;
+    font-size: var(--font-size-body-sm);
+    line-height: var(--font-line-body-sm);
+    color: var(--color-on-surface-variant);
+  }
+
+  .auth-subtitulo--centrado {
+    text-align: center;
+  }
+
+  .auth-pagina .field {
+    block-size: 3.5rem; /* 56 px */
+    margin-block-start: 1.25rem;
+    padding-inline: var(--space-4);
+    border-radius: 0.75rem;
+  }
+
+  .auth-pagina .input {
+    border-block-end: 0;
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--font-line-body);
+  }
+
+  .auth-pagina .button--secondary,
+  .auth-pagina .formulario__enviar {
+    min-block-size: 3rem;
+    padding-inline: var(--space-6);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-body);
+    line-height: var(--font-line-body);
+  }
+
+  .auth-pagina .button--empezar {
+    align-self: stretch;
+    inline-size: 100%;
+    min-block-size: 3rem;
+    margin-block-start: 2rem;
+    font-size: var(--font-size-body);
+    line-height: var(--font-line-body);
+  }
+
+  .auth-pagina .choice {
+    gap: var(--space-3);
+    margin-block-start: var(--space-4);
+    font-size: var(--font-size-body-sm);
+    line-height: var(--font-line-body-sm);
+  }
+
+  .auth-pagina .choice__control,
+  .auth-pagina .choice__control--sm {
+    inline-size: 1.25rem; /* 20 px */
+    block-size: 1.25rem;
+  }
+
+  .auth-pagina .formulario__separador {
+    margin-block: var(--space-4);
+    font-size: var(--font-size-body-sm);
+    line-height: var(--font-line-body-sm);
+  }
+
+  .auth-pagina .formulario__separador::before,
+  .auth-pagina .formulario__separador::after {
+    border-block-start-color: var(--color-border);
+  }
+
+  .auth-pagina .cabecera-bienvenida {
+    align-items: flex-start;
+    margin-block-start: 0;
+    text-align: start;
+  }
+
+  .auth-pagina .cabecera-bienvenida__intro {
+    inline-size: auto;
+    font-size: var(--font-size-title-1);
+    line-height: var(--font-line-title-1);
+  }
+
+  .auth-pagina .cabecera-bienvenida__marca {
+    font-size: var(--font-size-40);
+    line-height: var(--font-line-48);
+  }
+
+  .auth-pagina .cabecera-bienvenida--nombre {
+    margin-block-start: 0;
+  }
+
+  .auth-pagina .cabecera-pregunta {
+    align-items: flex-start;
+    margin-block-start: 0;
+    text-align: start;
+  }
+
+  .auth-pagina .cabecera-pregunta__marca {
+    display: none;
+  }
+
+  .auth-pagina .cabecera-pregunta__texto {
+    inline-size: auto;
+    font-size: var(--font-size-24);
+    line-height: var(--font-line-32);
+    text-align: start;
+  }
+
+  .auth-pagina .tarjeta-explicacion {
+    block-size: auto;
+    min-block-size: 12rem;
+    margin-block-start: 2rem;
+  }
+
+  .auth-pagina .tarjeta-explicacion__texto {
+    inline-size: auto;
+    font-size: var(--font-size-title-2);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--font-line-title-2);
+  }
+
+  .auth-pagina .explicacion-sin-banco {
+    margin-block-start: 2rem;
+    color: var(--color-on-surface-variant);
+    font-size: var(--font-size-body);
+    line-height: var(--font-line-body);
+  }
+
+  .auth-pagina .registro-opciones {
+    margin-block-start: var(--space-4);
+  }
+
+  .auth-pagina .cargando__avatar {
+    margin-block-start: 5rem;
+  }
+
+  .cargando--sin-foto .cargando-titulo {
+    margin-block-start: 12rem;
+  }
+
+  // Ventana 1150–1440 px: los kubos ya no caben de cuatro/tres en fila a su tamaño,
+  // van de dos en dos; y la tarjeta principal compacta sus datos para que nada se parta.
+  // A partir de 1440 px el contenedor alcanza su máximo (1152 px) y vuelve el diseño completo.
+  // El límite inferior (1150 px) sale del cálculo: hacen falta ~448 px de columna
+  // izquierda para dos kubos a su tamaño base; por debajo manda el tramo apilado.
+  @media (width >= 71.875rem) and (width < 90rem) {
+    // Las tarjetas llenan todo el ancho de su fila (1fr): si no cabe otra más, salta de fila
+    .o-grid--principal-web {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    }
+
+    .kubos-fecha-principal .o-grid--fecha-web {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    }
+
+    .kubos-fecha-principal .card--fecha {
+      min-block-size: 8rem;
+    }
+
+    .o-grid--kubos-web {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    }
+
+
+    .saldo-fecha-web {
+      font-size: var(--font-size-body-sm);
+      line-height: var(--font-line-body-sm);
+    }
+
+    .pagina--principal .mensaje-ritmo {
+      font-size: var(--font-size-body-sm);
+      line-height: var(--font-line-body-sm);
+    }
+
+    .mensaje-ritmo__texto {
+      min-inline-size: 0;
+    }
+
+    .saldo-stats {
+      gap: var(--space-3);
+    }
+
+    .saldo-stats__etiqueta {
+      font-size: 0.5625rem;
+      line-height: 0.75rem;
+    }
+
+    .saldo-stats__valor {
+      font-size: var(--font-size-title-2);
+      line-height: 1.2;
+    }
+  }
+
+  // Ventana estrecha (768–1152 px): sigue siendo la web, pero encogida y apilada.
+  // La sidebar se estrecha y las rejillas de dos columnas se apilan en una,
+  // en vez de saltar al diseño móvil (que queda para pantallas de teléfono).
+  @media (width < 71.875rem) {
+    @media (width < 54rem) {
+      .pagina--principal .card--saldo {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+          "principal"
+          "pill"
+          "fecha"
+          "stats";
+        row-gap: var(--space-3);
+        justify-items: center;
+        text-align: center;
+      }
+
+    // Apilada y centrada: título, cifra, fecha, píldora y ritmos al centro horizontal
+    .card--saldo__principal {
+      align-items: center;
+    }
+
+    .saldo-fecha-web {
+      justify-self: center;
+      text-align: center;
+    }
+
+    .pagina--principal .mensaje-ritmo {
+      justify-self: center;
+    }
+
+    .saldo-stats {
+      justify-self: center;
+      text-align: center;
+    }
+    }
+    // En estrecho las secciones recuperan su alto natural (base automática)
+    .principal-columna .section {
+      flex: 1;
+    }
+    body:has(.sidebar) {
+      margin-inline-start: 12rem;
+    }
+
+    .sidebar {
+      inline-size: 12rem;
+      padding-inline: var(--space-4);
+    }
+
+    .sidebar__marca {
+      font-size: 1.375rem;
+      line-height: 1.75rem;
+    }
+
+    .sidebar__primaria-lista {
+      gap: var(--space-4);
+    }
+
+    .sidebar__modo {
+      font-size: var(--font-size-body-sm);
+    }
+
+    .o-container {
+      inline-size: min(100% - 2rem, 72rem);
+    }
+
+    .principal-rejilla {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .registro-rapido {
+      flex: none;
+    }
+
+    // La píldora del ritmo no fuerza ancho mínimo: en columnas estrechas se ajusta a su texto
+    .mensaje-ritmo__texto {
+      min-inline-size: 0;
+    }
+
+    // Al estrechar, el orden es el del móvil: cifra, fecha debajo, píldora y ritmos
+    .pagina--principal .card--saldo {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "principal"
+        "pill"
+        "fecha"
+        "stats";
+      row-gap: var(--space-3);
+      justify-items: center;
+      text-align: center;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .card--saldo__principal {
+      align-items: center;
+    }
+
+    .saldo-fecha-web {
+      justify-self: center;
+      text-align: center;
+    }
+
+    .pagina--principal .mensaje-ritmo {
+      font-size: clamp(1rem, 2.5cqw, 1.375rem);
+    }
+
+    .pagina--principal .card--saldo .text--heading-1 {
+      font-size: clamp(1.25rem, 3cqw, 1.75rem);
+    }
+
+    .saldo-fecha-web {
+      font-size: clamp(1.25rem, 3cqw, 1.75rem);
+    }
+
+    .pagina--principal .card--saldo .text--display {
+      font-size: clamp(var(--font-size-48), 12cqw, var(--font-size-number-lg));
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .saldo-stats {
+      gap: var(--space-3);
+    }
+
+    .saldo-stats__etiqueta {
+      font-size: 0.625rem;
+      line-height: 0.875rem;
+    }
+
+    .saldo-stats__valor {
+      font-size: clamp(var(--font-size-body), 2.8cqw, var(--font-size-title-2));
+      line-height: 1.3;
+    }
+
+    // Dos por fila llenando el ancho, y las de fecha con la misma altura que los kubos
+    .o-grid--principal-web {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .kubos-fecha-principal .o-grid--fecha-web {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .kubos-fecha-principal .card--fecha {
+      min-block-size: 8rem;
+    }
+
+    .o-grid--kubos-web {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    }
+
+    .pagina--kubos .card--total {
+      gap: var(--space-6);
+      padding: 1.25rem;
+    }
+
+    .pagina--kubos .card--total .text--display {
+      font-size: 2.5rem;
+      line-height: 3rem;
+    }
+
+    .total-stats {
+      gap: 0;
+    }
+
+    .total-stats__item {
+      padding-inline: var(--space-4);
+    }
+
+    .total-stats__valor {
+      font-size: 1.25rem;
+      line-height: 1.75rem;
+    }
+
+    .pagina--registro .formulario-registro {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Bajo 1151px el selector va como en el mini registro de la Principal:
+       tarjetas en fila con scroll horizontal (icono y nombre, libres debajo) */
+    /* Los kubos ocupan lo mismo que el recuadro de registro y se alinean con
+       el panel numérico: mismas columnas, mismos huecos, mismos bordes */
+    .registro-panel--kubos {
+      min-inline-size: 0;
+      padding-inline: 0; /* la primera tarjeta arranca en el mismo borde que el panel de registro */
+    }
+
+    .pagina--registro .selector-kubos {
+      flex-direction: row;
+      flex-wrap: nowrap;
+      gap: var(--space-2); /* el hueco del mini registro: caben más tarjetas */
+      min-inline-size: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    .pagina--registro .selector-kubo {
+      /* Exactamente 5 tarjetas llenando el panel; al achicar manda el mínimo
+         de 9rem y van cabiendo menos en el scroll */
+      flex: 0 0 max(9rem, calc((100% - (4 * var(--space-2))) / 5));
+
+      /* Desde 994 px el quinto se cortaba: pasan a verse 4 llenando el ancho */
+      @media (width <= 62.125rem) {
+        flex-basis: max(9rem, calc((100% - (3 * var(--space-2))) / 4));
+      }
+
+      /* Desde 838 px pasan a verse 3, expandidos a todo el ancho del panel */
+      @media (width <= 52.375rem) {
+        flex-basis: max(9rem, calc((100% - (2 * var(--space-2))) / 3));
+      }
+
+      /* Desde 682 px pasan a verse 2, expandidos a todo el ancho del panel */
+      @media (width <= 42.625rem) {
+        flex-basis: max(9rem, calc((100% - var(--space-2)) / 2));
+      }
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .registro-panel--importe {
+      inline-size: 100%;
+      justify-self: stretch;
+    }
+
+    .pagina--registro .selector-kubo__grupo {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .pagina--registro .selector-kubo__libres {
+      margin-inline-start: 0;
+      margin-block-start: var(--space-1);
+    }
+
+    .pagina--crear {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "cabecera"
+        "formulario"
+        "resumen";
+    }
+
+    .pagina--mi-mes {
+      gap: var(--space-4);
+    }
+
+    .pagina--mi-mes .card--ritmo {
+      gap: var(--space-6);
+      padding: 1.25rem;
+    }
+
+    .pagina--mi-mes .card--datos {
+      min-block-size: 0;
+    }
+
+    .pagina--apartar .formulario-apartar {
+      max-inline-size: none;
+    }
+
+    .auth-pagina {
+      padding: 2.5rem;
+    }
+
+    // Ventana de ordenador muy estrecha (<40 rem): la sidebar deja de ser fija y vuelve
+    // a ser un cajón desplegable desde el avatar de la topbar; los kubos, de uno en uno.
+    // (El diseño móvil completo sigue reservado al móvil táctil: esto es la web en ventana pequeña.)
+    @media (width < 40rem) {
+      body:has(.sidebar) {
+        margin-inline-start: 0;
+      }
+
+      .header__perfil {
+        display: block;
+      }
+
+      // Botón de menú en la topbar y su desplegable con las pestañas principales
+      .header__menu {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+        padding: var(--space-field-block) var(--space-3);
+        border: 1px solid var(--color-on-primary);
+        border-radius: var(--radius-full);
+        background-color: transparent;
+        color: var(--color-on-primary);
+        font-family: var(--font-family-interface);
+        font-size: var(--font-size-body-sm);
+        font-weight: var(--font-weight-bold);
+        line-height: var(--font-line-body-sm);
+        white-space: nowrap;
+        cursor: pointer;
+
+        &:focus-visible {
+          outline: 2px solid var(--color-on-primary);
+          outline-offset: 2px;
+        }
+      }
+
+      .header__menu-icono {
+        display: block;
+        inline-size: 1.125rem; /* 18 px */
+        block-size: 0.875rem; /* 14 px */
+        background-image: repeating-linear-gradient(to bottom, currentColor 0 0.125rem, transparent 0.125rem 0.4375rem);
+      }
+
+      .menu-nav {
+        position: absolute;
+        inset-block-start: 100%;
+        inset-inline: 0;
+        z-index: 25;
+        padding: var(--space-3) var(--space-4) var(--space-4);
+        border-block-end: 1px solid var(--color-border);
+        background-color: var(--color-primary);
+        box-shadow: 0 0.5rem 1rem color-mix(in srgb, var(--color-navy-900) 35%, transparent);
+      }
+
+      .menu-nav--abierta {
+        display: block;
+      }
+
+      .menu-nav__lista {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .menu-nav__enlace {
+        display: block;
+        padding: var(--space-3) var(--space-4);
+        border-radius: var(--radius-lg);
+        color: var(--color-on-primary);
+        font-size: var(--font-size-body);
+        line-height: var(--font-line-body-sm);
+        text-decoration: none;
+
+        &:focus-visible {
+          outline: 2px solid var(--color-on-primary);
+          outline-offset: 2px;
+        }
+
+        &[aria-current="page"] {
+          background-color: var(--color-secondary);
+          color: var(--color-on-secondary);
+          font-weight: var(--font-weight-bold);
+        }
+      }
+
+      .sidebar-fondo {
+        display: block;
+      }
+
+      .sidebar {
+        inline-size: 17.4375rem; /* 279 px: el cajón móvil */
+        padding: 0.5rem 1.3125rem 2.4375rem;
+        transform: translateX(-105%);
+        visibility: hidden;
+      }
+
+      .sidebar--abierta {
+        transform: none;
+        visibility: visible;
+      }
+
+      .sidebar__avatar {
+        display: block;
+      }
+
+      .sidebar__marca,
+      .sidebar__presupuesto,
+      .sidebar__primaria,
+      .sidebar__ahorro {
+        display: none;
+      }
+
+      .sidebar__item--usuario {
+        order: 1;
+        padding-inline-start: 0;
+      }
+
+      .sidebar__item--ajustes {
+        order: 2;
+        padding-inline-start: 0;
+      }
+
+      .sidebar__modo {
+        order: 3;
+        padding-block: var(--space-keypad-gap);
+        padding-inline-start: 0;
+        font-size: 1.75rem;
+        line-height: 2.25rem;
+      }
+
+      .sidebar__enlace {
+        font-size: var(--font-size-number);
+        line-height: var(--font-line-number);
+      }
+
+      .sidebar__cerrar {
+        order: 4;
+        margin-block-start: auto;
+        padding-inline-start: 0;
+        font-size: var(--font-size-number);
+        line-height: var(--font-line-number);
+      }
+
+      .o-grid--principal-web {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+      }
+
+      .o-grid--kubos-web,
+      .o-grid--fecha-web {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+      }
+
+      .kubos-fecha-principal .o-grid--fecha-web {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      }
+
+      .pagina--principal .card--saldo {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+          "principal"
+          "pill"
+          "fecha"
+          "stats";
+        row-gap: var(--space-3);
+      }
+
+      .pagina--principal .card--saldo .text--display {
+        font-size: clamp(var(--font-size-40), 12cqw, var(--font-size-number-lg));
+        line-height: 1.15;
+        white-space: nowrap;
+      }
+
+      .saldo-stats__valor {
+        font-size: var(--font-size-body-sm);
+        line-height: var(--font-line-body-sm);
+      }
+
+      .saldo-stats__etiqueta {
+        font-size: 0.5625rem;
+      }
+
+      .ultimos__columnas,
+      .ultimos__fila {
+        grid-template-columns: minmax(0, 1fr) 4.5rem 4rem 4.5rem;
+        gap: var(--space-2);
+        font-size: 0.75rem;
+      }
+
+      .total-stats {
+        gap: 0;
+      }
+
+      .total-stats__valor {
+        font-size: var(--font-size-body);
+        line-height: var(--font-line-body-sm);
+      }
+
+      .pagina--mi-mes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas:
+          "cabecera cabecera"
+          "ingresos gastos"
+          "objetivo colchon"
+          "progreso progreso"
+          "ritmo ritmo"
+          "proximos proximos";
+      }
+    }
+  }
+
+  /* Bajo 1150px (apilado): las secciones van a su alto natural —si encogen,
+     las tarjetas de kubo pierden el ritmo y la barra— y la de saldo no se
+     estira con hueco vacío: sus filas se apilan arriba, en su sitio */
+  @media (width < 71.875rem) {
+    .principal-columna .card--saldo,
+    .principal-columna .section {
+      flex: none;
+    }
+
+    .pagina--principal .card--saldo {
+      align-content: start;
+    }
+
+    .pagina--principal .card--kubo {
+      block-size: auto;
+    }
+  }
+
+  // Ventana baja (navegador sin pantalla completa o barra de Windows visible:
+  // el alto útil baja de ~1056 px): se compactan los espacios verticales para
+  // que la página quepa sin hacer scroll. En ventana alta no aplica.
+  @media (max-height: 66rem) {
+    .sidebar {
+      gap: var(--space-4);
+      padding-block-start: var(--space-4);
+    }
+
+    .sidebar__primaria-lista {
+      gap: var(--space-4);
+    }
+
+    .o-stack--principal,
+    .o-stack--kubos,
+    .pagina--crear,
+    .pagina--apartar,
+    .pagina--comida {
+      margin-block-start: var(--space-4); /* mismo aire sobre el título en todas las páginas */
+    }
+
+    .pagina-cabecera {
+      margin-block-end: 0;
+    }
+
+    /* En compacto, el aire bajo la cabecera del detalle iguala al de arriba (16 px) */
+    .pagina--comida .pagina-cabecera {
+      margin-block-end: var(--space-4);
+    }
+
+    .principal-rejilla {
+      gap: var(--space-4);
+    }
+
+    .principal-columna,
+    .principal-lateral {
+      gap: var(--space-3);
+    }
+
+    .pagina--principal .card--saldo {
+      padding: 1rem var(--space-6); /* más cifra sin desbordar: menos padding vertical */
+    }
+
+    .pagina--principal .card--kubo {
+      padding: 0.625rem;
+    }
+
+    .card--factura {
+      padding: var(--space-3) var(--space-4);
+    }
+
+    .factura-usar,
+    .factura-recalcular {
+      min-block-size: 2.5rem;
+    }
+
+    .registro-rapido__importe-cifra {
+      font-size: 1.5rem;
+      line-height: 1.75rem;
+    }
+
+    .card--registro-rapido {
+      gap: var(--space-2);
+      padding: var(--space-5);
+      padding-block-start: var(--space-2); /* cabecera con el mismo aire arriba que abajo */
+    }
+
+    /* Las columnas pueden encoger unos píxeles (lo absorben los repartos internos
+       de saldo y registro) en vez de desbordar la página y hacer scroll */
+    .principal-columna > *,
+    .principal-lateral > * {
+      min-block-size: 0;
+    }
+
+    .registro-rapido__importe,
+    .registro-rapido__concepto {
+      padding-block: var(--space-field-block);
+    }
+
+    .button--registro-rapido {
+      min-block-size: 2.5rem;
+    }
+
+    .pagina--principal .card--dato {
+      padding: var(--space-3) var(--space-4);
+    }
+
+    .card--factura {
+      padding: var(--space-3) var(--space-4);
+    }
+
+    .card__factura-acciones {
+      margin-block-start: var(--space-3);
+    }
+
+    .card--ultimos {
+      padding: var(--space-2) 1.25rem;
+    }
+
+    .ultimos__columnas,
+    .ultimos__fila {
+      padding-block: var(--space-px-1);
+      line-height: 1rem; /* filas más juntas: la Principal cabe sin scroll en alto útil pequeño */
+    }
+
+    .pagina--principal .card--saldo .text--display {
+      /* En alto útil pequeño la cifra manda escalar con el alto, no solo con el ancho */
+      font-size: clamp(var(--font-size-display-sm), 11cqw, 13dvh);
+    }
+
+    .pagina--kubos .card--kubo {
+      padding: var(--space-4);
+    }
+
+    .pagina--kubos .card--total {
+      padding: var(--space-4) var(--space-6);
+    }
+
+    .pagina--kubos .card--total .text--display {
+      font-size: 2.5rem;
+      line-height: 3rem;
+    }
+
+    .pagina--mi-mes {
+      gap: var(--space-4);
+    }
+
+    .auth-pagina {
+      min-block-size: 0;
+      margin-block-start: 3rem;
+      padding: 2rem 3.5rem;
+    }
+
+    // En ventana baja el panel numérico se compacta para caber en el hueco que libera Colchón/Factura
+    .card--teclado {
+      padding: var(--space-3);
+    }
+
+    .keypad--panel {
+      gap: var(--space-2);
+      margin-block-start: var(--space-3);
+    }
+  }
+
+  // Ventana alta (pantalla completa de verdad, >1056 px de alto): datos un pelín
+  // más grandes para que la tarjeta principal y el Registro rápido no se vean vacíos
+  @media (min-height: 66.0625rem) {
+    // En alto se mantiene el mismo reparto que en normal: cada tarjeta comparte
+    // el sobrante con su columna (saldo, kubos, fechas / registro, ahorro, factura)
+    .principal-columna .section {
+      flex: 1 1 auto;
+    }
+
+    .pagina--principal .card--saldo {
+      grid-template-areas:
+        "principal pill"
+        "fecha stats";
+      align-content: space-between;
+      row-gap: var(--space-3);
+      padding: 2rem 2rem;
+    }
+
+    .pagina--principal .card--saldo .text--heading-1 {
+      font-size: clamp(var(--font-size-body), 1.6cqw, var(--font-size-title-2));
+      line-height: 1.4;
+    }
+
+    .pagina--principal .card--saldo .text--display {
+      font-size: clamp(var(--font-size-display), 11cqw, var(--font-size-display-lg));
+      line-height: 1.15;
+    }
+
+    .saldo-fecha-web {
+      font-size: clamp(var(--font-size-title-2), 1.8cqw, var(--font-size-24));
+      line-height: 1.4;
+    }
+
+    .pagina--principal .card--saldo .mensaje-ritmo {
+      align-self: center; /* en medio, entre la etiqueta del ritmo y su importe */
+      font-size: clamp(var(--font-size-body), 1.4cqw, var(--font-size-title-2));
+      line-height: 1.4;
+    }
+
+    .saldo-stats {
+      align-self: end; /* los tres ritmos quedan en la misma fila que la píldora verde */
+      gap: var(--space-3);
+    }
+
+    .saldo-stats__etiqueta {
+      font-size: var(--font-size-body-sm);
+      line-height: var(--font-line-body-sm);
+    }
+
+    .saldo-stats__valor {
+      font-size: clamp(var(--font-size-24), 2cqw, var(--font-size-40));
+      line-height: 1.25;
+    }
+
+    .registro-rapido__kubo {
+      padding: var(--space-4);
+    }
+
+    .card--registro-rapido {
+      gap: var(--space-2);
+    }
+
+    .registro-rapido__importe-cifra {
+      font-size: var(--font-size-number); /* 32 px */
+      line-height: var(--font-line-number);
+    }
+
+    .registro-rapido__concepto {
+      padding: var(--space-4) var(--space-3);
+    }
+
+    .button--registro-rapido {
+      min-block-size: 3rem;
+      font-size: var(--font-size-body);
+      line-height: var(--font-line-body);
+    }
+
+    .revision-resumen__recomendado {
+      padding: var(--space-2) var(--space-3);
+    }
+
+  }
+
+  // Pantalla gigante (>1920 px de ancho o >1600 px de alto): el diseno no se estira en alto.
+  // Contenedor hasta 1760 px, bloques a su alto natural y, si es muy ancho, centrado en vertical.
+  @media (width > 120rem), (min-height: 100rem) {
+    .o-container {
+      inline-size: min(100% - 6rem, 110rem);
+    }
+
+    .principal-rejilla {
+      flex: none;
+    }
+
+    .principal-columna .card--saldo {
+      flex: none;
+    }
+
+    .registro-rapido {
+      flex: none;
+    }
+
+    .card--registro-rapido {
+      justify-content: flex-start;
+    }
+
+    @media (width > 120rem) {
+      .pagina--principal {
+        justify-content: center;
+      }
+    }
+  }
+
+  // Principal en escritorio ancho (≥72 rem): la tarjeta de saldo absorbe el alto
+  // sobrante de la ventana (los kubos van a su alto natural), así que su contenido
+  // se reparte entre arriba y abajo en vez de quedarse arriba con hueco debajo.
+  // La cifra escala con el ancho (cqw) y con el alto (dvh), para crecer con la
+  // tarjeta en pantallas altas sin depender de un corte de altura concreto.
+  @media (width >= 71.875rem) {
+    .pagina--principal .card--saldo {
+      align-content: space-between;
+      row-gap: var(--space-4); /* hueco mínimo entre la cifra y la fila de la píldora */
+    }
+
+    .pagina--principal .card--saldo__principal {
+      gap: var(--space-4);
+    }
+
+    .pagina--principal .card--saldo .text--display {
+      /* 13cqw y no 15: con 15, «92 €» no cabía en su columna y el € saltaba de línea */
+      font-size: clamp(var(--font-size-display), 13cqw, 17.5dvh);
+      line-height: 1;
+      white-space: nowrap; /* la cifra nunca se parte: si no cabe, desborda en vez de tirar el € abajo */
+    }
+
+    /* Titular y fecha acorde a la tarjeta: crecen con el contenedor como la cifra */
+    .pagina--principal .card--saldo .text--heading-1 {
+      font-size: clamp(1.25rem, 2cqw, 1.75rem);
+      line-height: 1.25;
+    }
+
+    .pagina--principal .saldo-fecha-web {
+      font-size: clamp(1.25rem, 2cqw, 1.75rem);
+      line-height: 1.3;
+    }
+
+    /* Píldora y los tres ritmos también escalan con la tarjeta; la píldora va
+       centrada en vertical entre la etiqueta del ritmo y su importe */
+    .pagina--principal .card--saldo .mensaje-ritmo {
+      align-self: center;
+      font-size: clamp(1rem, 1.5cqw, 1.5rem);
+      white-space: nowrap; /* la píldora nunca se parte a media frase */
+    }
+
+    .pagina--principal .card--saldo .mensaje-ritmo__texto {
+      transform: none; /* sin el empujón de 2 px: el texto quedaba 2,5 px bajo el centro */
+    }
+
+    /* Entre 1150 y 1440 la tarjeta va en dos columnas con los textos algo
+       menores, para que titulo, fecha, cifra y ritmos quepan sin desbordar */
+    @media (width < 90rem) {
+      .pagina--principal .card--saldo .text--heading-1 {
+        font-size: clamp(1rem, 2cqw, 1.5rem);
+      }
+
+      .pagina--principal .saldo-fecha-web {
+        font-size: clamp(1rem, 2cqw, 1.5rem);
+      }
+
+      .pagina--principal .card--saldo .text--display {
+        font-size: clamp(var(--font-size-number-lg), 11cqw, 18dvh);
+      }
+    }
+
+    /* Desde 90rem la fila de la píldora ocupa el hueco central de la tarjeta
+       (1fr) y la píldora se centra en él; los ritmos siguen abajo a la derecha.
+       Los tamaños grandes de los ritmos viven aquí para que entre 72 y 90rem
+       mande su propio breakpoint (arriba, etiqueta 0.5625rem e importe
+       --font-size-title-2): si no, en ventana estrecha los tres ritmos no
+       cabían en su columna y el tercero saltaba / se pisaba con la píldora. */
+    @media (width >= 90rem) {
+      .pagina--principal .saldo-stats__valor {
+        font-size: clamp(var(--font-size-24), 2cqw, 1.75rem);
+        line-height: 1.2;
+      }
+
+      .pagina--principal .saldo-stats__etiqueta {
+        font-size: clamp(var(--font-size-body-sm), 1.3cqw, 1.125rem);
+      }
+
+      .pagina--principal .card--saldo {
+        /* La columna de la derecha un pelín más ancha: los tres ritmos en una línea */
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+      }
+
+      .pagina--principal .saldo-stats {
+        flex-wrap: nowrap; /* nunca salta el tercer ritmo a una segunda línea */
+        gap: var(--space-3); /* 12 px: con 24 px, a 1440 los ritmos no cabían en su columna */
+      }
+
+      .pagina--principal .card--saldo .mensaje-ritmo {
+        align-self: center;
+      }
+    }
+
+    // Kubos con fecha en Principal: las tres tarjetas miden lo mismo (la fila manda
+    // la altura y cada tarjeta estira dentro de su celda, también la de «+ Nuevo»)
+    .kubos-fecha-principal .o-grid--fecha-web > li {
+      display: flex;
+    }
+
+    .kubos-fecha-principal .o-grid--fecha-web > li > * {
+      flex: 1;
+    }
+
+    .kubos-fecha-principal .card--nuevo-fecha {
+      min-block-size: 0;
+      align-items: center;
+      justify-content: center; /* gana al space-between de las tarjetas con fecha */
+    }
+  }
+
+  // Tus Kubos en Principal: una sola fila con scroll horizontal. Se ven 4 tarjetas
+  // y el resto espera a la derecha (con 4 o menos no hay scroll ni saltos de fila).
+  // Va al final para ganar a las rejillas de los breakpoints estrechos.
+  .o-grid--principal-web {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--space-3);
+    overflow-x: auto;
+    scrollbar-width: none; /* sin barra visible: se desplaza con rueda, arrastre o tabulador */
+    -ms-overflow-style: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .o-grid--principal-web > li {
+    flex: 0 0 calc((100% - (3 * var(--space-3))) / 4);
+  }
+
+  // kubos con fecha en Principal: lo mismo, una fila con 3 visibles y scroll propio
+  .kubos-fecha-principal .o-grid--fecha-web {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--space-3);
+    overflow-x: auto;
+    scrollbar-width: none; /* sin barra visible, igual que en Tus Kubos */
+    -ms-overflow-style: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .kubos-fecha-principal .o-grid--fecha-web > li {
+    flex: 0 0 calc((100% - (2 * var(--space-3))) / 3);
+    min-inline-size: 0; /* el mínimo de contenido no empuja la tercera fuera del panel */
+  }
+
+  /* Desde 1230 px, en la Principal se ven 3 kubos (y 3 con fecha) expandidos
+     a todo el ancho de su columna; al achicar manda el mínimo de 9rem */
+  @media (width <= 76.875rem) {
+    .o-grid--principal-web > li {
+      flex-basis: max(9rem, calc((100% - (2 * var(--space-3))) / 3));
+    }
+
+    .kubos-fecha-principal .o-grid--fecha-web {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    .kubos-fecha-principal .o-grid--fecha-web > li {
+      /* Tres columnas exactas que llenan la fila: sin basis calc., el contenido
+         mínimo de las tarjetas empujaba la tercera fuera del panel */
+      flex: 1 1 0;
+    }
+  }
+}
+
+}

@@ -1,0 +1,66 @@
+@layer components {
+// Cabecera — barra superior navy (Figma 929:2895: 412 × 50, fondo Color/primary)
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-keypad-gap); /* 10 px */
+  min-block-size: 3.125rem; /* 50 px: alto de la barra */
+  padding-inline: var(--space-4); /* 16 px */
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+// Botón del avatar (círculo 33 × 33, radio completo)
+.header__perfil {
+  display: block;
+  flex-shrink: 0;
+  inline-size: 2.0625rem; /* 33 px */
+  block-size: 2.0625rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  overflow: hidden;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-on-primary);
+    outline-offset: 2px;
+  }
+}
+
+.header__avatar {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+// Datos de la semana: empujados a la derecha (Figma: SPACE_BETWEEN)
+.header__datos {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-keypad-gap); /* 10 px */
+}
+
+.header__semana,
+.header__fecha {
+  margin: 0;
+  font-size: var(--font-size-body-sm); /* 14 px */
+  line-height: normal;
+  font-weight: var(--font-weight-bold);
+  white-space: nowrap;
+}
+
+// Punto separador: 36 px de cuerpo y su caja mide exactamente la altura de la barra
+.header__punto {
+  inline-size: 0.625rem; /* 10 px */
+  block-size: 3.125rem; /* 50 px */
+  font-size: var(--font-size-36); /* 36 px */
+  line-height: 3.125rem;
+  text-align: center;
+}
+
+}

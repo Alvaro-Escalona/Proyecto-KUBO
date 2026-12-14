@@ -1,139 +1,137 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Detalle del kubo · KUBO</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;500;700;800&display=swap">
-  <link rel="stylesheet" href="css/estilos.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Kubo · KUBO</title>
+  <meta name="description" content="KUBO: una forma más tranquila de organizar tu dinero.">
+  <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
-  <svg class="sprite" aria-hidden="true" focusable="false">
-    <symbol id="i-inicio-linea" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M4.2 10.6 12 4.4l7.8 6.2v8.4a1.6 1.6 0 0 1-1.6 1.6H5.8a1.6 1.6 0 0 1-1.6-1.6z"/>
-      <path d="M9.8 20.6v-3.2a2.2 2.2 0 0 1 4.4 0v3.2"/>
-    </symbol>
-    <symbol id="i-inicio-lleno" viewBox="0 0 24 24">
-      <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M4.2 10.6 12 4.4l7.8 6.2v8.4a1.6 1.6 0 0 1-1.6 1.6H5.8a1.6 1.6 0 0 1-1.6-1.6zM9.8 20.6v-3.2a2.2 2.2 0 0 1 4.4 0v3.2z"/>
-    </symbol>
-    <symbol id="i-kubos-linea" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-      <g transform="rotate(-28 11 12)">
-        <rect x="5" y="6.5" width="12" height="11.5" rx="3.2"/>
-        <path d="M5.8 13.4 11.6 7"/>
-      </g>
-      <circle cx="17.6" cy="16.8" r="2.8"/>
-    </symbol>
-    <symbol id="i-kubos-lleno" viewBox="0 0 24 24">
-      <g transform="rotate(-28 11 12)">
-        <rect x="5" y="6.5" width="12" height="11.5" rx="3.2" fill="currentColor" stroke="none"/>
-        <path d="M5.8 13.4 11.6 7" fill="none" stroke="var(--color-surface)" stroke-width="1.1"/>
-      </g>
-      <circle cx="17.6" cy="16.8" r="2.8" fill="currentColor" stroke="none"/>
-    </symbol>
-    <symbol id="i-registro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-      <path d="M12 5.5v13M5.5 12h13"/>
-    </symbol>
-    <symbol id="i-revision-linea" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-      <rect x="4" y="4" width="7" height="7" rx="1.6"/>
-      <rect x="13" y="4" width="7" height="7" rx="1.6"/>
-      <rect x="4" y="13" width="7" height="7" rx="1.6"/>
-      <rect x="13" y="13" width="7" height="7" rx="1.6"/>
-    </symbol>
-    <symbol id="i-revision-lleno" viewBox="0 0 24 24">
-      <rect x="4" y="4" width="7" height="7" rx="1.6" fill="currentColor" stroke="none"/>
-      <rect x="13" y="4" width="7" height="7" rx="1.6" fill="currentColor" stroke="none"/>
-      <rect x="4" y="13" width="7" height="7" rx="1.6" fill="currentColor" stroke="none"/>
-      <rect x="13" y="13" width="7" height="7" rx="1.6" fill="currentColor" stroke="none"/>
-    </symbol>
-    <symbol id="i-mimes-linea" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12.1 3.6A8.5 8.5 0 1 0 18.4 6.1"/>
-      <path d="M12.8 11.4 18.4 6.1A8.5 8.5 0 0 0 12.1 3.6Z"/>
-    </symbol>
-    <symbol id="i-mimes-lleno" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="8.5" fill="currentColor" stroke="none"/>
-      <path d="M12.8 11.4 18.4 6.1A8.5 8.5 0 0 0 12.1 3.6Z" fill="var(--color-surface)" stroke="none"/>
-    </symbol>
-  </svg>
+  <a class="u-skip-link" href="#main">Saltar al contenido</a>
 
-  <header class="cabecera">
-    <a class="perfil" href="registrarse.html" aria-label="Ir a tu cuenta">
-      <img class="perfil__foto" src="img/perfil.svg" alt="" width="36" height="36">
-    </a>
-    <div class="cabecera__datos">
-      <span class="cabecera__titulo" id="cabecera-titulo">Kubos</span>
-      <span class="cabecera__dato" id="cabecera-dato">Comida</span>
+  <header class="header">
+    <button class="header__perfil" type="button" id="abrir-sidebar" aria-haspopup="dialog" aria-expanded="false" aria-controls="sidebar" aria-label="Mi perfil">
+      <img class="header__avatar" src="img/perfil.svg" alt="" width="33" height="33">
+    </button>
+    <button class="header__menu" type="button" id="abrir-menu-nav" aria-expanded="false" aria-controls="menu-nav"><span class="header__menu-icono" aria-hidden="true"></span>Menú</button>
+    <div class="header__datos">
+      <p class="header__semana">KUBOS</p>
+      <span class="header__punto" aria-hidden="true">·</span>
+      <p class="header__fecha" id="cabecera-dato">Kubo</p>
+      <p class="header__fecha-web u-desktop-only">Miércoles 10 de septiembre · Nombre</p>
     </div>
-    <div class="cabecera__sesion" id="cabecera-sesion">
-      <!-- Lo pinta js/sesion.js -->
-    </div>
+    <nav class="menu-nav" id="menu-nav" aria-label="Principal">
+      <ul class="menu-nav__lista">
+      <li><a class="menu-nav__enlace" href="index.html">Inicio</a></li>
+      <li><a class="menu-nav__enlace" href="kubos.html" aria-current="page">Kubos</a></li>
+      <li><a class="menu-nav__enlace" href="registro.html">Registro</a></li>
+      <li><a class="menu-nav__enlace" href="revision.html">Revisión</a></li>
+      <li><a class="menu-nav__enlace" href="mi-mes.html">Mi mes</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <main>
-    <a class="volver" href="kubos.html">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="inline-size:1rem;block-size:1rem">
-        <path d="M15 5l-7 7 7 7"/>
-      </svg>
-      Volver
-    </a>
-    <div id="detalle-kubo">
-      <!-- La ficha y los registros se generan en js/main.js -->
-    </div>
-  </main>
+  <div class="sidebar-fondo" id="sidebar-fondo"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Menú de usuario">
+    <img class="sidebar__avatar" src="img/perfil.svg" alt="" width="33" height="33">
+    <p class="sidebar__nombre" id="sidebar-nombre">Sin sesión</p>
+    <div class="cabecera-sesion" id="cabecera-sesion"><!-- Lo pinta js/sesion.js --></div>
+    <p class="sidebar__marca u-desktop-only">KUBO</p>
+    <p class="sidebar__presupuesto u-desktop-only">PRESUPUESTO · SEPTIEMBRE</p>
+    <nav class="sidebar__primaria u-desktop-only" aria-label="Principal">
+      <ul class="sidebar__primaria-lista">
+        <li><a class="sidebar__primaria-enlace" href="index.html">Inicio</a></li>
+        <li><a class="sidebar__primaria-enlace" href="kubos.html" aria-current="page">Kubos</a></li>
+        <li><a class="sidebar__primaria-enlace" href="registro.html">Registro</a></li>
+        <li><a class="sidebar__primaria-enlace" href="revision.html">Revisión</a></li>
+        <li><a class="sidebar__primaria-enlace" href="mi-mes.html">Mi mes</a></li>
+      </ul>
+    </nav>
+    <nav class="sidebar__nav" aria-label="Cuenta">
+      <ul class="sidebar__lista">
+        <li class="sidebar__item--usuario"><a class="sidebar__enlace" href="registrarse.html">Usuario</a></li>
+        <li><button class="sidebar__enlace" id="sidebar-ayuda" type="button">Ayuda</button></li>
+        <li class="sidebar__item--ajustes"><a class="sidebar__enlace" href="#">Ajustes</a></li>
+        <li class="sidebar__modo"><span id="modo-etiqueta">Cambiar modo</span><button class="interruptor" id="interruptor-modo" type="button" role="switch" aria-checked="false" aria-labelledby="modo-etiqueta"><span class="interruptor__bola" aria-hidden="true"></span></button></li>
+      </ul>
+    </nav>
+        <article class="sidebar__ahorro u-desktop-only" aria-label="Ahorro de septiembre">
+      <p class="sidebar__ahorro-titulo">AHORRO · SEP.</p>
+      <p class="sidebar__ahorro-texto">150 € de 200 €<br>75 % · Sem. 3/4</p>
+    </article>
+    <div class="sidebar__pie" id="sidebar-pie"><!-- Lo pinta js/sidebar.js --></div>
+  </aside>
 
-  <nav class="barra-nav" aria-label="Navegación principal">
-    <ul class="barra-nav__lista">
-      <li>
-        <a class="barra-nav__enlace" href="index.html">
-          <svg class="barra-nav__icono" aria-hidden="true" focusable="false">
-            <use class="icono-linea" href="#i-inicio-linea"></use>
-            <use class="icono-lleno" href="#i-inicio-lleno"></use>
-          </svg>
-          <span>Inicio</span>
-        </a>
-      </li>
-      <li>
-        <a class="barra-nav__enlace" href="kubos.html" aria-current="page">
-          <svg class="barra-nav__icono" aria-hidden="true" focusable="false">
-            <use class="icono-linea" href="#i-kubos-linea"></use>
-            <use class="icono-lleno" href="#i-kubos-lleno"></use>
-          </svg>
-          <span>Kubos</span>
-        </a>
-      </li>
-      <li>
-        <a class="barra-nav__enlace barra-nav__enlace--registro" href="registro.html">
-          <svg class="barra-nav__icono" aria-hidden="true" focusable="false">
-            <use href="#i-registro"></use>
-          </svg>
-          <span>Registro</span>
-        </a>
-      </li>
-      <li>
-        <a class="barra-nav__enlace" href="revision.html">
-          <svg class="barra-nav__icono" aria-hidden="true" focusable="false">
-            <use class="icono-linea" href="#i-revision-linea"></use>
-            <use class="icono-lleno" href="#i-revision-lleno"></use>
-          </svg>
-          <span>Revisión</span>
-        </a>
-      </li>
-      <li>
-        <a class="barra-nav__enlace" href="mi-mes.html">
-          <svg class="barra-nav__icono" aria-hidden="true" focusable="false">
-            <use class="icono-linea" href="#i-mimes-linea"></use>
-            <use class="icono-lleno" href="#i-mimes-lleno"></use>
-          </svg>
-          <span>Mi mes</span>
-        </a>
-      </li>
+
+  <nav class="main-nav main-nav--con-boton" aria-label="Principal">
+    <ul class="main-nav__list" role="list">
+      <li><a class="main-nav__link" href="index.html"><svg class="main-nav__icon main-nav__icon--inicio" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><path d="M11.891 4.28974C11.7951 4.19521 11.6801 4.12074 11.5533 4.07095C11.4264 4.02116 11.2903 3.9971 11.1534 4.00028C11.0165 4.00345 10.8818 4.03379 10.7575 4.0894C10.6333 4.14502 10.5221 4.22473 10.431 4.3236L4.254 11.0177C4.0904 11.195 3.99999 11.4244 4 11.6621V19.0325C4 19.2891 4.10536 19.5352 4.29289 19.7166C4.48043 19.8981 4.73478 20 5 20H8C8.26522 20 8.51957 19.8981 8.70711 19.7166C8.89464 19.5352 9 19.2891 9 19.0325V15.6463C9 15.3897 9.10536 15.1436 9.29289 14.9621C9.48043 14.7807 9.73478 14.6788 10 14.6788H13C13.2652 14.6788 13.5196 14.7807 13.7071 14.9621C13.8946 15.1436 14 15.3897 14 15.6463V19.0325C14 19.2891 14.1054 19.5352 14.2929 19.7166C14.4804 19.8981 14.7348 20 15 20H18C18.2652 20 18.5196 19.8981 18.7071 19.7166C18.8946 19.5352 19 19.2891 19 19.0325V11.6882C18.9997 11.4348 18.8966 11.1916 18.713 11.011L11.891 4.28974Z" stroke="currentColor"/></svg><span class="main-nav__text">Inicio</span></a></li>
+      <li><a class="main-nav__link" href="kubos.html" aria-current="page"><svg class="main-nav__icon main-nav__icon--kubos-relleno" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><path d="M11.474 2.263C10.777 1.5655 9.6305 1.574 8.958 2.323C8.1474 3.22657 7.34916 4.14116 6.5635 5.0665C5.41457 4.7182 4.26166 4.38318 3.105 4.0615C2.58 3.9155 1.955 4.0185 1.6035 4.522C1.37614 4.84687 1.20649 5.2085 1.102 5.591C1.00092 5.9741 0.966583 6.37174 1.0005 6.7665C1.052 7.378 1.5425 7.7795 2.0705 7.915C2.5055 8.027 3.1155 8.181 3.8455 8.359L3.8305 8.3765C3.99983 8.4175 4.17517 8.4595 4.3565 8.5025C5.5195 8.779 6.916 9.095 8.3365 9.38C8.958 9.51 9.59 9.637 10.2195 9.756C10.3058 9.772 10.392 9.782 10.478 9.786C10.6586 9.84396 10.8106 9.96823 10.9033 10.1338C10.9959 10.2993 11.0224 10.4938 10.9774 10.6781C10.9324 10.8624 10.8192 11.0228 10.6607 11.1269C10.5021 11.2311 10.31 11.2713 10.123 11.2395C8.0115 10.8785 5.744 10.3745 4.0095 9.962C3.5715 9.858 3.1665 9.7595 2.8065 9.6705C2.35983 10.2411 1.91782 10.8152 1.4805 11.393C0.5295 12.6505 0.479 14.404 1.4955 15.672C2.20815 16.564 2.96878 17.4166 3.774 18.226C4.58325 19.0312 5.43567 19.7918 6.3275 20.5045C7.5955 21.521 9.3495 21.4705 10.6065 20.5195C13.7298 18.1505 16.7558 15.6558 19.677 13.0415C20.4255 12.369 20.434 11.223 19.737 10.526L11.474 2.263ZM18.853 15.559C19.0009 15.4035 19.1788 15.2798 19.376 15.1952C19.5731 15.1106 19.7855 15.067 20 15.067C20.2145 15.067 20.4269 15.1106 20.624 15.1952C20.8212 15.2798 20.9991 15.4035 21.147 15.559C21.539 15.9655 22.053 16.559 22.473 17.255C22.888 17.9425 23.25 18.7935 23.25 19.7C23.25 21.5785 21.8725 23.25 20 23.25C18.1275 23.25 16.75 21.5785 16.75 19.7C16.75 18.7935 17.112 17.9425 17.527 17.255C17.947 16.559 18.461 15.9655 18.853 15.559Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg><span class="main-nav__text">Kubos</span></a></li>
+      <li class="main-nav__item--registro"><a class="main-nav__link main-nav__link--registro" href="registro.html"><svg class="main-nav__icon main-nav__icon--registro" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><path d="M12 20V12M12 12V4M12 12H20M12 12H4" stroke-width="2" stroke-linecap="round" stroke="currentColor"/></svg><span class="main-nav__text">Registro</span></a></li>
+      <li><a class="main-nav__link" href="revision.html"><svg class="main-nav__icon main-nav__icon--revision" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><path d="M3 8.53846V4.38462C3 4.01739 3.14588 3.66521 3.40554 3.40554C3.66521 3.14588 4.01739 3 4.38462 3H8.53846C8.90568 3 9.25787 3.14588 9.51753 3.40554C9.7772 3.66521 9.92308 4.01739 9.92308 4.38462V8.53846C9.92308 8.90568 9.7772 9.25787 9.51753 9.51753C9.25787 9.7772 8.90568 9.92308 8.53846 9.92308H4.38462C4.01739 9.92308 3.66521 9.7772 3.40554 9.51753C3.14588 9.25787 3 8.90568 3 8.53846ZM14.0769 8.53846V4.38462C14.0769 4.01739 14.2228 3.66521 14.4825 3.40554C14.7421 3.14588 15.0943 3 15.4615 3H19.6154C19.9826 3 20.3348 3.14588 20.5945 3.40554C20.8541 3.66521 21 4.01739 21 4.38462V8.53846C21 8.90568 20.8541 9.25787 20.5945 9.51753C20.3348 9.7772 19.9826 9.92308 19.6154 9.92308H15.4615C15.0943 9.92308 14.7421 9.7772 14.4825 9.51753C14.2228 9.25787 14.0769 8.90568 14.0769 8.53846ZM14.0769 19.6154V15.4615C14.0769 15.0943 14.2228 14.7421 14.4825 14.4825C14.7421 14.2228 15.0943 14.0769 15.4615 14.0769H19.6154C19.9826 14.0769 20.3348 14.2228 20.5945 14.4825C20.8541 14.7421 21 15.0943 21 15.4615V19.6154C21 19.9826 20.8541 20.3348 20.5945 20.5945C20.3348 20.8541 19.9826 21 19.6154 21H15.4615C15.0943 21 14.7421 20.8541 14.4825 20.5945C14.2228 20.3348 14.0769 19.9826 14.0769 19.6154ZM3 19.6154V15.4615C3 15.0943 3.14588 14.7421 3.40554 14.4825C3.66521 14.2228 4.01739 14.0769 4.38462 14.0769H8.53846C8.90568 14.0769 9.25787 14.2228 9.51753 14.4825C9.7772 14.7421 9.92308 15.0943 9.92308 15.4615V19.6154C9.92308 19.9826 9.7772 20.3348 9.51753 20.5945C9.25787 20.8541 8.90568 21 8.53846 21H4.38462C4.01739 21 3.66521 20.8541 3.40554 20.5945C3.14588 20.3348 3 19.9826 3 19.6154Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg><span class="main-nav__text">Revisión</span></a></li>
+      <li><a class="main-nav__link" href="mi-mes.html"><svg class="main-nav__icon main-nav__icon--mimes" aria-hidden="true" focusable="false" viewBox="0 0 19 19" fill="none"><path d="M18.5 7.86364C18.5 5.91068 17.7242 4.03771 16.3432 2.65676C14.9623 1.27581 13.0893 0.5 11.1364 0.5V7.86364H18.5Z" stroke="currentColor"/>
+<path d="M7.86364 3.77273C6.40725 3.77273 4.98357 4.2046 3.77262 5.01372C2.56168 5.82285 1.61786 6.97289 1.06053 8.31842C0.503191 9.66395 0.357366 11.1445 0.641494 12.5729C0.925621 14.0013 1.62694 15.3134 2.65676 16.3432C3.68658 17.3731 4.99866 18.0744 6.42706 18.3585C7.85547 18.6426 9.33605 18.4968 10.6816 17.9395C12.0271 17.3821 13.1772 16.4383 13.9863 15.2274C14.7954 14.0164 15.2273 12.5928 15.2273 11.1364H7.86364V3.77273Z" stroke="currentColor"/></svg><span class="main-nav__text">Mi mes</span></a></li>
     </ul>
   </nav>
+
+  <main id="main" class="o-container pagina--comida">
+        <div class="pagina-cabecera u-desktop-only">
+      <div>
+        <div class="detalle-titulo-fila">
+          <img class="detalle-titulo__icono" id="detalle-titulo-icono" src="img/categoria-comida.svg" alt="" width="36" height="36">
+          <h1 class="pagina-titulo" id="detalle-titulo">Kubo</h1>
+        </div>
+        <p class="pagina-subtitulo" id="detalle-subtitulo">Controla los gastos de esta categoría.</p>
+      </div>
+      <a class="button pagina-accion" id="detalle-registrar" href="registro.html">+ Registrar en este kubo</a>
+    </div>
+    <a class="volver" href="kubos.html">&lt; Volver</a>
+    <div id="detalle-kubo"><p class="text text--principal">Cargando los gastos…</p></div>
+  </main>
+  <script>
+    // Interruptor de modo (el sidebar lo abre js/sidebar.js de DWEC)
+    var interruptorModo = document.getElementById('interruptor-modo');
+    if (interruptorModo) {
+      if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        interruptorModo.setAttribute('aria-checked', 'true');
+      }
+      interruptorModo.addEventListener('click', function () {
+        var oscuro = interruptorModo.getAttribute('aria-checked') !== 'true';
+        interruptorModo.setAttribute('aria-checked', String(oscuro));
+        document.documentElement.style.colorScheme = oscuro ? 'dark' : 'light';
+      });
+    }
+  </script>
+  <script>
+    var botonMenuNav = document.getElementById('abrir-menu-nav');
+    var menuNav = document.getElementById('menu-nav');
+    if (botonMenuNav && menuNav) {
+      function cerrarMenuNav() {
+        menuNav.classList.remove('menu-nav--abierta');
+        botonMenuNav.setAttribute('aria-expanded', 'false');
+      }
+      botonMenuNav.addEventListener('click', function () {
+        var abierta = menuNav.classList.toggle('menu-nav--abierta');
+        botonMenuNav.setAttribute('aria-expanded', String(abierta));
+      });
+      menuNav.addEventListener('click', function (evento) {
+        if (evento.target.closest('a')) cerrarMenuNav();
+      });
+      document.addEventListener('keydown', function (evento) {
+        if (evento.key === 'Escape' && menuNav.classList.contains('menu-nav--abierta')) {
+          cerrarMenuNav();
+          botonMenuNav.focus();
+        }
+      });
+    }
+  </script>
   <script src="js/sesion.js"></script>
   <script src="js/sidebar.js"></script>
   <script src="js/ayuda.js"></script>
   <script src="js/almacen.js"></script>
   <script src="js/ui.js"></script>
-  <script src="js/main.js"></script></body>
+  <script src="js/main.js"></script>
+</body>
 </html>

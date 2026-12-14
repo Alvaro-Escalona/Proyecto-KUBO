@@ -1,4 +1,4 @@
-/* exported obtenerTodos, obtenerPorId, crear, actualizar, borrar */
+/* exported obtenerTodos, obtenerPorId, crear, actualizar, parchear, borrar */
 
 // dirección de la API falsa (json-server)
 const URL_API = 'http://localhost:3000';
@@ -60,6 +60,19 @@ async function actualizar(coleccion, id, dato) {
     });
     if (!respuesta.ok) {
         throw new Error(`No se pudo actualizar "${coleccion}/${id}" (${respuesta.status}).`);
+    }
+    return await respuesta.json();
+}
+
+// modificar solo los campos que se envían (PATCH): el resto se queda como estaba
+async function parchear(coleccion, id, dato) {
+    const respuesta = await fetch(`${URL_API}/${coleccion}/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(dato)
+    });
+    if (!respuesta.ok) {
+        throw new Error(`No se pudo modificar "${coleccion}/${id}" (${respuesta.status}).`);
     }
     return await respuesta.json();
 }

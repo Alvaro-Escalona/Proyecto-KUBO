@@ -2,9 +2,28 @@
 
 // el menú lateral que se abre desde el icono del perfil
 function montarSidebar() {
+    // Si la página ya trae el sidebar de kubo-movil en el HTML, solo se engancha (esta linea es nueva)
     if (document.querySelector('#sidebar')) {
+        const fondo = document.querySelector('#sidebar-fondo');
+        if (fondo) {
+            fondo.addEventListener('click', cerrarSidebar);
+        }
+        const boton = document.querySelector('#abrir-sidebar');
+        if (boton) {
+            boton.addEventListener('click', abrirSidebar);
+        }
+        document.addEventListener('keydown', evento => {
+            if (evento.key === 'Escape') {
+                cerrarSidebar();
+            }
+        });
         return;
     }
+
+    // sin icono de perfil en la página (acceso), no hay cajón que abrir (esta linea es nueva)
+    if (!document.querySelector('.perfil')) { // esta linea es nueva
+        return; // esta linea es nueva
+    } // esta linea es nueva
 
     const sidebar = document.createElement('div');
     sidebar.className = 'sidebar';
@@ -88,12 +107,23 @@ function abrirSidebar() {
     }
 
     const sesion = leerSesion();
-    document.querySelector('#sidebar-nombre').textContent = sesion === null ? 'Sin sesión' : sesion.nombre;
+    const nombre = document.querySelector('#sidebar-nombre');
+    if (nombre) {
+        nombre.textContent = sesion === null ? 'Sin sesión' : (sesion.usuario || sesion.nombre);
+    }
     pintarPieSidebar();
 
     sidebar.hidden = false;
     sidebar.classList.add('sidebar--abierta');
-    sidebar.querySelector('.sidebar__enlace').focus();
+    const fondo = document.querySelector('#sidebar-fondo'); // esta linea es nueva
+    if (fondo) { // esta linea es nueva
+        fondo.classList.add('sidebar-fondo--visible'); // esta linea es nueva
+        sidebar.querySelector('.sidebar__enlace').focus(); // esta linea es nueva
+    } // esta linea es nueva
+    const boton = document.querySelector('#abrir-sidebar'); // esta linea es nueva
+    if (boton) { // esta linea es nueva
+        boton.setAttribute('aria-expanded', 'true'); // esta linea es nueva
+    } // esta linea es nueva
 }
 
 // cerrar el menú lateral
@@ -101,7 +131,18 @@ function cerrarSidebar() {
     const sidebar = document.querySelector('#sidebar');
     if (sidebar) {
         sidebar.classList.remove('sidebar--abierta');
-        sidebar.hidden = true;
+        const fondo = document.querySelector('#sidebar-fondo'); // esta linea es nueva
+        if (fondo) { // esta linea es nueva
+            fondo.classList.remove('sidebar-fondo--visible'); // esta linea es nueva
+        } // esta linea es nueva
+        const boton = document.querySelector('#abrir-sidebar'); // esta linea es nueva
+        if (boton) { // esta linea es nueva
+            boton.setAttribute('aria-expanded', 'false'); // esta linea es nueva
+        } // esta linea es nueva
+        // el atributo hidden solo lo usa el cajón creado por este fichero; el sidebar fijo de kubo-movil no se oculta así (esta linea es nueva)
+        if (sidebar.querySelector('.sidebar__panel')) { // esta linea es nueva
+            sidebar.hidden = true; // esta linea es nueva
+        } // esta linea es nueva
     }
 }
 

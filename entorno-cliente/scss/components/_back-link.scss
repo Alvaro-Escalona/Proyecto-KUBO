@@ -1,0 +1,36 @@
+@layer components {
+// Enlace de volver · flecha gruesa de 24 px arriba a la izquierda (mockups de acceso, x=19 y=35)
+// El SVG hace de máscara y se pinta con currentColor: on-background en claro y en oscuro
+.back-link {
+  position: absolute;
+  top: 2.1875rem; /* 35 px */
+  inset-inline-start: 1.1875rem; /* 19 px */
+  color: var(--color-on-background);
+}
+
+.back-link__enlace {
+  display: block;
+  color: var(--color-on-background); /* el elemento a pinta el enlace en secondary; aquí manda on-background */
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.back-link__icono {
+  display: block;
+  inline-size: 1.5rem; /* 24 px */
+  block-size: 1.5rem;
+  background-color: currentColor;
+  -webkit-mask-image: url("../img/volver.svg");
+  mask-image: url("../img/volver.svg");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+}

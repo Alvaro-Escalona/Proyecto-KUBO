@@ -85,13 +85,42 @@ function validarRepetirPassword(valor, password) {
     return null;
 }
 
+// convierte «aaaa-mm-dd» en una fecha real, o null si el día no existe.
+// Date normaliza los días imposibles (2001-02-30 -> 2001-03-02), así que se
+// comprueba que al volver a leer la fecha sigan coincidiendo año, mes y día.
+function fechaISOValida(valor) {
+    const texto = String(valor).trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(texto)) {
+        return null;
+    }
+
+    const [anio, mes, dia] = texto.split('-').map(Number);
+
+    // el año 1 existe en Date, pero no es una fecha de nacimiento creíble
+    if (anio < 1900) {
+        return null;
+    }
+
+    const fecha = new Date(anio, mes - 1, dia);
+    fecha.setHours(0, 0, 0, 0);
+    if (
+        fecha.getFullYear() !== anio ||
+        fecha.getMonth() !== mes - 1 ||
+        fecha.getDate() !== dia
+    ) {
+        return null;
+    }
+
+    return fecha;
+}
+
 // fecha de nacimiento y edad mínima
 function validarFechaNacimiento(valor, edadMinima) {
     if (String(valor).trim() === '') {
         return 'Escribe tu fecha de nacimiento.';
     }
-    const fecha = new Date(`${valor}T00:00:00`);
-    if (Number.isNaN(fecha.getTime())) {
+    const fecha = fechaISOValida(valor);
+    if (fecha === null) {
         return 'La fecha no es válida.';
     }
     const hoy = new Date();

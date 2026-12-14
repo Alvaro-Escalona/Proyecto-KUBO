@@ -56,6 +56,10 @@ async function motivoErrorUsuario(campo) {
     }
 
     if (campo.id === 'usuario') {
+        // al crear no se pide: se elige en la bienvenida (js/bienvenida.js)
+        if (!editando) {
+            return null;
+        }
         const error = validarUsuario(valor, campo.minLength, campo.maxLength);
         if (error) {
             return error;
@@ -119,13 +123,19 @@ async function validarFormularioUsuario() {
 
 // valores del formulario ya limpios y convertidos
 function datosFormularioUsuario() {
-    return {
+    const datos = {
         nombre: campoUsuario('nombre').value.trim(),
-        usuario: campoUsuario('usuario').value.trim(),
         email: campoUsuario('email').value.trim().toLowerCase(),
         nacimiento: campoUsuario('nacimiento').value,
         notificaciones: campoUsuario('notificaciones').checked
     };
+
+    // el nombre de usuario no se pide al crear; al editar sí se puede corregir
+    if (usuarioEnEdicion !== null) {
+        datos.usuario = campoUsuario('usuario').value.trim();
+    }
+
+    return datos;
 }
 
 // mensaje de estado debajo del formulario
@@ -135,41 +145,46 @@ function anunciarUsuario(mensaje) {
     aviso.hidden = false;
 }
 
-// una tarjeta de la lista de usuarios
+// una tarjeta de la lista de usuarios (misma tarjeta de registro que en kubo-movil)
 function crearTarjetaUsuario(usuario) {
-    const tarjeta = document.createElement('li');
-    tarjeta.className = 'tarjeta-dato';
+    const fila = document.createElement('li');
 
-    const cabecera = document.createElement('div');
-    cabecera.className = 'tarjeta-dato__cabecera';
+    const tarjeta = document.createElement('article');
+    tarjeta.className = 'card card--registro';
 
-    const titulo = document.createElement('p');
-    titulo.className = 'tarjeta-dato__titulo';
+    const textos = document.createElement('div');
+    textos.className = 'card__registro-textos';
+
+    const titulo = document.createElement('h3');
+    titulo.className = 'text text--heading-2';
     titulo.textContent = usuario.nombre;
-
-    const edad = document.createElement('p');
-    edad.className = 'tarjeta-dato__fecha';
-    edad.textContent = usuario.nacimiento ? `${calcularEdad(usuario.nacimiento)} años` : '';
-
-    cabecera.appendChild(titulo);
-    cabecera.appendChild(edad);
+    textos.appendChild(titulo);
 
     const texto = document.createElement('p');
-    texto.className = 'tarjeta-dato__texto';
-    texto.textContent = `@${usuario.usuario} · ${usuario.email}`;
+    texto.className = 'card__meta';
+    texto.textContent = usuario.usuario
+        ? `@${usuario.usuario} · ${usuario.email}`
+        : `${usuario.email} · Sin nombre de usuario`;
+    textos.appendChild(texto);
+
+    const edad = document.createElement('p');
+    edad.className = 'card__meta';
+    edad.textContent = usuario.nacimiento ? `${calcularEdad(usuario.nacimiento)} años` : '';
+    textos.appendChild(edad);
+    tarjeta.appendChild(textos);
 
     const acciones = document.createElement('div');
-    acciones.className = 'acciones';
+    acciones.className = 'dwec-acciones';
 
     const editar = document.createElement('button');
-    editar.className = 'boton boton--secundario boton--formulario';
+    editar.className = 'button button--filtro';
     editar.type = 'button';
     editar.textContent = 'Editar';
     editar.dataset.accion = 'editar';
     editar.dataset.id = usuario.id;
 
     const eliminar = document.createElement('button');
-    eliminar.className = 'boton boton--peligro boton--formulario';
+    eliminar.className = 'button button--filtro dwec-boton-peligro';
     eliminar.type = 'button';
     eliminar.textContent = 'Borrar';
     eliminar.dataset.accion = 'borrar';
@@ -177,12 +192,10 @@ function crearTarjetaUsuario(usuario) {
 
     acciones.appendChild(editar);
     acciones.appendChild(eliminar);
-
-    tarjeta.appendChild(cabecera);
-    tarjeta.appendChild(texto);
     tarjeta.appendChild(acciones);
 
-    return tarjeta;
+    fila.appendChild(tarjeta);
+    return fila;
 }
 
 // pintar la lista completa de usuarios (con estados: cargando / vacío / error)
@@ -219,9 +232,10 @@ function terminarEdicionUsuario() {
     document.querySelector('#modo-formulario').textContent = 'Nueva cuenta';
     document.querySelector('#estado-usuarios').hidden = true;
 
-    // al crear sí se pide contraseña
+    // al crear sí se pide contraseña y no se pide nombre de usuario
     document.querySelector('#campo-password').hidden = false;
     document.querySelector('#campo-repetir').hidden = false;
+    document.querySelector('#campo-usuario').hidden = true;
 
     CAMPOS_USUARIO.forEach(id => quitarErrorUsuario(campoUsuario(id)));
 }
@@ -237,7 +251,7 @@ async function editarUsuario(id) {
         usuarioEnEdicion = usuario.id;
 
         campoUsuario('nombre').value = usuario.nombre;
-        campoUsuario('usuario').value = usuario.usuario;
+        campoUsuario('usuario').value = usuario.usuario || '';
         campoUsuario('email').value = usuario.email;
         campoUsuario('nacimiento').value = usuario.nacimiento;
         campoUsuario('password').value = '';
@@ -250,9 +264,10 @@ async function editarUsuario(id) {
         document.querySelector('#modo-formulario').textContent = `Editando @${usuario.usuario}`;
         document.querySelector('#estado-usuarios').hidden = true;
 
-        // al editar no se pide contraseña
+        // al editar no se pide contraseña, pero sí se puede corregir el nombre de usuario
         document.querySelector('#campo-password').hidden = true;
         document.querySelector('#campo-repetir').hidden = true;
+        document.querySelector('#campo-usuario').hidden = false;
 
         CAMPOS_USUARIO.forEach(idCampo => quitarErrorUsuario(campoUsuario(idCampo)));
 
@@ -327,8 +342,19 @@ async function enviarFormularioUsuario(evento) {
         if (usuarioEnEdicion === null) {
             const nuevo = await crear(COLECCION_USUARIOS, datos);
             terminarEdicionUsuario();
+
+            // sin sesión, la cuenta queda abierta pero la app no se abre hasta
+            // terminar la bienvenida (nombre de usuario y datos del mes);
+            // la marca sirve para saludar como cuenta nueva hasta terminarla
+            if (!haySesion()) {
+                guardarSesion(nuevo);
+                sessionStorage.setItem(CLAVE_CUENTA_NUEVA, '1');
+                window.location.assign('bienvenida.html#/nombre');
+                return;
+            }
+
             await pintarUsuarios();
-            anunciarUsuario(`Cuenta creada: @${nuevo.usuario}.`);
+            anunciarUsuario(`Cuenta creada: ${nuevo.nombre}.`);
         } else {
             await actualizar(COLECCION_USUARIOS, usuarioEnEdicion, datos);
             terminarEdicionUsuario();

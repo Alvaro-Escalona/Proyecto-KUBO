@@ -1,0 +1,60 @@
+@layer components {
+// Teclado numérico · panel de teclas del registro de gasto (mockup Registro: 380 × 272, celdas 111 × 50)
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6); /* 24 px entre teclas */
+  margin-block-start: var(--space-5); /* 20 px bajo el campo de concepto */
+}
+
+// Tecla: superficie con borde, radio 16 y número centrado en 24 px negrita
+.keypad__key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 3.125rem; /* 50 px */
+  padding: var(--space-keypad-gap); /* 10 px */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg); /* 16 px */
+  background-color: var(--color-surface);
+  color: var(--color-on-background);
+  font-family: var(--font-family-interface);
+  font-size: var(--font-size-24); /* 24 px */
+  font-weight: var(--font-weight-bold);
+  line-height: 1.1667; /* 28 px */
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--color-secondary);
+    background-color: var(--color-surface-variant);
+  }
+
+  &:active {
+    background-color: var(--color-border);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+// Icono de borrar de la última tecla (28 × 28): el SVG hace de máscara y se pinta con currentColor
+// (negro en claro, blanco en oscuro, como el número de la tecla)
+.keypad__icon {
+  display: block;
+  flex-shrink: 0;
+  inline-size: 1.75rem; /* 28 px */
+  block-size: 1.75rem;
+  background-color: currentColor;
+  -webkit-mask-image: url("../img/borrar.svg");
+  mask-image: url("../img/borrar.svg");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+}

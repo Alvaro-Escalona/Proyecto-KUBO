@@ -114,17 +114,30 @@ function actualizarContadorMensaje() {
 function leerRecordatorio() {
     try {
         const texto = localStorage.getItem(CLAVE_RECORDATORIO);
-        return texto ? JSON.parse(texto) : null;
-    } catch (error) {
-        console.error('No se pudo leer el recordatorio.', error);
+        if (!texto) {
         return null;
     }
+
+    const ultimo = JSON.parse(texto);
+    const fechaMs = new Date(ultimo.fecha).getTime();
+    const hanPasado30Dias = Date.now() - fechaMs > 30 * 24 * 60 * 60 * 1000;
+
+    if (Number.isNaN(fechaMs) || hanPasado30Dias){
+        localStorage.removeItem(CLAVE_RECORDATORIO);
+        return null;
+    }
+
+    return ultimo;
+} catch (error) {
+    console.error('No se pudo leer el recordatorio.', error);
+    return null;
+}
 }
 
 // guardar el nombre y el correo del último envío
 function guardarRecordatorio(nombre, email, telefono) {
     try {
-        localStorage.setItem(CLAVE_RECORDATORIO, JSON.stringify({ nombre: nombre, email: email, telefono: telefono }));
+        localStorage.setItem(CLAVE_RECORDATORIO, JSON.stringify({ nombre: nombre, email: email, telefono: telefono, fecha: new Date().toISOString() }));
     } catch (error) {
         console.error('No se pudo guardar el recordatorio.', error);
     }
@@ -137,21 +150,27 @@ function recordarUltimoEnvio() {
         return;
     }
 
-    let rellenados = 'el nombre y el correo';
+    const rellenados = [];
     if (campoContacto('nombre').value === '' && ultimo.nombre) {
         campoContacto('nombre').value = ultimo.nombre;
+        rellenados.push('el nombre');
     }
     if (campoContacto('email').value === '' && ultimo.email) {
         campoContacto('email').value = ultimo.email;
+        rellenados.push('el correo');
     }
     if (campoContacto('telefono').value === '' && ultimo.telefono) {
         campoContacto('telefono').value = ultimo.telefono;
-        rellenados = 'el nombre, el correo y el teléfono';
+        rellenados.push('el teléfono');
+    }
+
+    if (rellenados.length === 0) {
+        return;
     }
 
 
     document.querySelector('#recordatorio-nombre').textContent = ultimo.nombre || 'de nuevo';
-    document.querySelector('#recordatorio-campos').textContent = rellenados;
+    document.querySelector('#recordatorio-campos').textContent = rellenados.length > 1 ? `${rellenados.slice(0, -1).join(', ')} y ${rellenados[rellenados.length -1]}` :rellenados[0];
     document.querySelector('#recordatorio').hidden = false;
 }
 
@@ -183,61 +202,62 @@ function formatearFechaMensaje(fechaISO) {
     return fecha.toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' });
 }
 
-// una tarjeta de la lista de mensajes
+// una tarjeta de la lista de mensajes (misma tarjeta de registro que en kubo-movil)
 function crearTarjetaMensaje(mensaje) {
-    const tarjeta = document.createElement('li');
-    tarjeta.className = 'tarjeta-dato';
+    const fila = document.createElement('li');
 
-    const cabecera = document.createElement('div');
-    cabecera.className = 'tarjeta-dato__cabecera';
+    const tarjeta = document.createElement('article');
+    tarjeta.className = 'card card--registro';
 
-    const titulo = document.createElement('p');
-    titulo.className = 'tarjeta-dato__titulo';
+    const textos = document.createElement('div');
+    textos.className = 'card__registro-textos';
+
+    const titulo = document.createElement('h3');
+    titulo.className = 'text text--heading-2';
     titulo.textContent = mensaje.motivo;
-
-    const fecha = document.createElement('p');
-    fecha.className = 'tarjeta-dato__fecha';
-    fecha.textContent = formatearFechaMensaje(mensaje.fecha);
-
-    cabecera.appendChild(titulo);
-    cabecera.appendChild(fecha);
+    textos.appendChild(titulo);
 
     const contacto = document.createElement('p');
-    contacto.className = 'tarjeta-dato__texto';
+    contacto.className = 'card__meta';
     contacto.textContent = `${mensaje.nombre} · ${mensaje.email}`;
-
-    tarjeta.appendChild(cabecera);
-    tarjeta.appendChild(contacto);
+    textos.appendChild(contacto);
 
     if (mensaje.telefono) {
         const telefono = document.createElement('p');
-        telefono.className = 'tarjeta-dato__texto';
+        telefono.className = 'card__meta';
         telefono.textContent = mensaje.llamada
             ? `Teléfono: ${mensaje.telefono} (prefiere que le llamemos)`
             : `Teléfono: ${mensaje.telefono}`;
-        tarjeta.appendChild(telefono);
+        textos.appendChild(telefono);
     }
 
     const texto = document.createElement('p');
-    texto.className = 'tarjeta-dato__texto';
+    texto.className = 'dwec-texto-mensaje';
     texto.textContent = mensaje.mensaje;
+    textos.appendChild(texto);
+
+    const fecha = document.createElement('p');
+    fecha.className = 'card__meta';
+    fecha.textContent = formatearFechaMensaje(mensaje.fecha);
+    textos.appendChild(fecha);
+
+    tarjeta.appendChild(textos);
 
     const acciones = document.createElement('div');
-    acciones.className = 'acciones';
+    acciones.className = 'dwec-acciones';
 
     const eliminar = document.createElement('button');
-    eliminar.className = 'boton boton--peligro boton--formulario';
+    eliminar.className = 'button button--filtro dwec-boton-peligro';
     eliminar.type = 'button';
     eliminar.textContent = 'Borrar';
     eliminar.dataset.accion = 'borrar';
     eliminar.dataset.id = mensaje.id;
 
     acciones.appendChild(eliminar);
-
-    tarjeta.appendChild(texto);
     tarjeta.appendChild(acciones);
 
-    return tarjeta;
+    fila.appendChild(tarjeta);
+    return fila;
 }
 
 // pintar la lista de mensajes (con estados: cargando / vacío / error)
@@ -369,6 +389,11 @@ function iniciarContacto() {
         } else {
             quitarErrorContacto(telefono);
         }
+    });
+
+    // al elegir un motivo, se nota en el momento, sin salir del campo
+    campoContacto('motivo').addEventListener('change', () => {
+        console.log('Motivo elegido:', campoContacto('motivo').value);
     });
 
     document.querySelector('#form-contacto').addEventListener('submit', enviarFormularioContacto);

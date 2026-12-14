@@ -9,14 +9,26 @@ async function cargarDatos() {
     return { kubos, registros, resumen: resumenes[0], kubosConFecha };
 }
 
+// envolver una tarjeta en su <li> (las listas de kubo-movil son <ul>)
+function envolverLi(nodo) {
+    const li = document.createElement('li');
+    li.appendChild(nodo);
+    return li;
+}
+
+// un aviso dentro de una lista: <li> con su párrafo
+function avisoLi(texto) {
+    const aviso = document.createElement('p');
+    aviso.className = 'aviso';
+    aviso.textContent = texto;
+    return envolverLi(aviso);
+}
+
 // pintar la portada
 async function pintarPortada() {
     const caja = document.querySelector('#kubos-portada');
     limpiarHTML(caja);
-    const cargando = document.createElement('p');
-    cargando.className = 'aviso';
-    cargando.textContent = 'Cargando…';
-    caja.appendChild(cargando);
+    caja.appendChild(avisoLi('Cargando…'));
 
     try {
         const { kubos, registros, resumen } = await cargarDatos();
@@ -25,13 +37,17 @@ async function pintarPortada() {
         document.querySelector('#resumen-cantidad').textContent = formatearEuros(resumen.disponibleSemana);
         document.querySelector('#resumen-detalle').textContent = `del ${resumen.semana.desde} al ${resumen.semana.hasta}`;
 
-        // la píldora verde: si llevas buen ritmo o no
+        // la píldora de ritmo (success si vas bien, error si no)
         const ritmo = document.querySelector('#resumen-ritmo');
+        const ritmoTexto = ritmo.querySelector('.mensaje-ritmo__texto');
         if (resumen.buenRitmo) {
-            ritmo.textContent = 'Buen ritmo semanal';
+            ritmoTexto.textContent = 'Buen ritmo semanal';
+            ritmo.classList.remove('mensaje-ritmo--error');
+            ritmo.classList.add('mensaje-ritmo--success');
         } else {
-            ritmo.textContent = 'Mal ritmo semanal';
-            ritmo.classList.add('resumen__ritmo--malo');
+            ritmoTexto.textContent = 'Mal ritmo semanal';
+            ritmo.classList.remove('mensaje-ritmo--success');
+            ritmo.classList.add('mensaje-ritmo--error');
         }
 
         const porcentaje = Math.round((resumen.ahorroMesActual / resumen.objetivoAhorro) * 100);
@@ -41,22 +57,16 @@ async function pintarPortada() {
         document.querySelector('#ahorro-mes-meta').textContent = `de ${formatearEuros(resumen.objetivoAhorro)} · ${porcentaje}%`;
 
         if (kubos.length === 0) {
-            const vacio = document.createElement('p');
-            vacio.className = 'aviso';
-            vacio.textContent = 'Todavía no hay kubos.';
-            caja.appendChild(vacio);
+            caja.appendChild(avisoLi('Todavía no hay kubos.'));
             return;
         }
 
         kubos.forEach(kubo => {
-            caja.appendChild(crearTarjetaKubo(kubo, registros, true, true, resumen));
+            caja.appendChild(envolverLi(crearTarjetaKubo(kubo, registros, true, true, resumen)));
         });
     } catch (error) {
         limpiarHTML(caja);
-        const aviso = document.createElement('p');
-        aviso.className = 'aviso';
-        aviso.textContent = `No se pudo cargar la portada: ${error.message}`;
-        caja.appendChild(aviso);
+        caja.appendChild(avisoLi(`No se pudo cargar la portada: ${error.message}`));
     }
 }
 
@@ -64,10 +74,7 @@ async function pintarPortada() {
 async function pintarKubos() {
     const lista = document.querySelector('#lista-kubos');
     limpiarHTML(lista);
-    const cargando = document.createElement('p');
-    cargando.className = 'aviso';
-    cargando.textContent = 'Cargando…';
-    lista.appendChild(cargando);
+    lista.appendChild(avisoLi('Cargando…'));
 
     try {
         const { kubos, registros, resumen, kubosConFecha } = await cargarDatos();
@@ -79,10 +86,10 @@ async function pintarKubos() {
             nombresKubos[kubo.id] = kubo.nombre;
 
             const etiqueta = document.createElement('label');
-            etiqueta.className = 'eleccion';
+            etiqueta.className = 'chip-categoria';
 
             const casilla = document.createElement('input');
-            casilla.className = 'eleccion__control';
+            casilla.className = 'u-visually-hidden';
             casilla.type = 'checkbox';
             casilla.value = kubo.id;
 
@@ -112,34 +119,27 @@ async function pintarKubos() {
 
         limpiarHTML(lista);
         if (kubos.length === 0) {
-            const vacio = document.createElement('p');
-            vacio.className = 'aviso';
-            vacio.textContent = 'Todavía no hay kubos.';
-            lista.appendChild(vacio);
+            lista.appendChild(avisoLi('Todavía no hay kubos.'));
         } else {
             kubos.forEach(kubo => {
-                lista.appendChild(crearTarjetaKubo(kubo, registros, true, false, resumen));
+                lista.appendChild(envolverLi(crearTarjetaKubo(kubo, registros, true, false, resumen)));
             });
         }
 
         const listaFecha = document.querySelector('#lista-fecha');
         limpiarHTML(listaFecha);
         kubosConFecha.forEach(kuboFecha => {
-            listaFecha.appendChild(crearTarjetaFecha(kuboFecha));
+            listaFecha.appendChild(envolverLi(crearTarjetaFecha(kuboFecha)));
         });
     } catch (error) {
         limpiarHTML(lista);
-        const aviso = document.createElement('p');
-        aviso.className = 'aviso';
-        aviso.textContent = `No se pudieron cargar los kubos: ${error.message}`;
-        lista.appendChild(aviso);
+        lista.appendChild(avisoLi(`No se pudieron cargar los kubos: ${error.message}`));
     }
 }
 
-// pintar el detalle de un kubo
-async function pintarDetalle() {
-    const parametros = new URLSearchParams(window.location.search);
-    const id = parametros.get('id');
+// pintar el detalle de un kubo (el id llega de la SPA; en kubo.html, del ?id=)
+async function pintarDetalle(id) {
+    const kuboId = id || new URLSearchParams(window.location.search).get('id');
 
     const contenedor = document.querySelector('#detalle-kubo');
     limpiarHTML(contenedor);
@@ -150,12 +150,17 @@ async function pintarDetalle() {
 
     try {
         const { registros, resumen } = await cargarDatos();
-        const kubo = await obtenerPorId('kubos', id);
+        const kubo = await obtenerPorId('kubos', kuboId);
 
         limpiarHTML(contenedor);
 
         const dato = document.querySelector('#cabecera-dato');
         dato.textContent = kubo.nombre;
+
+        const tituloDetalle = document.querySelector('#detalle-titulo'); // esta linea es nueva
+        if (tituloDetalle) { // esta linea es nueva
+            tituloDetalle.textContent = kubo.nombre; // esta linea es nueva
+        } // esta linea es nueva
 
         contenedor.appendChild(crearTarjetaKubo(kubo, registros, false, false, resumen));
 
@@ -182,12 +187,15 @@ async function pintarDetalle() {
         }
 
         semanas.forEach(semana => {
-            // cabecera de la semana con su total
-            const grupo = document.createElement('div');
-            grupo.className = 'grupo__cabecera';
+            // sección de la semana con su cabecera y su total (como en kubo-movil)
+            const grupo = document.createElement('section');
+            grupo.className = 'section semana';
 
-            const titulo = document.createElement('p');
-            titulo.className = 'grupo__titulo';
+            const cabecera = document.createElement('div');
+            cabecera.className = 'section__header';
+
+            const titulo = document.createElement('h2');
+            titulo.className = 'text text--semana';
             titulo.textContent = `Semana ${semana} · ${rangoSemana(semana)}`;
 
             let total = 0;
@@ -196,20 +204,22 @@ async function pintarDetalle() {
             });
 
             const importe = document.createElement('p');
-            importe.className = 'grupo__total';
+            importe.className = 'semana-total';
             importe.textContent = formatearEuros(total);
 
-            grupo.appendChild(titulo);
-            grupo.appendChild(importe);
-            contenedor.appendChild(grupo);
+            cabecera.appendChild(titulo);
+            cabecera.appendChild(importe);
+            grupo.appendChild(cabecera);
 
             // gastos de esa semana
             const lista = document.createElement('ul');
-            lista.className = 'registros';
+            lista.className = 'o-stack registros-lista';
+            lista.setAttribute('role', 'list');
             porSemana[semana].forEach(registro => {
                 lista.appendChild(crearRegistro(registro));
             });
-            contenedor.appendChild(lista);
+            grupo.appendChild(lista);
+            contenedor.appendChild(grupo);
         });
     } catch (error) {
         limpiarHTML(contenedor);
@@ -276,46 +286,33 @@ function parametrosActuales() {
     return parametros;
 }
 
-// crear la fila de un gasto: a la izquierda el concepto y su kubo,
-// a la derecha el importe y, debajo, la fecha (así la tarjeta es más baja)
+// crear la fila de un gasto filtrado: misma tarjeta de registro que en kubo-movil
 function crearFilaGasto(gasto) {
     const fila = document.createElement('li');
-    fila.className = 'tarjeta-dato';
 
-    const cabecera = document.createElement('div');
-    cabecera.className = 'tarjeta-dato__cabecera';
+    const tarjeta = document.createElement('article');
+    tarjeta.className = 'card card--registro';
 
-    const principal = document.createElement('div');
-    principal.className = 'tarjeta-dato__principal';
+    const textos = document.createElement('div');
+    textos.className = 'card__registro-textos';
 
-    const concepto = document.createElement('p');
-    concepto.className = 'tarjeta-dato__titulo';
+    const concepto = document.createElement('h3');
+    concepto.className = 'text text--heading-2';
     concepto.textContent = gasto.concepto;
+    textos.appendChild(concepto);
 
-    const kubo = document.createElement('p');
-    kubo.className = 'tarjeta-dato__texto';
-    kubo.textContent = `Kubo: ${nombresKubos[gasto.kuboId] || gasto.kuboId}`;
-
-    principal.appendChild(concepto);
-    principal.appendChild(kubo);
-
-    const lado = document.createElement('div');
-    lado.className = 'tarjeta-dato__lado';
+    const meta = document.createElement('p');
+    meta.className = 'card__meta';
+    meta.textContent = `${nombresKubos[gasto.kuboId] || gasto.kuboId} · ${formatearFecha(gasto.fecha)}`;
+    textos.appendChild(meta);
 
     const importe = document.createElement('p');
-    importe.className = 'tarjeta-dato__cantidad';
+    importe.className = 'card__registro-importe';
     importe.textContent = `-${formatearEuros(gasto.importe)}`;
 
-    const fecha = document.createElement('p');
-    fecha.className = 'tarjeta-dato__fecha';
-    fecha.textContent = formatearFecha(gasto.fecha);
-
-    lado.appendChild(importe);
-    lado.appendChild(fecha);
-
-    cabecera.appendChild(principal);
-    cabecera.appendChild(lado);
-    fila.appendChild(cabecera);
+    tarjeta.appendChild(textos);
+    tarjeta.appendChild(importe);
+    fila.appendChild(tarjeta);
 
     return fila;
 }
@@ -362,7 +359,8 @@ async function pintarGastos() {
 // alternar entre la vista de kubos y la de gastos filtrados
 function alternarVista() {
     const filtrando = hayFiltroActivo();
-    document.querySelector('#vista-kubos').hidden = filtrando;
+    document.querySelector('#tus-kubos').hidden = filtrando;
+    document.querySelector('#kubos-con-fecha').hidden = filtrando;
     document.querySelector('#vista-gastos').hidden = !filtrando;
 
     if (filtrando) {
@@ -370,7 +368,15 @@ function alternarVista() {
     }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+// enganchar los controles del buscador de Kubos (una sola vez)
+let filtrosIniciados = false;
+
+function iniciarFiltrosKubos() {
+    if (filtrosIniciados) {
+        return;
+    }
+    filtrosIniciados = true;
+
     // botón que abre y cierra el desplegable de filtros
     const botonFiltro = document.querySelector('#abrir-filtro');
     if (botonFiltro) {
@@ -390,6 +396,15 @@ document.addEventListener('DOMContentLoaded', () => {
             control.addEventListener('change', alternarVista);
         }
     });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    // en la SPA, la vista la elige js/router.js
+    if (document.body.classList.contains('spa')) {
+        return;
+    }
+
+    iniciarFiltrosKubos();
 
     if (document.querySelector('#kubos-portada')) {
         pintarPortada();

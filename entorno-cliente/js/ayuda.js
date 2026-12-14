@@ -88,7 +88,7 @@ function cerrarAyuda() {
         focoPrevioAyuda.focus();
         return;
     }
-    const avatar = document.querySelector('.perfil');
+    const avatar = document.querySelector('#abrir-sidebar, .perfil'); // esta linea es nueva
     if (avatar) {
         avatar.focus();
     }

@@ -1,0 +1,139 @@
+@layer components {
+// Sidebar · menú lateral móvil que se abre desde el avatar (mockup Side bar: 279 × 917 navy)
+// Sin «Modo Pro»: Usuario, Ajustes, interruptor de modo y Cerrar sesión abajo
+
+// Fondo oscurecido tras el panel
+.sidebar-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 24;
+  background-color: color-mix(in srgb, var(--color-navy-900) 60%, transparent);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s;
+}
+
+.sidebar-fondo--visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.sidebar {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  inline-size: 17.4375rem; /* 279 px */
+  padding: 0.5rem 1.3125rem 2.4375rem; /* 8 px / 21 px / 39 px */
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  transform: translateX(-105%);
+  visibility: hidden;
+  transition: transform 0.2s ease, visibility 0.2s;
+}
+
+.sidebar--abierta {
+  transform: none;
+  visibility: visible;
+}
+
+.sidebar__avatar {
+  display: block;
+  inline-size: 2.0625rem; /* 33 px */
+  block-size: 2.0625rem;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+}
+
+.sidebar__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 1.0625rem; /* 17 px entre filas */
+  margin-block-start: 1.125rem; /* 18 px bajo el avatar */
+  padding: 0;
+  list-style: none;
+}
+
+.sidebar__enlace {
+  display: block;
+  color: var(--color-on-primary);
+  font-size: var(--font-size-number); /* 32 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-number); /* 40 px */
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-on-primary);
+    outline-offset: 2px;
+  }
+}
+
+.sidebar__modo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2); /* 8 px */
+  padding-block: var(--space-keypad-gap); /* 10 px */
+  font-size: 1.75rem; /* 28 px: a 32 px el texto saltaba de línea junto al interruptor */
+  font-weight: var(--font-weight-bold);
+  line-height: 2.25rem; /* 36 px */
+}
+
+// Interruptor de modo: pista blanca de 44 × 24 con bola dorada a la izquierda (claro) o a la derecha (oscuro)
+.interruptor {
+  position: relative;
+  flex-shrink: 0;
+  inline-size: 2.75rem; /* 44 px */
+  block-size: 1.5rem; /* 24 px */
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-on-primary);
+    outline-offset: 2px;
+  }
+}
+
+.interruptor__bola {
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-start: 2px;
+  inline-size: 1.125rem; /* 18 px */
+  block-size: 1.125rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-secondary);
+  transition: transform 0.2s ease;
+}
+
+.interruptor[aria-checked="true"] .interruptor__bola {
+  transform: translateX(1.25rem); /* 20 px */
+}
+
+.sidebar__cerrar {
+  margin-block-start: auto;
+  color: var(--color-on-primary);
+  font-size: var(--font-size-number); /* 32 px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-number); /* 40 px */
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-on-primary);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .sidebar-fondo,
+  .interruptor__bola {
+    transition: none;
+  }
+}
+
+}
