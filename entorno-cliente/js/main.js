@@ -167,12 +167,8 @@ async function pintarPortada() {
 
                 const nombre = document.createElement('p');
                 nombre.className = 'registro-rapido__nombre';
-                const icono = document.createElement('img');
-                icono.className = 'registro-rapido__icono';
-                icono.src = `img/categoria-${kubo.icono || kubo.id}.svg`;
-                icono.alt = '';
-                icono.width = 32;
-                icono.height = 32;
+                const icono = crearIconoKubo(kubo); // esta linea es nueva: antes el emoji de db.json como fichero (404)
+                icono.className = icono.tagName === 'IMG' ? 'registro-rapido__icono' : 'registro-rapido__icono card__icon--emoji'; // esta linea es nueva
                 nombre.appendChild(icono);
                 nombre.appendChild(document.createTextNode(kubo.nombre));
                 tarjeta.appendChild(nombre);
@@ -391,7 +387,7 @@ async function pintarDetalle(id) {
         const iconoTitulo = document.querySelector('#detalle-titulo-icono'); // esta linea es nueva
         if (iconoTitulo) { // esta linea es nueva
             const iconoNuevo = crearIconoKubo(kubo); // esta linea es nueva
-            iconoNuevo.className += ' detalle-titulo__icono'; // esta linea es nueva
+            iconoNuevo.className = iconoNuevo.tagName === 'IMG' ? 'detalle-titulo__icono' : 'detalle-titulo__icono card__icon--emoji'; // esta linea es nueva
             iconoNuevo.id = 'detalle-titulo-icono'; // esta linea es nueva
             if (iconoNuevo.tagName === 'IMG') { // esta linea es nueva
                 iconoNuevo.width = 36; // esta linea es nueva

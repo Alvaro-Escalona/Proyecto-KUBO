@@ -189,6 +189,12 @@ button.sidebar__enlace {
   block-size: auto; // esta linea es nueva
 }
 
+// La tarjeta grande tampoco se estira: queda a su alto natural (esta linea es nueva)
+// El hueco que sobra en la columna se queda vacío, sin inflar ninguna tarjeta (esta linea es nueva)
+.pagina--principal .principal-columna .card--saldo {
+  flex: none; // esta linea es nueva
+}
+
 // Formularios de DWEC (Registrarse / Contacto): etiqueta visible, campo píldora de kubo-movil y ayudas
 .dwec-campo {
   margin-block-start: var(--space-4);

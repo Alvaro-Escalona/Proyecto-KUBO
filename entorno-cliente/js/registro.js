@@ -1,4 +1,5 @@
 /* exported iniciarRegistro */
+/* global crearIconoKubo */
 
 // fecha de hoy en formato ISO (aaaa-mm-dd)
 function fechaHoyISO() {
@@ -59,18 +60,11 @@ async function pintarSelectorKubos() {
             const grupo = document.createElement('span');
             grupo.className = 'selector-kubo__grupo';
 
-            const icono = document.createElement('img');
-            icono.className = 'card__icon';
-            icono.src = `img/categoria-${kubo.icono || 'plus'}.svg`;
-            icono.alt = '';
-            icono.width = 32;
-            icono.height = 32;
-
             const nombre = document.createElement('span');
             nombre.className = 'selector-kubo__nombre';
             nombre.textContent = kubo.nombre;
 
-            grupo.appendChild(icono);
+            grupo.appendChild(crearIconoKubo(kubo));
             grupo.appendChild(nombre);
 
             const libres = document.createElement('span');
