@@ -4,3 +4,7 @@ Diseño Kubo/
 # Dependencias de npm (eslint)
 entorno-cliente/node_modules/
 kubo-movil/node_modules/
+
+# Claves locales de Langfuse (DWEC): nunca al repo
+entorno-cliente/.env
+entorno-cliente/.env.local

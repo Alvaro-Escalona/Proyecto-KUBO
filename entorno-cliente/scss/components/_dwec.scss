@@ -195,6 +195,24 @@ button.sidebar__enlace {
   flex: none; // esta linea es nueva
 }
 
+// La rejilla tampoco se estira a la ventana: Últimos movimientos va justo debajo (esta linea es nueva)
+.o-stack--principal.pagina--principal {
+  min-block-size: auto; // esta linea es nueva
+}
+
+.pagina--principal .principal-rejilla {
+  flex: none; // esta linea es nueva
+}
+
+// Ni la columna derecha: Registro rápido, Colchón/Ahorro y Revisión quedan a su alto natural (esta linea es nueva)
+.pagina--principal .principal-lateral .section {
+  flex: none; // esta linea es nueva
+}
+
+.pagina--principal .principal-lateral .o-cluster {
+  flex: none; // esta linea es nueva
+}
+
 // Formularios de DWEC (Registrarse / Contacto): etiqueta visible, campo píldora de kubo-movil y ayudas
 .dwec-campo {
   margin-block-start: var(--space-4);
