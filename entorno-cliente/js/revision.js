@@ -1,10 +1,14 @@
 /* exported iniciarRevision */
 
 function iniciarRevision() {
+    if (window.revisionIniciada) {
+        return;
+    }
     if (typeof haySesion === 'function' && !haySesion()) {
         window.location.replace('acceso.html');
         return;
     }
+    window.revisionIniciada = true;
 
     const cifraPrevisto = document.querySelector('#cifra-previsto');
     const cifraReal = document.querySelector('#cifra-real');

@@ -98,10 +98,14 @@ async function pintarSelectorKubos() {
 
 // arranque de la página de registro
 function iniciarRegistro() {
+    if (window.registroIniciado) {
+        return;
+    }
     if (typeof haySesion === 'function' && !haySesion()) {
         window.location.replace('acceso.html');
         return;
     }
+    window.registroIniciado = true;
 
     const formulario = document.querySelector('.formulario-registro');
     const importeCifra = document.querySelector('.importe__cifra');

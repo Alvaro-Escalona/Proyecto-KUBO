@@ -104,6 +104,8 @@
       </div>
       <ul class="o-grid o-grid--filas o-grid--principal-web" role="list" tabindex="0" aria-label="Tus kubos (desliza para verlos todos)" id="kubos-portada">
         <!-- El listado se genera en js/main.js desde la API -->
+  <script src="js/registro.js"></script>
+  <script src="js/revision.js"></script>
       </ul>
     </section>
     <section class="section kubos-fecha-principal u-desktop-only" aria-labelledby="kubos-fecha-title" hidden>
@@ -196,7 +198,7 @@
           </div>
         </section>
     <article class="card card--factura u-desktop-only">
-      <p class="card__factura-titulo" id="factura-titulo">REVISI�N � DICIEMBRE</p>
+      <p class="card__factura-titulo" id="factura-titulo">REVISIÓN · DICIEMBRE</p>
       <div class="card__factura-fila">
         <p class="card__factura-cifra">78 €</p>
         <p class="card__factura-previsto">(previsto 55 €)</p>
@@ -307,6 +309,212 @@
     <a class="volver" href="#/kubos">&lt; Volver</a>
     <div id="detalle-kubo"><p class="text text--principal">Cargando los gastos…</p></div>
     </section>
+<section class="vista" id="vista-registro" data-vista hidden>
+  <main id="main" class="o-container o-stack o-stack--kubos pagina--registro">
+        <div class="pagina-cabecera u-desktop-only">
+      <div>
+        <h1 class="pagina-titulo">Registrar un gasto</h1>
+        <p class="pagina-subtitulo">Elige el Kubo y guarda el importe con un concepto si quieres.</p>
+      </div>
+    </div>
+    <form class="formulario-registro" action="revision.html" method="get">
+      <div class="registro-panel registro-panel--kubos">
+      <p class="text text--pregunta selector-titulo">¿En que Kubo va?</p>
+      <fieldset class="selector-kubos">
+        <legend class="u-visually-hidden">Kubo</legend>
+        <label class="selector-kubo"><input class="selector-kubo__control u-visually-hidden" type="radio" name="kubo" value="comida" checked><span class="selector-kubo__grupo"><img class="card__icon" src="img/categoria-comida.svg" alt="" width="32" height="32"><span class="selector-kubo__nombre">Comida</span></span><span class="selector-kubo__libres">75 € libres</span></label>
+        <label class="selector-kubo"><input class="selector-kubo__control u-visually-hidden" type="radio" name="kubo" value="ocio"><span class="selector-kubo__grupo"><img class="card__icon" src="img/categoria-cine.svg" alt="" width="32" height="32"><span class="selector-kubo__nombre">Ocio</span></span><span class="selector-kubo__libres">150 € libres</span></label>
+        <label class="selector-kubo"><input class="selector-kubo__control u-visually-hidden" type="radio" name="kubo" value="transporte"><span class="selector-kubo__grupo"><img class="card__icon" src="img/categoria-transporte.svg" alt="" width="32" height="32"><span class="selector-kubo__nombre">Transporte</span></span><span class="selector-kubo__libres">55 € libres</span></label>
+      </fieldset>
+      </div>
+      <div class="registro-panel registro-panel--importe">
+      <div class="importe" aria-live="polite">
+        <p class="importe__cifra">25,<span class="importe__resto">95 €</span></p>
+        <p class="importe__concepto">Kubo seleccionado · concepto</p>
+      </div>
+      <div class="campo"><label class="u-visually-hidden" for="concepto">Concepto (opcional)</label><input class="campo__entrada" id="concepto" name="concepto" type="text" placeholder="Concepto (opcional)"><span class="campo__icono" aria-hidden="true"></span></div>
+      <div class="keypad" role="group" aria-label="Teclado numérico">
+        <button class="keypad__key" type="button">1</button>
+        <button class="keypad__key" type="button">2</button>
+        <button class="keypad__key" type="button">3</button>
+        <button class="keypad__key" type="button">4</button>
+        <button class="keypad__key" type="button">5</button>
+        <button class="keypad__key" type="button">6</button>
+        <button class="keypad__key" type="button">7</button>
+        <button class="keypad__key" type="button">8</button>
+        <button class="keypad__key" type="button">9</button>
+        <button class="keypad__key" type="button">,</button>
+        <button class="keypad__key" type="button">0</button>
+        <button class="keypad__key" type="button" data-tecla="borrar" aria-label="Borrar último número"><svg class="keypad__icon-svg" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path fill="currentColor" d="M24.7926 5.8324C24.7922 5.75515 24.7615 5.68115 24.707 5.6264C24.6525 5.57164 24.5786 5.54053 24.5014 5.5398H9.7734L3.4258 13.9986L9.7706 22.4574H24.5C24.5772 22.4567 24.6511 22.4256 24.7056 22.3708C24.7601 22.3161 24.7908 22.242 24.7912 22.1648L24.7926 5.8324ZM26.5426 22.1648C26.5422 22.7062 26.3271 23.2253 25.9444 23.6082C25.5617 23.9912 25.0428 24.2067 24.5014 24.2074H9.3352C9.19946 24.2069 9.06567 24.175 8.94425 24.1143C8.82284 24.0536 8.71708 23.9657 8.6352 23.8574L1.6352 14.5236C1.52161 14.3721 1.4602 14.1879 1.4602 13.9986C1.4602 13.8093 1.52161 13.6251 1.6352 13.4736L8.6352 4.1398L8.701 4.0614C8.78304 3.97583 8.88148 3.90768 8.99044 3.86102C9.09941 3.81435 9.21666 3.79013 9.3352 3.7898H24.5014C25.0428 3.79054 25.5617 4.00603 25.9444 4.38897C26.3271 4.77191 26.5422 5.29102 26.5426 5.8324V22.1648Z"/><path fill="currentColor" d="M12.2164 9.8812C12.3807 9.7174 12.6032 9.62542 12.8352 9.62542C13.0672 9.62542 13.2897 9.7174 13.454 9.8812L20.454 16.8812C20.607 17.0476 20.6898 17.2666 20.6851 17.4925C20.6804 17.7185 20.5887 17.9339 20.4289 18.0938C20.2692 18.2537 20.0539 18.3457 19.828 18.3506C19.602 18.3555 19.3829 18.273 19.2164 18.1202L12.2164 11.1202C12.0522 10.9559 11.9599 10.733 11.9599 10.5007C11.9599 10.2684 12.0522 10.0455 12.2164 9.8812Z"/><path fill="currentColor" d="M19.2164 9.8812C19.3829 9.72842 19.602 9.64587 19.828 9.65079C20.0539 9.65572 20.2692 9.74773 20.4289 9.90763C20.5887 10.0675 20.6804 10.2829 20.6851 10.5089C20.6898 10.7348 20.607 10.9538 20.454 11.1202L13.454 18.1202C13.2875 18.273 13.0684 18.3555 12.8424 18.3506C12.6165 18.3457 12.4012 18.2537 12.2415 18.0938C12.0817 17.9339 11.99 17.7185 11.9853 17.4925C11.9806 17.2666 12.0634 17.0476 12.2164 16.8812L19.2164 9.8812Z"/></svg></button>
+      </div>
+      <button class="button button--registro formulario__guardar" type="submit"><img class="button__icon" src="img/icon-plus.svg" alt="" width="36" height="36">Guardar en Kubo</button>
+          </div>
+    </form>
+</section>
+<section class="vista" id="vista-revision" data-vista hidden>
+        <div class="pagina-cabecera u-desktop-only">
+      <div>
+        <h1 class="pagina-titulo">Un gasto ha variado</h1>
+        <p class="pagina-subtitulo">Revisa el ajuste de este mes y elige de dónde sale la diferencia.</p>
+      </div>
+    </div>
+    <article class="card card--informe u-movil-only" aria-labelledby="informe-title">
+      <div>
+        <p id="informe-title" class="card__informe-titulo">GASTO QUE HAYA VARIADO · MES</p>
+        <p class="card__informe-cifra" id="informe-cifra">80 € <span class="card__informe-previsto" id="informe-previsto">(previsto 60 €)</span></p>
+      </div>
+      <p class="mensaje-ritmo mensaje-ritmo--error"><span class="mensaje-ritmo__texto">20 € más de lo esperado</span></p>
+    </article>
+    <div class="revision-cifras u-desktop-only">
+      <article class="card card--revision-cifra"><p class="card--revision-cifra__titulo">PREVISTO</p><p class="card--revision-cifra__valor" id="cifra-previsto">55 €</p></article>
+      <article class="card card--revision-cifra"><p class="card--revision-cifra__titulo">REAL</p><p class="card--revision-cifra__valor" id="cifra-real">78 €</p></article>
+      <article class="card card--revision-cifra card--revision-cifra--diferencia"><p class="card--revision-cifra__titulo">DIFERENCIA</p><p class="card--revision-cifra__valor" id="cifra-diferencia">+23 €</p></article>
+    </div>
+    <section class="section" aria-labelledby="restar-title">
+      <h2 id="restar-title" class="text text--heading-2">¿De donde restamos esos 20 €?</h2>
+      <ul class="o-grid o-grid--filas opciones-lista o-grid--opciones-web" role="list">
+        <li><button class="card card--opcion card--recomendado" type="button">
+          <span class="card__opcion-fila">
+            <span class="card__opcion-textos">
+              <span class="card__opcion-titulo" id="opcion-colchon-titulo">Colchón de imprevistos</span>
+              <span class="card__opcion-desc" id="opcion-colchon-desc">Quedan 40 € de colchón y tu semana no cambia</span>
+            </span>
+            <span class="card__opcion-etiqueta">RECOMENDADO</span>
+          </span>
+        </button></li>
+        <li><button class="card card--opcion" type="button">
+          <span class="card__opcion-fila">
+            <span class="card__opcion-textos">
+              <span class="card__opcion-titulo" id="opcion-flexibles-titulo">Gastos flexibles</span>
+              <span class="card__opcion-desc" id="opcion-flexibles-desc">Bajaría tu semana a 105 €</span>
+            </span>
+          </span>
+        </button></li>
+        <li><button class="card card--opcion" type="button" aria-expanded="false" aria-controls="panel-kubos">
+          <span class="card__opcion-fila">
+            <span class="card__opcion-textos">
+              <span class="card__opcion-titulo" id="opcion-kubo-titulo">Recortar de algún Kubo</span>
+              <span class="card__opcion-desc" id="opcion-kubo-desc">Ocio pasaría de 200 € a 180 € este mes</span>
+            </span>
+          </span>
+        </button></li>
+        <li class="revision-opcion-ahorro"><button class="card card--opcion" type="button">
+          <span class="card__opcion-fila">
+            <span class="card__opcion-textos">
+              <span class="card__opcion-titulo" id="opcion-ahorro-titulo">Recortar de ahorro</span>
+              <span class="card__opcion-desc" id="opcion-ahorro-desc">Ahorro pasaría de 200 a 180 € este mes</span>
+            </span>
+          </span>
+        </button></li>
+      </ul>
+      <div class="revision-kubos" id="panel-kubos" hidden>
+        <p class="text text--body revision-kubos__titulo" id="revision-kubos-titulo">Elige de qué Kubo restar los 20 €:</p>
+        <ul class="revision-kubos__lista" id="lista-kubos-revision" role="list"></ul>
+      </div>
+    </section>
+    <article class="card card--aprende" aria-labelledby="aprende-title">
+      <div>
+        <h2 id="aprende-title" class="text text--principal card__aprende-titulo">Aprende para octubre:</h2>
+        <p class="text text--body" id="aprende-texto">¿subimos la previsión de la luz a 80 €? asi para el mes que viene ya lo tengo en cuenta</p>
+      </div>
+      <label class="choice"><input class="choice__control choice__control--sm" type="checkbox" name="aprende-octubre" aria-label="Aplicar la previsión de la luz para el mes que viene"></label>
+      <a class="button revision-aplicar u-desktop-only" href="mi-mes.html">Aplicar este ajuste</a>
+      <button class="revision-ahora-no" type="button" id="aprende-ahora-no">Ahora no</button>
+    </article>
+</section>
+<section class="vista" id="vista-mimes" data-vista hidden>
+        <div class="pagina-cabecera u-desktop-only">
+      <div>
+        <h1 class="pagina-titulo">Mi mes</h1>
+        <p class="pagina-subtitulo">Un vistazo a tus ingresos, gastos y objetivos de septiembre.</p>
+      </div>
+      <button class="button pagina-accion" type="button" id="editar-mes" aria-pressed="false">Editar mes</button>
+    </div>
+    <section class="section mimes-datos" aria-labelledby="datos-title">
+      <h2 id="datos-title" class="text text--principal mimes-datos-titulo">TUS 3 DATOS</h2>
+      <ul class="o-grid o-grid--filas mimes-datos-lista" role="list">
+        <li class="datos-item--ingresos"><article class="card card--datos">
+          <div>
+            <div class="card__datos-fila">
+              <h3 class="card__datos-titulo">Ingresos</h3>
+              <button class="link card__datos-editar" type="button" data-dialog="dialogo-ingresos" aria-haspopup="dialog" aria-label="Editar ingresos">Editar <svg class="card__datos-editar-icono" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></button>
+            </div>
+            <p class="card__informe-cifra" id="dato-ingresos">1500 €</p>
+          </div>
+          <p class="card__datos-desc">Lo que entra neto este mes</p>
+        </article></li>
+        <li class="datos-item--gastos"><article class="card card--datos">
+          <div>
+            <div class="card__datos-fila">
+              <h3 class="card__datos-titulo">Gastos fijos</h3>
+              <button class="link card__datos-editar" type="button" data-dialog="dialogo-gastos" aria-haspopup="dialog" aria-label="Editar gastos fijos">Editar <svg class="card__datos-editar-icono" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></button>
+            </div>
+            <p class="card__informe-cifra" id="dato-gastos">600 €</p>
+          </div>
+          <p class="card__datos-desc">Una cifra aproximada · desglose opcional</p>
+        </article></li>
+        <li class="datos-item--objetivo"><article class="card card--datos">
+          <div>
+            <div class="card__datos-fila">
+              <h3 class="card__datos-titulo">Objetivo de ahorro</h3>
+              <button class="link card__datos-editar" type="button" data-dialog="dialogo-objetivo" aria-haspopup="dialog" aria-label="Editar objetivo de ahorro">Editar <svg class="card__datos-editar-icono" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></button>
+            </div>
+            <p class="card__informe-cifra" id="dato-objetivo">200 €</p>
+          </div>
+          <p class="card__datos-desc">Lo que quieres ahorrar en el mes</p>
+        </article></li>
+        <li class="datos-item--colchon"><article class="card card--datos">
+          <div>
+            <div class="card__datos-fila">
+              <h3 class="card__datos-titulo">Colchón de imprevistos</h3>
+              <button class="link card__datos-editar" type="button" data-dialog="dialogo-colchon" aria-haspopup="dialog" aria-label="Editar colchón de imprevistos">Editar <svg class="card__datos-editar-icono" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></button>
+            </div>
+            <p class="card__informe-cifra" id="dato-colchon">42 € <span class="card__informe-previsto">· objetivo 300 €</span></p>
+          </div>
+          <p class="card__datos-desc" id="dato-colchon-desc">Media de lo que se aparta al mes (6% de lo que queda libre)</p>
+        </article></li>
+      </ul>
+      <section class="card card--saldo card--ritmo" aria-labelledby="ritmo-title">
+        <div class="card--saldo__principal">
+          <h3 id="ritmo-title" class="text text--heading-2">TU RITMO SEMANAL</h3>
+          <p class="text text--ritmo-cifra">144,5 €</p>
+        </div>
+        <p class="text text--heading-2">de 578 € repartidos en todo el mes</p>
+      </section>
+      <article class="card mimes-objetivo-web u-desktop-only" aria-label="Progreso del objetivo de ahorro">
+        <p class="mimes-objetivo__titulo">OBJETIVO DE AHORRO</p>
+        <p class="mimes-objetivo__texto">Llevas 150 € de 200 € · 75 %</p>
+        <p class="mimes-objetivo__etiqueta">Progreso</p>
+        <div class="card__bar" role="progressbar" aria-label="Progreso del objetivo de ahorro" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"><span class="card__fill" style="--avance: 75%"></span></div>
+      </article>
+    </section>
+    <section class="section section--pegada" aria-labelledby="fecha-title">
+      <div class="section__header">
+        <h2 id="fecha-title" class="text text--principal">TUS KUBOS CON FECHA</h2>
+        <button class="link fecha-historial" type="button" id="abrir-historial" aria-haspopup="dialog" aria-controls="dialogo-historial">Historial</button>
+      </div>
+      <ul class="o-grid o-grid--filas" role="list">
+        <li><article class="card card--kubo card--fecha card--fecha-corta">
+          <div class="card__row">
+            <div class="card__heading">
+              <img class="card__icon" src="img/categoria-regalo.svg" alt="" width="32" height="32">
+              <h3 class="card__title">Regalo María · 50 €</h3>
+            </div>
+            <p class="card__fecha">dia 18</p>
+          </div>
+        </article></li>
+        <li><article class="card card--kubo card--fecha card--fecha-corta">
+          <div class="card__row">
+            <div class="card__heading">
+              <img class="card__icon" src="img/categoria-veterinario.svg" alt="" width="32" height="32">
+              <h3 class="card__title">Veterinario · 30 €</h3>
+            </div>
+            <p class="card__fecha">dia 6</p>
+          </div>
+        </article></li>
+      </ul>
+    </section>
+</section>
   </main>
   <script>
     // Interruptor de modo (el sidebar lo abre js/sidebar.js de DWEC)
