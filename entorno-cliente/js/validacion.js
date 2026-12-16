@@ -1,4 +1,4 @@
-/* exported validarRequerido, validarNombre, validarUsuario, validarEmail, validarPassword, validarRepetirPassword, validarFechaNacimiento, validarCondiciones, validarTelefono, validarMotivo, validarMensaje, calcularEdad */
+/* exported validarRequerido, validarNombre, validarUsuario, validarEmail, validarPassword, validarRepetirPassword, validarFechaNacimiento, validarCondiciones, validarTelefono, validarMotivo, validarMensaje, calcularEdad, validarDiaCobro */
 
 // obligatorio
 function validarRequerido(valor) {
@@ -141,6 +141,22 @@ function validarFechaNacimiento(valor, edadMinima) {
 function validarCondiciones(aceptado) {
     if (aceptado !== true) {
         return 'Tienes que aceptar las condiciones para continuar.';
+    }
+    return null;
+}
+
+// día del mes en que se cobra el sueldo (1 a 31)
+function validarDiaCobro(valor) {
+    const texto = String(valor).trim();
+    if (texto === '') {
+        return 'Escribe el día en que cobras.';
+    }
+    if (!/^\d{1,2}$/.test(texto)) {
+        return 'Escribe solo el día del mes, por ejemplo 25.';
+    }
+    const dia = Number(texto);
+    if (dia < 1 || dia > 31) {
+        return 'El día de cobro tiene que estar entre 1 y 31.';
     }
     return null;
 }

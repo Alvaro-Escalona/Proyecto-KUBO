@@ -714,6 +714,17 @@
   }
 }
 
+// Opciones de acceso (splash → Registrar): botones con aire entre ellos, no pegados
+.opciones-acceso {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4); /* 16 px */
+
+  .formulario__separador {
+    margin-block: 0; /* el aire ya lo da el gap del contenedor */
+  }
+}
+
 // Pasos del registro · cinco puntos arriba a la derecha (el actual en on-background, el resto en track)
 .pasos {
   position: absolute;
@@ -1000,6 +1011,24 @@
   flex-shrink: 0;
   inline-size: 2rem; /* 32 px */
   block-size: 2rem;
+}
+
+// Rejilla del diálogo «todos los iconos» (el botón + de crear y apartar)
+.rejilla-iconos {
+  display: grid;
+  grid-template-columns: repeat(4, 3.5rem);
+  gap: var(--space-3);
+  justify-content: center;
+  margin-block-start: var(--space-4);
+}
+
+// Foto de perfil en la tarjeta de Mi cuenta
+.cuenta-foto-mini {
+  display: block;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: var(--radius-full);
+  object-fit: cover;
 }
 
 // Nota de campo · frase informativa sobre fondo cyan (claro en claro, oscuro en oscuro)

@@ -79,39 +79,38 @@
   <main id="main" class="o-container o-stack o-stack--kubos pagina--revision">
         <div class="pagina-cabecera u-desktop-only">
       <div>
-        <h1 class="pagina-titulo">Un gasto ha variado</h1>
-        <p class="pagina-subtitulo">Revisa el ajuste de este mes y elige de dónde sale la diferencia.</p>
+        <h1 class="pagina-titulo"></h1>
+        <p class="pagina-subtitulo"></p>
       </div>
     </div>
     <article class="card card--informe u-movil-only" aria-labelledby="informe-title">
       <div>
-        <p id="informe-title" class="card__informe-titulo">GASTO QUE HAYA VARIADO · MES</p>
-        <p class="card__informe-cifra" id="informe-cifra">80 € <span class="card__informe-previsto" id="informe-previsto">(previsto 60 €)</span></p>
+        <p id="informe-title" class="card__informe-titulo"></p>
+        <p class="card__informe-cifra" id="informe-cifra">—</p>
       </div>
-      <p class="mensaje-ritmo mensaje-ritmo--error"><span class="mensaje-ritmo__texto">20 € más de lo esperado</span></p>
+      <p class="mensaje-ritmo"><span class="mensaje-ritmo__texto"></span></p>
     </article>
     <div class="revision-cifras u-desktop-only">
-      <article class="card card--revision-cifra"><p class="card--revision-cifra__titulo">PREVISTO</p><p class="card--revision-cifra__valor" id="cifra-previsto">55 €</p></article>
-      <article class="card card--revision-cifra"><p class="card--revision-cifra__titulo">REAL</p><p class="card--revision-cifra__valor" id="cifra-real">78 €</p></article>
-      <article class="card card--revision-cifra card--revision-cifra--diferencia"><p class="card--revision-cifra__titulo">DIFERENCIA</p><p class="card--revision-cifra__valor" id="cifra-diferencia">+23 €</p></article>
+      <article class="card card--revision-cifra"><p class="card--revision-cifra__titulo">PREVISTO</p><p class="card--revision-cifra__valor" id="cifra-previsto">—</p></article>
+      <article class="card card--revision-cifra"><p class="card--revision-cifra__titulo">REAL</p><p class="card--revision-cifra__valor" id="cifra-real">—</p></article>
+      <article class="card card--revision-cifra card--revision-cifra--diferencia"><p class="card--revision-cifra__titulo">DIFERENCIA</p><p class="card--revision-cifra__valor" id="cifra-diferencia">—</p></article>
     </div>
     <section class="section" aria-labelledby="restar-title">
-      <h2 id="restar-title" class="text text--heading-2">¿De donde restamos esos 20 €?</h2>
+      <h2 id="restar-title" class="text text--heading-2"></h2>
       <ul class="o-grid o-grid--filas opciones-lista o-grid--opciones-web" role="list">
-        <li><button class="card card--opcion card--recomendado" type="button">
+        <li><button class="card card--opcion" type="button">
           <span class="card__opcion-fila">
             <span class="card__opcion-textos">
               <span class="card__opcion-titulo" id="opcion-colchon-titulo">Colchón de imprevistos</span>
-              <span class="card__opcion-desc" id="opcion-colchon-desc">Quedan 40 € de colchón y tu semana no cambia</span>
+              <span class="card__opcion-desc" id="opcion-colchon-desc"></span>
             </span>
-            <span class="card__opcion-etiqueta">RECOMENDADO</span>
           </span>
         </button></li>
         <li><button class="card card--opcion" type="button">
           <span class="card__opcion-fila">
             <span class="card__opcion-textos">
               <span class="card__opcion-titulo" id="opcion-flexibles-titulo">Gastos flexibles</span>
-              <span class="card__opcion-desc" id="opcion-flexibles-desc">Bajaría tu semana a 105 €</span>
+              <span class="card__opcion-desc" id="opcion-flexibles-desc"></span>
             </span>
           </span>
         </button></li>
@@ -119,7 +118,7 @@
           <span class="card__opcion-fila">
             <span class="card__opcion-textos">
               <span class="card__opcion-titulo" id="opcion-kubo-titulo">Recortar de algún Kubo</span>
-              <span class="card__opcion-desc" id="opcion-kubo-desc">Ocio pasaría de 200 € a 180 € este mes</span>
+              <span class="card__opcion-desc" id="opcion-kubo-desc"></span>
             </span>
           </span>
         </button></li>
@@ -127,22 +126,22 @@
           <span class="card__opcion-fila">
             <span class="card__opcion-textos">
               <span class="card__opcion-titulo" id="opcion-ahorro-titulo">Recortar de ahorro</span>
-              <span class="card__opcion-desc" id="opcion-ahorro-desc">Ahorro pasaría de 200 a 180 € este mes</span>
+              <span class="card__opcion-desc" id="opcion-ahorro-desc"></span>
             </span>
           </span>
         </button></li>
       </ul>
       <div class="revision-kubos" id="panel-kubos" hidden>
-        <p class="text text--body revision-kubos__titulo" id="revision-kubos-titulo">Elige de qué Kubo restar los 20 €:</p>
+        <p class="text text--body revision-kubos__titulo" id="revision-kubos-titulo"></p>
         <ul class="revision-kubos__lista" id="lista-kubos-revision" role="list"></ul>
       </div>
     </section>
     <article class="card card--aprende" aria-labelledby="aprende-title">
       <div>
-        <h2 id="aprende-title" class="text text--principal card__aprende-titulo">Aprende para octubre:</h2>
-        <p class="text text--body" id="aprende-texto">¿subimos la previsión de la luz a 80 €? asi para el mes que viene ya lo tengo en cuenta</p>
+        <h2 id="aprende-title" class="text text--principal card__aprende-titulo"></h2>
+        <p class="text text--body" id="aprende-texto"></p>
       </div>
-      <label class="choice"><input class="choice__control choice__control--sm" type="checkbox" name="aprende-octubre" aria-label="Aplicar la previsión de la luz para el mes que viene"></label>
+      <label class="choice"><input class="choice__control choice__control--sm" type="checkbox" name="aprende-siguiente" aria-label="Aplicar la previsión para el mes que viene"></label>
       <a class="button revision-aplicar u-desktop-only" href="mi-mes.html">Aplicar este ajuste</a>
       <button class="revision-ahora-no" type="button" id="aprende-ahora-no">Ahora no</button>
     </article>

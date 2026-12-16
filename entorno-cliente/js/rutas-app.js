@@ -1,5 +1,7 @@
 /* global iniciarRevision */
 /* global iniciarRegistro */
+/* global iniciarMiMes */
+/* global iniciarMiCuenta */
 // rutas de la app (SPA) y puesta en marcha del enrutador.
 // La clase Router vive en js/router.js; aquí solo se configura la app.
 
@@ -18,7 +20,7 @@ const enrutador = new Router({
             clasesMain: 'o-container o-stack o-stack--principal pagina--principal',
             cabecera: { semana: 'Semana 3/4', fecha: 'dd-dd mes' },
             botonRegistro: false,
-            alEntrar: () => pintarPortada()
+            alEntrar: () => { actualizarSidebar('ahorro'); pintarPortada(); }
         },
         {
             ruta: '#/kubos',
@@ -29,6 +31,7 @@ const enrutador = new Router({
             cabecera: { semana: 'KUBOS', fecha: '' },
             botonRegistro: true,
             alEntrar: () => {
+                actualizarSidebar('movimientos');
                 iniciarFiltrosKubos();
                 pintarKubos();
             }
@@ -41,7 +44,27 @@ const enrutador = new Router({
             clasesMain: 'o-container pagina--comida',
             cabecera: { semana: 'KUBOS', fecha: 'Kubo' },
             botonRegistro: true,
-            alEntrar: parametros => pintarDetalle(parametros.id)
+            alEntrar: parametros => { actualizarSidebar('ahorro'); pintarDetalle(parametros.id); }
+        },
+        {
+            ruta: '#/crear-kubo',
+            vista: 'vista-crear-kubo',
+            nav: '#/kubos',
+            titulo: 'Crear kubo · KUBO',
+            clasesMain: 'o-container o-stack pagina--crear',
+            cabecera: { semana: 'CREAR KUBO', fecha: '' },
+            botonRegistro: true,
+            alEntrar: () => actualizarSidebar('movimientos')
+        },
+        {
+            ruta: '#/apartar-kubo',
+            vista: 'vista-apartar-kubo',
+            nav: '#/kubos',
+            titulo: 'Apartar kubo · KUBO',
+            clasesMain: 'o-container o-stack pagina--apartar',
+            cabecera: { semana: 'APARTAR KUBO', fecha: '' },
+            botonRegistro: true,
+            alEntrar: () => actualizarSidebar('movimientos')
         },
         {
             ruta: '#/registro',
@@ -51,7 +74,7 @@ const enrutador = new Router({
             clasesMain: 'o-container o-stack pagina--registro',
             cabecera: { semana: 'REGISTRO RÁPIDO', fecha: '' },
             botonRegistro: false,
-            alEntrar: () => { if (typeof iniciarRegistro === 'function') iniciarRegistro(); }
+            alEntrar: () => { actualizarSidebar('movimientos'); if (typeof iniciarRegistro === 'function') iniciarRegistro(); }
         },
         {
             ruta: '#/revision',
@@ -61,7 +84,17 @@ const enrutador = new Router({
             clasesMain: 'o-container o-stack pagina--revision',
             cabecera: { semana: 'REVISIÓN', fecha: '' },
             botonRegistro: false,
-            alEntrar: () => { if (typeof iniciarRevision === 'function') iniciarRevision(); }
+            alEntrar: () => { actualizarSidebar('colchon'); if (typeof iniciarRevision === 'function') iniciarRevision(); }
+        },
+        {
+            ruta: '#/mi-cuenta',
+            vista: 'vista-mi-cuenta',
+            nav: null,
+            titulo: 'Mi cuenta · KUBO',
+            clasesMain: 'o-container o-stack pagina--mi-cuenta',
+            cabecera: { semana: 'MI CUENTA', fecha: '' },
+            botonRegistro: false,
+            alEntrar: () => { actualizarSidebar('ahorro'); if (typeof iniciarMiCuenta === 'function') iniciarMiCuenta(); }
         },
         {
             ruta: '#/mi-mes',
@@ -71,7 +104,7 @@ const enrutador = new Router({
             clasesMain: 'o-container o-stack pagina--mimes',
             cabecera: { semana: 'MI MES', fecha: '' },
             botonRegistro: false,
-            alEntrar: () => {}
+            alEntrar: () => { actualizarSidebar('revision'); if (typeof iniciarMiMes === 'function') iniciarMiMes(); }
         },
     ]
 });

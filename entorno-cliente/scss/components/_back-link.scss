@@ -8,9 +8,37 @@
   color: var(--color-on-background);
 }
 
+// Variante en flujo para las vistas de la SPA: dentro del contenido, no sobre la topbar
+.back-link--flujo {
+  position: static;
+  margin-block-end: var(--space-3);
+}
+
+// Fila flecha + cabecera de página: la flecha queda a la izquierda del título,
+// no encima empujándolo hacia abajo
+.vista-cabecera-fila {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+
+  .pagina-cabecera {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .back-link--flujo {
+    margin-block-end: 0;
+    padding-block-start: var(--space-1);
+  }
+}
+
 .back-link__enlace {
   display: block;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
   color: var(--color-on-background); /* el elemento a pinta el enlace en secondary; aquí manda on-background */
+  cursor: pointer;
 
   &:focus-visible {
     outline: 2px solid var(--color-primary);

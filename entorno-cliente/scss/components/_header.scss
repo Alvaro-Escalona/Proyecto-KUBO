@@ -36,6 +36,39 @@
   object-fit: cover;
 }
 
+// Nombre junto al avatar en móvil: lleva a Mi cuenta (en escritorio va en la fecha-web)
+.header__nombre-movil {
+  margin: 0;
+  color: var(--color-on-primary);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+// Nombre de la topbar de escritorio como enlace a Mi cuenta
+.header__nombre-enlace {
+  color: inherit;
+  text-decoration: none;
+}
+
+// Foto de perfil en la topbar de escritorio: a la derecha del nombre, hasta donde estaba el nombre
+.header__foto-enlace {
+  display: block;
+  flex-shrink: 0;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.header__foto {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
 // Datos de la semana: empujados a la derecha (Figma: SPACE_BETWEEN)
 .header__datos {
   display: flex;

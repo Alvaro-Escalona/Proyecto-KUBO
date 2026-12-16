@@ -17,18 +17,6 @@
       "nombre": "Transporte",
       "icono": "🚌",
       "presupuesto": 73.2
-    },
-    {
-      "id": "mascotas",
-      "nombre": "mascotas",
-      "icono": "perro",
-      "presupuesto": 61.97
-    },
-    {
-      "id": "ropa",
-      "nombre": "Ropa",
-      "icono": "ropa",
-      "presupuesto": 80
     }
   ],
   "gastos": [],
@@ -54,25 +42,20 @@
   "usuarios": [
     {
       "nombre": "alvaro",
-      "usuario": "gali",
-      "email": "alvaroescalona1@gmail.com",
-      "nacimiento": "2001-05-08",
+      "email": "aprueba@gmail.com",
+      "nacimiento": "2001-05-18",
       "notificaciones": false,
       "id": 1,
+      "usuario": "prueba",
       "ingresos": 1500,
-      "gastosFijos": 600,
-      "objetivoAhorro": 200
-    },
-    {
-      "nombre": "alvaro",
-      "email": "alvaroescalonavs@gmail.com",
-      "nacimiento": "0001-05-18",
-      "notificaciones": false,
-      "id": 2,
-      "usuario": "gali1",
-      "ingresos": 1500,
-      "gastosFijos": 750,
-      "objetivoAhorro": 300
+      "gastosFijos": 800,
+      "objetivoAhorro": 200,
+      "diaCobro": 27,
+      "altaEn": "2026-12-15",
+      "tieneAhorro": true,
+      "ahorroSuficiente": true,
+      "ahorroUmbral": 285,
+      "foto": null
     }
   ],
   "mensajes": [

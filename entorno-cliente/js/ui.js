@@ -27,17 +27,24 @@ function gastadoDelKubo(kuboId, registros) {
     return total;
 }
 
-// sacar el número de semana del mes (noviembre: la 1 es del 2 al 8)
+// semana del mes por bloques de siete días: 1–7, 8–14, 15–21, etc.
 function numeroSemana(fechaISO) {
-    const dia = new Date(`${fechaISO}T00:00:00`).getDate();
-    return Math.ceil((dia - 1) / 7);
+    const fecha = new Date(`${fechaISO}T00:00:00`);
+    return Math.ceil(fecha.getDate() / 7);
+}
+
+// clave única para no mezclar, por ejemplo, la semana 3 de diciembre con la de noviembre
+function claveSemana(fechaISO) {
+    const fecha = new Date(`${fechaISO}T00:00:00`);
+    const mes = String(fecha.getMonth() + 1).padStart(2, '0');
+    return `${fecha.getFullYear()}-${mes}-${numeroSemana(fechaISO)}`;
 }
 
 // sumar lo gastado de un kubo en una semana concreta
 function gastadoDeLaSemana(kuboId, registros, semana) {
     let total = 0;
     registros.forEach(registro => {
-        if (registro.kuboId === kuboId && numeroSemana(registro.fecha) === semana) {
+        if (registro.kuboId === kuboId && claveSemana(registro.fecha) === semana) {
             total += registro.importe;
         }
     });
@@ -64,6 +71,7 @@ const ICONOS_POR_ICONO = {
     comida: 'comida',
     cine: 'cine',
     transporte: 'transporte',
+    veterinario: 'veterinario',
     regalo2: 'regalo'
 };
 
@@ -83,6 +91,35 @@ const ICONOS_KUBOS = {
 };
 
 function crearIconoKubo(kubo) {
+    // emoji del dispositivo (valor «emoji:<carácter>»): se dibuja en estilo
+    // Fluent Emoji Flat desde el CDN; sin red o sin mapeo, el carácter tal cual
+    if (kubo && typeof kubo.icono === 'string' && kubo.icono.startsWith('emoji:')) {
+        const texto = kubo.icono.slice('emoji:'.length);
+        const clave = [...texto].map(c => c.codePointAt(0).toString(16).toUpperCase()).join('-');
+        const ruta = typeof EMOJIS_FLUENT !== 'undefined' ? EMOJIS_FLUENT[clave] : null;
+        if (ruta) {
+            const imagen = document.createElement('img');
+            imagen.className = 'card__icon';
+            imagen.src = `https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/${ruta.split('/').map(encodeURIComponent).join('/')}`;
+            imagen.alt = '';
+            imagen.width = 32;
+            imagen.height = 32;
+            imagen.addEventListener('error', () => {
+                const respaldo = document.createElement('span');
+                respaldo.className = 'card__icon card__icon--emoji';
+                respaldo.setAttribute('aria-hidden', 'true');
+                respaldo.textContent = texto;
+                imagen.replaceWith(respaldo);
+            }, { once: true });
+            return imagen;
+        }
+        const spanEmoji = document.createElement('span');
+        spanEmoji.className = 'card__icon card__icon--emoji';
+        spanEmoji.setAttribute('aria-hidden', 'true');
+        spanEmoji.textContent = texto;
+        return spanEmoji;
+    }
+
     const categoria = ICONOS_POR_ICONO[kubo.icono] || ICONOS_KUBOS[kubo.id];
     if (categoria) {
         const icono = document.createElement('img');
@@ -106,7 +143,8 @@ function crearTarjetaKubo(kubo, registros, enlace, semanal, resumen) {
     let gastado;
     let tope;
     if (semanal) {
-        gastado = gastadoDeLaSemana(kubo.id, registros, resumen.semana.actual);
+        const hoyISO = fechaLocalISO(new Date());
+        gastado = gastadoDeLaSemana(kubo.id, registros, claveSemana(hoyISO));
         tope = kubo.presupuesto / resumen.semana.total;
     } else {
         gastado = gastadoDelKubo(kubo.id, registros);
@@ -254,3 +292,104 @@ function crearRegistro(registro) {
 
     return fila;
 }
+
+// selector de iconos: el botón «+» de crear y apartar abre un diálogo con
+// todos los iconos del proyecto; al elegir uno queda marcado en ese formulario
+let destinoIconos = null;
+
+function marcarIconoEnFormulario(formulario, valor) {
+    if (!formulario) {
+        return;
+    }
+    let radio = formulario.querySelector(`input[name="icono"][value="${valor}"]`);
+    if (!radio) {
+        radio = document.createElement('input');
+        radio.type = 'radio';
+        radio.name = 'icono';
+        radio.value = valor;
+        radio.className = 'u-visually-hidden';
+        formulario.appendChild(radio);
+    }
+    radio.checked = true;
+    radio.dispatchEvent(new Event('change', { bubbles: true }));
+}
+
+function abrirSelectorIconos(destino) {
+    destinoIconos = destino;
+    const dialogo = document.getElementById('dialogo-iconos');
+    if (dialogo && !dialogo.open) {
+        dialogo.showModal();
+    }
+}
+
+function iniciarSelectorIconos() {
+    const dialogo = document.getElementById('dialogo-iconos');
+    if (!dialogo || dialogo.dataset.enlazado === '1') {
+        return;
+    }
+    dialogo.dataset.enlazado = '1';
+
+    dialogo.querySelectorAll('[data-icono-elegido]').forEach(boton => {
+        boton.addEventListener('click', () => {
+            const formulario = destinoIconos === 'apartar'
+                ? document.querySelector('#vista-apartar-kubo .formulario-apartar')
+                : document.querySelector('#vista-crear-kubo .formulario-crear');
+            marcarIconoEnFormulario(formulario, boton.dataset.iconoElegido);
+            dialogo.close();
+        });
+    });
+
+    dialogo.querySelectorAll('[data-cerrar-dialogo]').forEach(boton => {
+        boton.addEventListener('click', () => dialogo.close());
+    });
+
+    document.querySelectorAll('.selector-icono--anadir').forEach(boton => {
+        boton.addEventListener('click', () => abrirSelectorIconos(boton.dataset.iconoPara || 'crear'));
+    });
+
+    // emoji del dispositivo: el campo recibe el carácter (teclado emoji en móvil)
+    const usarEmoji = document.getElementById('usar-emoji-dispositivo');
+    if (usarEmoji) {
+        usarEmoji.addEventListener('click', () => {
+            const campo = document.getElementById('emoji-dispositivo');
+            const error = document.getElementById('error-emoji-dispositivo');
+            const primero = campo && campo.value.trim() ? [...campo.value.trim()][0] : '';
+            if (!primero) {
+                if (error) {
+                    error.textContent = 'Escribe o pega primero un emoji.';
+                }
+                if (campo) {
+                    campo.focus();
+                }
+                return;
+            }
+            const formulario = destinoIconos === 'apartar'
+                ? document.querySelector('#vista-apartar-kubo .formulario-apartar')
+                : document.querySelector('#vista-crear-kubo .formulario-crear');
+            marcarIconoEnFormulario(formulario, `emoji:${primero}`);
+            campo.value = '';
+            if (error) {
+                error.textContent = '';
+            }
+            dialogo.close();
+        });
+    }
+}
+
+document.addEventListener('DOMContentLoaded', iniciarSelectorIconos);
+
+// enlaces «< Volver» de crear y apartar: vuelven a la página anterior de verdad
+function iniciarBotonesVolver() {
+    document.querySelectorAll('[data-volver]').forEach(enlace => {
+        enlace.addEventListener('click', evento => {
+            evento.preventDefault();
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                window.location.hash = '#/kubos';
+            }
+        });
+    });
+}
+
+document.addEventListener('DOMContentLoaded', iniciarBotonesVolver);

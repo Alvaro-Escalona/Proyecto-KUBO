@@ -49,6 +49,27 @@ function leerImporteCrear(texto) {
     return Number(limpio);
 }
 
+// tarjeta RESUMEN: icono y nombre en directo según lo que se rellena
+function actualizarResumenCrear() {
+    const nombreRes = document.getElementById('resumen-crear-nombre');
+    const iconoRes = document.getElementById('resumen-crear-icono');
+    if (!nombreRes || !iconoRes || typeof crearIconoKubo !== 'function') {
+        return;
+    }
+    const nombreEl = document.getElementById('nombre-kubo');
+    const categoria = document.querySelector('#vista-crear-kubo input[name="categoria"]:checked')
+        || document.querySelector('.formulario-crear input[name="categoria"]:checked');
+    const texto = nombreEl && nombreEl.value.trim()
+        ? nombreEl.value.trim()
+        : (categoria ? categoria.value.charAt(0).toUpperCase() + categoria.value.slice(1) : 'Kubo');
+    nombreRes.textContent = texto;
+
+    const iconoEl = document.querySelector('#vista-crear-kubo input[name="icono"]:checked')
+        || document.querySelector('.formulario-crear input[name="icono"]:checked');
+    iconoRes.textContent = '';
+    iconoRes.appendChild(crearIconoKubo({ icono: iconoEl ? iconoEl.value : 'plus' }));
+}
+
 function iniciarCrearKubo() {
     if (typeof haySesion === 'function' && !haySesion()) {
         window.location.replace('acceso.html');
@@ -61,6 +82,11 @@ function iniciarCrearKubo() {
     const periodoBoton = document.querySelector('#periodo-boton');
     const periodoTexto = document.querySelector('#periodo-texto');
     const botonGuardar = formulario.querySelector('button[type="submit"]');
+
+    // la tarjeta de resumen sigue el nombre, la categoría y el icono elegidos
+    actualizarResumenCrear();
+    nombre.addEventListener('input', actualizarResumenCrear);
+    formulario.addEventListener('change', actualizarResumenCrear);
 
     let periodo = 'mes';
 
@@ -93,6 +119,11 @@ function iniciarCrearKubo() {
     formulario.addEventListener('submit', async (evento) => {
         evento.preventDefault();
 
+        const errorCrear = document.getElementById('error-crear-kubo'); // esta linea es nueva
+        if (errorCrear) { // esta linea es nueva
+            errorCrear.textContent = ''; // esta linea es nueva
+        } // esta linea es nueva
+
         const categoria = document.querySelector('input[name="categoria"]:checked');
         const nombreKubo = nombre.value.trim() !== ''
             ? nombre.value.trim()
@@ -100,6 +131,9 @@ function iniciarCrearKubo() {
 
         const importe = leerImporteCrear(tope.value);
         if (importe === null || importe <= 0) {
+            if (errorCrear) { // esta linea es nueva
+                errorCrear.textContent = 'Escribe un tope válido.'; // esta linea es nueva
+            } // esta linea es nueva
             console.error('Escribe un tope válido.');
             return;
         }
@@ -143,18 +177,22 @@ function iniciarCrearKubo() {
             const totalActual = existentesActualizados.reduce((total, kubo) => total + (Number(kubo.presupuesto) || 0), 0);
 
             if (disponibleMes > 0 && presupuesto > disponibleMes) {
+                if (errorCrear) { // esta linea es nueva
+                    errorCrear.textContent = 'El tope no puede superar el disponible del mes.'; // esta linea es nueva
+                } // esta linea es nueva
                 console.error('El tope no puede superar el disponible del mes.');
                 return;
             }
 
             // restar el nuevo tope en proporción a los existentes
-            if (disponibleMes > 0 && totalActual > 0) {
-                const factor = (disponibleMes - presupuesto) / totalActual;
-                await Promise.all(existentesActualizados.map(kubo => {
-                    const nuevo = Math.round((Number(kubo.presupuesto) || 0) * factor * 100) / 100;
-                    return actualizar('kubos', kubo.id, { ...kubo, presupuesto: nuevo });
-                }));
-            }
+            // en secuencial: json-server se cae si se escriben los kubos en paralelo (esta linea es nueva)
+            if (disponibleMes > 0 && totalActual > 0) { // esta linea es nueva
+                const factor = (disponibleMes - presupuesto) / totalActual; // esta linea es nueva
+                for (const kubo of existentesActualizados) { // esta linea es nueva
+                    const nuevo = Math.round((Number(kubo.presupuesto) || 0) * factor * 100) / 100; // esta linea es nueva
+                    await actualizar('kubos', kubo.id, { ...kubo, presupuesto: nuevo }); // esta linea es nueva
+                } // esta linea es nueva
+            } // esta linea es nueva
 
             await crear('kubos', {
                 id: slugKubo(nombreKubo),
@@ -162,7 +200,12 @@ function iniciarCrearKubo() {
                 icono: icono ? icono.value : 'plus',
                 presupuesto
             });
-            window.location.assign('kubos.html');
+            // en la SPA se vuelve a la vista de kubos sin recargar (esta linea es nueva)
+            if (document.querySelector('#vista-crear-kubo')) { // esta linea es nueva
+                window.location.hash = '#/kubos'; // esta linea es nueva
+            } else { // esta linea es nueva
+                window.location.assign('kubos.html');
+            } // esta linea es nueva
         } catch (error) {
             console.error(`No se pudo crear el Kubo: ${error.message}`);
         } finally {

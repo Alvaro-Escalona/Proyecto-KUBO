@@ -31,8 +31,8 @@ Lista de funcionalidades de la aplicaciÃ³n:
 | 4 | Alta de un gasto | Apuntar un gasto y elegir a qué kubo va | **Hecho (Hito 4)**: registro.html y panel de la portada |
 | 5 | Detalle del kubo | La ficha de un kubo con todos sus gastos | **Hito 1** |
 | 6 | Alta de un kubo | Crear un kubo nuevo con su presupuesto semanal | **Hecho (Hito 4)**: crear-kubo.html |
-| 7 | Apartar dinero con fecha | Reservar un dinero para algo concreto hasta una fecha, eligiendo de dónde sale | Pendiente (Hito 5) |
-| 8 | Mi mes: editar los importes | Cambiar lo que gano al mes, el gasto fijo aproximado y el objetivo de ahorro | Pendiente (Hito 5) |
+| 7 | Apartar dinero con fecha | Reservar un dinero para algo concreto hasta una fecha, eligiendo de dónde sale | **Hecho (Hito 4)**: apartar-kubo.html escribe en la API (`kubosConFecha`) |
+| 8 | Mi mes: editar los importes | Cambiar lo que gano al mes, el gasto fijo aproximado y el objetivo de ahorro | **Hecho (Hito 4)**: vista `#/mi-mes` con diálogos de edición (importes, colchón y día de cobro) |
 | 9 | Desglose de ingresos y gastos fijos | Apuntar cada ingreso y cada gasto fijo por separado | Pendiente (Hito 5) |
 | 10 | Editar un registro | Corregir el concepto, el importe o el kubo de un gasto que ya apunté | Pendiente (Hito 5) |
 | 11 | Borrar un registro | Quitar un gasto que ya no toca | Pendiente (Hito 5) |
@@ -250,12 +250,22 @@ ConversiÃƒÂ³n de la app en SPA: una sola pÃƒÂ¡gina (`index.html`) que ca
 | `#/principal` | `vista-principal` | `Semana X/Y` + fecha corta | Portada con disponible semanal, kubos, ahorro |
 | `#/kubos` | `vista-kubos` | `KUBOS` | Listado y filtros |
 | `#/kubo/:id` | `vista-kubo` | nombre del kubo | Detalle con gastos por semana |
+| `#/registro` | `vista-registro` | `REGISTRO RÁPIDO` | Alta de un gasto eligiendo el kubo |
+| `#/revision` | `vista-revision` | `REVISIÓN` | Revisión mensual con datos reales (primer mes vacío) |
+| `#/mi-mes` | `vista-mimes` | `MI MES` | Datos del mes editables: importes, colchón, día de cobro y kubos con fecha |
+| `#/crear-kubo` | `vista-crear-kubo` | `CREAR KUBO` | Alta de un kubo nuevo con su tope |
+| `#/apartar-kubo` | `vista-apartar-kubo` | `APARTAR KUBO` | Apartar dinero con fecha |
 | `#/nombre` | `vista-nombre` (bienvenida) | Ã¢â‚¬â€ | Elige nombre de usuario |
 | `#/explicacion` | `vista-explicacion` (bienvenida) | Ã¢â‚¬â€ | Tres frases progresivas + Ã‚Â«SiguienteÃ‚Â» a los 6 s |
 | `#/ingreso` | `vista-ingreso` (bienvenida) | Ã¢â‚¬â€ | Importe mensual |
 | `#/gastos` | `vista-gastos` (bienvenida) | Ã¢â‚¬â€ | Gastos fijos |
 | `#/ahorro` | `vista-ahorro` (bienvenida) | Ã¢â‚¬â€ | Objetivo de ahorro |
-| `#/carga` | `vista-carga` (bienvenida) | Ã¢â‚¬â€ | 3 s y entrada a la app |
+| `#/carga` | `vista-carga` (bienvenida) | — | 3 s y entrada a la app |
+| `#/inicio` | `vista-inicio` (bienvenida) | — | Splash «Bienvenido a KUBO»; pasa solo a las opciones |
+| `#/opciones` | `vista-opciones` (bienvenida) | — | Iniciar sesión o Registrarse (Google/Apple, próximamente) |
+| `#/cobro` | `vista-cobro` (bienvenida) | — | Día de cobro del sueldo |
+| `#/ahorros` | `vista-ahorros` (bienvenida) | — | ¿Tienes ahorros aparte del sueldo? (sí/no) |
+| `#/ahorro-minimo` | `vista-ahorro-minimo` (bienvenida) | — | ¿Llegas al ahorro mínimo que calcula la app? |
 
 ### Fuera de la SPA
 - `acceso.html` Ã¢â‚¬â€ inicio de sesiÃƒÂ³n (usuario opcional si la cuenta no tiene nombre).

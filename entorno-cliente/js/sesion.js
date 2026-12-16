@@ -41,7 +41,7 @@ function tieneImporte(valor) {
 // Devuelve la página con su ruta, o null si ya está todo.
 function pasoOnboardingPendiente(cuenta) {
     if (!cuenta) {
-        return null;
+        return 'bienvenida.html#/inicio';
     }
     if (!cuenta.usuario) {
         return 'bienvenida.html#/nombre';
@@ -54,6 +54,16 @@ function pasoOnboardingPendiente(cuenta) {
     }
     if (!tieneImporte(cuenta.objetivoAhorro)) {
         return 'bienvenida.html#/ahorro';
+    }
+    if (!tieneImporte(cuenta.diaCobro)) {
+        return 'bienvenida.html#/cobro';
+    }
+    if (typeof cuenta.tieneAhorro !== 'boolean') {
+        return 'bienvenida.html#/ahorros';
+    }
+    // si dijo que sí tiene ahorros, falta saber si llega al mínimo que calcula la app
+    if (cuenta.tieneAhorro && typeof cuenta.ahorroSuficiente !== 'boolean') {
+        return 'bienvenida.html#/ahorro-minimo';
     }
     return null;
 }
@@ -82,12 +92,32 @@ function actualizarCabecera() {
 
     caja.textContent = '';
 
+    // foto y nombre en la cabecera: sin foto puesta se queda el avatar genérico de siempre (esta linea es nueva)
+    const fotoVisible = sesion && sesion.foto ? sesion.foto : 'img/perfil.svg'; // esta linea es nueva
+    document.querySelectorAll('.header__avatar, .sidebar__avatar').forEach(img => { // esta linea es nueva
+        img.src = fotoVisible; // esta linea es nueva
+    }); // esta linea es nueva
+    const nombreMovil = document.getElementById('enlace-nombre-movil'); // esta linea es nueva
+    if (nombreMovil) { // esta linea es nueva
+        nombreMovil.textContent = nombreVisible; // esta linea es nueva
+        nombreMovil.hidden = !sesion; // esta linea es nueva
+    } // esta linea es nueva
+    const fotoWeb = document.getElementById('foto-web'); // esta linea es nueva
+    if (fotoWeb) { // esta linea es nueva
+        fotoWeb.src = fotoVisible; // esta linea es nueva
+    } // esta linea es nueva
+    const enlaceFoto = document.getElementById('enlace-foto-web'); // esta linea es nueva
+    if (enlaceFoto) { // esta linea es nueva
+        enlaceFoto.hidden = !(sesion && sesion.foto); // esta linea es nueva
+    } // esta linea es nueva
+
     if (sesion === null) {
         return;
     }
 
-    const nombre = document.createElement('span');
+    const nombre = document.createElement('a'); // esta linea es nueva: el nombre lleva a Mi cuenta
     nombre.className = 'cabecera__usuario';
+    nombre.href = '#/mi-cuenta'; // esta linea es nueva
     nombre.textContent = nombreVisible;
 
     const salir = document.createElement('button');
@@ -109,15 +139,20 @@ function actualizarCabecera() {
     caja.appendChild(nombre);
     caja.appendChild(salir);
 
-    // la topbar de escritorio enseña la fecha de hoy y el nombre de usuario
-    const fechaWeb = document.querySelector('.header__fecha-web');
-    if (fechaWeb) {
-        const fecha = new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }).replace(', ', ' ');
-        const fechaCapitalizada = fecha.charAt(0).toUpperCase() + fecha.slice(1);
-        fechaWeb.textContent = sesion === null
-            ? fechaCapitalizada
-            : `${fechaCapitalizada} · ${nombreVisible}`;
-    }
+    // la topbar de escritorio enseña la fecha de hoy y el nombre como enlace a Mi cuenta (esta linea es nueva)
+    const fechaWeb = document.querySelector('.header__fecha-web'); // esta linea es nueva
+    if (fechaWeb) { // esta linea es nueva
+        const fecha = new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }).replace(', ', ' '); // esta linea es nueva
+        const fechaCapitalizada = fecha.charAt(0).toUpperCase() + fecha.slice(1); // esta linea es nueva
+        const fechaSpan = document.getElementById('cabecera-fecha-web'); // esta linea es nueva
+        const enlaceNombre = document.getElementById('enlace-nombre-web'); // esta linea es nueva
+        if (fechaSpan) { // esta linea es nueva
+            fechaSpan.textContent = fechaCapitalizada; // esta linea es nueva
+        } // esta linea es nueva
+        if (enlaceNombre) { // esta linea es nueva
+            enlaceNombre.textContent = sesion === null ? '' : nombreVisible; // esta linea es nueva
+        } // esta linea es nueva
+    } // esta linea es nueva
 }
 
 document.addEventListener('DOMContentLoaded', () => {

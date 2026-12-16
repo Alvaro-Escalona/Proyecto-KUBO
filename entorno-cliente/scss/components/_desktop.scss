@@ -46,6 +46,11 @@
     display: none;
   }
 
+  // El nombre junto al avatar solo existe en móvil; en escritorio va en la fecha-web
+  .header__nombre-movil {
+    display: none;
+  }
+
   // Contenedor más ancho: en 1440 ocupa de x=264 a x=1416 (1152 px), como los marcos web
   .o-container {
     inline-size: min(100% - 3rem, 72rem);
@@ -1926,6 +1931,9 @@
   }
 
   .resumen-crear__nombre {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2); /* icono y nombre en la misma línea */
     margin: var(--space-2) 0 0;
     font-size: var(--font-size-title-2);
     font-weight: var(--font-weight-bold);
@@ -1951,13 +1959,32 @@
   .pagina--crear .boton-cancelar { order: 7; }
 
   .pagina--crear .selector-iconos {
-    grid-template-columns: repeat(5, 3.5rem);
+    grid-template-columns: repeat(4, 3.5rem); /* 4 por fila también en escritorio: la tele queda en la segunda */
     gap: var(--space-4);
   }
 
   .pagina--crear .selector-icono {
     inline-size: 3.5rem;
     block-size: 3.5rem;
+  }
+
+  .pagina--apartar .selector-iconos {
+    grid-template-columns: repeat(4, 3.5rem);
+    gap: var(--space-4);
+  }
+
+  .pagina--apartar .selector-icono {
+    inline-size: 3.5rem;
+    block-size: 3.5rem;
+  }
+
+  // — Apartar Kubo en la SPA: formulario en tarjeta y resumen a la derecha —
+  // (la fila en sí vive en css/spa.css, porque .vista es display: contents)
+  .pagina--apartar .formulario-apartar {
+    padding: 2rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
   }
 
   .pagina--crear .chip-categoria:has(input:checked) {
@@ -1990,7 +2017,7 @@
     background-color: var(--color-surface);
   }
 
-  .apartar-iconos,
+  // el selector de iconos sí sale en apartar, como en crear (solo se oculta la nota)
   .apartar-nota {
     display: none;
   }
@@ -2125,6 +2152,24 @@
     margin-block-start: 0;
   }
 
+  // Splash y opciones de acceso: el título va centrado y grande como en el móvil,
+  // no pegado a la izquierda como el resto de cabeceras de escritorio
+  .auth-pagina .cabecera-bienvenida--movil {
+    align-items: center;
+    text-align: center;
+  }
+
+  .auth-pagina .cabecera-bienvenida--movil .cabecera-bienvenida__intro {
+    inline-size: 14.6875rem; /* 235 px: «a» salta a la segunda línea centrada */
+    font-size: var(--font-size-48);
+    line-height: var(--font-line-56);
+  }
+
+  .auth-pagina .cabecera-bienvenida--movil .cabecera-bienvenida__marca {
+    font-size: var(--font-size-128);
+    line-height: 9.4375rem;
+  }
+
   .auth-pagina .cabecera-pregunta {
     align-items: flex-start;
     margin-block-start: 0;
@@ -2149,17 +2194,17 @@
   }
 
   .auth-pagina .tarjeta-explicacion__texto {
-    inline-size: auto;
-    font-size: var(--font-size-title-2);
+    inline-size: min(34rem, 100%);
+    font-size: var(--font-size-36);
     font-weight: var(--font-weight-bold);
-    line-height: var(--font-line-title-2);
+    line-height: var(--font-line-42);
   }
 
   .auth-pagina .explicacion-sin-banco {
     margin-block-start: 2rem;
     color: var(--color-on-surface-variant);
-    font-size: var(--font-size-body);
-    line-height: var(--font-line-body);
+    font-size: var(--font-size-24);
+    line-height: var(--font-line-32);
   }
 
   .auth-pagina .registro-opciones {

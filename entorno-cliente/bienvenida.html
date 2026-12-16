@@ -27,6 +27,24 @@
 
   <main id="main" class="o-container auth-pagina">
 
+    <!-- Splash inicial: solo la marca; pasa solo a las opciones -->
+    <section class="vista" data-vista id="vista-inicio" hidden>
+      <h1 class="cabecera-bienvenida cabecera-bienvenida--nombre cabecera-bienvenida--movil"><span class="cabecera-bienvenida__intro">Bienvenido a</span><span class="cabecera-bienvenida__marca">KUBO</span></h1>
+    </section>
+
+    <!-- Opciones de acceso -->
+    <section class="vista" data-vista id="vista-opciones" hidden>
+      <h1 class="cabecera-bienvenida cabecera-bienvenida--nombre cabecera-bienvenida--movil"><span class="cabecera-bienvenida__intro">Bienvenido a</span><span class="cabecera-bienvenida__marca">KUBO</span></h1>
+      <div class="formulario formulario--pregunta opciones-acceso">
+        <p class="aviso" id="estado-opciones" role="status" aria-live="polite" hidden></p>
+        <button class="button button--secondary" type="button" id="opcion-iniciar-sesion">Iniciar sesión</button>
+        <button class="button button--secondary" type="button" id="opcion-registrarse">Registrarse</button>
+        <p class="formulario__separador" aria-hidden="true"><span>o</span></p>
+        <button class="button button--secondary" type="button" id="opcion-google" aria-disabled="true">Continuar con Google</button>
+        <button class="button button--secondary formulario__social" type="button" id="opcion-apple" aria-disabled="true">Continuar con Apple</button>
+      </div>
+    </section>
+
     <!-- 1. Nombre de usuario -->
     <section class="vista" data-vista id="vista-nombre" hidden>
       <h1 class="cabecera-bienvenida cabecera-bienvenida--nombre"><span class="cabecera-bienvenida__intro">Bienvenido a</span><span class="cabecera-bienvenida__marca">KUBO</span></h1>
@@ -102,7 +120,44 @@
       </form>
     </section>
 
-    <!-- 6. Carga antes de entrar en la app -->
+    <!-- 6. Día de cobro -->
+    <section class="vista" data-vista id="vista-cobro" hidden>
+      <h1 class="cabecera-pregunta"><span class="cabecera-pregunta__marca">KUBO</span><span class="cabecera-pregunta__texto">¿Qué día cobras?</span></h1>
+      <p class="auth-subtitulo u-desktop-only">El día del mes en que te entra el sueldo. Así la app sabe desde cuándo hay dinero.</p>
+      <form class="formulario formulario--pregunta" id="form-cobro" novalidate>
+        <div class="field field--primero">
+          <label class="field__label u-visually-hidden" for="dia-cobro">Día de cobro</label>
+          <input class="input input--pregunta" id="dia-cobro" name="dia-cobro" type="text" inputmode="numeric" maxlength="2" placeholder="Por ejemplo 25" autocomplete="off" aria-describedby="error-dia-cobro">
+          <p class="field__error" id="error-dia-cobro" aria-live="polite"></p>
+        </div>
+        <p class="aviso" id="estado-cobro" role="status" aria-live="polite" hidden></p>
+        <button class="button button--empezar" type="submit">Siguiente</button>
+      </form>
+    </section>
+
+    <!-- 7. ¿Tienes ahorros? -->
+    <section class="vista" data-vista id="vista-ahorros" hidden>
+      <h1 class="cabecera-pregunta"><span class="cabecera-pregunta__marca">KUBO</span><span class="cabecera-pregunta__texto">¿Tienes ahorros aparte del sueldo?</span></h1>
+      <p class="auth-subtitulo u-desktop-only">Solo para saber si tienes margen cuando un mes se descontrola.</p>
+      <div class="formulario formulario--pregunta">
+        <p class="aviso" id="estado-ahorros" role="status" aria-live="polite" hidden></p>
+        <button class="button button--empezar" type="button" id="ahorros-si">Sí, tengo algo ahorrado</button>
+        <button class="button button--empezar" type="button" id="ahorros-no">No, no tengo ahorros</button>
+      </div>
+    </section>
+
+    <!-- 8. Umbral de ahorro: ¿llega a cubrir los días sin datos? -->
+    <section class="vista" data-vista id="vista-ahorro-minimo" hidden>
+      <h1 class="cabecera-pregunta"><span class="cabecera-pregunta__marca">KUBO</span><span class="cabecera-pregunta__texto">¿Tienes al menos <span id="umbral-ahorro">0 €</span> ahorrados?</span></h1>
+      <p class="auth-subtitulo u-desktop-only">Es el dinero que cubre los días del mes que ya han pasado y de los que no tenemos datos.</p>
+      <div class="formulario formulario--pregunta">
+        <p class="aviso" id="estado-ahorro-minimo" role="status" aria-live="polite" hidden></p>
+        <button class="button button--empezar" type="button" id="umbral-si">Sí, tengo al menos esa cantidad</button>
+        <button class="button button--empezar" type="button" id="umbral-no">No llego a esa cantidad</button>
+      </div>
+    </section>
+
+    <!-- 9. Carga antes de entrar en la app -->
     <section class="vista" data-vista id="vista-carga" hidden>
       <h1 class="cargando-titulo" id="cargando-titulo">Bienvenido de nuevo</h1>
       <div class="cargando-linea" aria-hidden="true"></div>
@@ -115,6 +170,8 @@
   <script src="js/sesion.js"></script>
   <script src="js/almacen.js"></script>
   <script src="js/validacion.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/periodo.js"></script>
   <script src="js/router.js"></script>
   <script src="js/bienvenida.js"></script>
 </body>

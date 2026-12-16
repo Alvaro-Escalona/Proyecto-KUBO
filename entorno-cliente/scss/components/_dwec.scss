@@ -91,6 +91,7 @@
   font-size: var(--font-size-body-sm);
   font-weight: var(--font-weight-bold);
   color: var(--color-on-primary);
+  text-decoration: none; /* el nombre es ahora un enlace a Mi cuenta */
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -176,6 +177,12 @@ button.sidebar__enlace {
   display: none; // esta linea es nueva
 }
 
+// hidden gana siempre: hay reglas de escritorio (.pagina--revision .card--aprende) que fuerzan
+// display:grid y dejaban a la vista tarjetas que el JS oculta (esta linea es nueva)
+[hidden] {
+  display: none !important; // esta linea es nueva
+}
+
 // En escritorio, las tarjetas de kubo no se estiran con el alto sobrante: lo absorbe la de saldo (esta linea es nueva)
 .pagina--principal .principal-columna .section {
   flex: none; // esta linea es nueva
@@ -211,6 +218,20 @@ button.sidebar__enlace {
 
 .pagina--principal .principal-lateral .o-cluster {
   flex: none; // esta linea es nueva
+}
+
+// Tarjeta amarilla del sidebar: la cifra manda sin gritar (16 px de texto normal, en negrita) (esta linea es nueva)
+.sidebar .sidebar__ahorro-texto strong {
+  font-family: var(--font-family-interface); // esta linea es nueva
+  font-size: var(--font-size-body); // esta linea es nueva
+  font-weight: var(--font-weight-bold); // esta linea es nueva
+  line-height: var(--font-line-body-sm); // esta linea es nueva
+}
+
+// Título de la tarjeta amarilla del sidebar: entero en mayúsculas y un punto mayor (esta linea es nueva)
+.sidebar .sidebar__ahorro-titulo {
+  font-size: var(--font-size-body-sm); // esta linea es nueva
+  text-transform: uppercase; // esta linea es nueva
 }
 
 // Formularios de DWEC (Registrarse / Contacto): etiqueta visible, campo píldora de kubo-movil y ayudas

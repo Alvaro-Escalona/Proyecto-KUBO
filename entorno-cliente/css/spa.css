@@ -26,3 +26,28 @@
 .main-nav__link[aria-current="page"] .main-nav__icon--inactivo {
     display: none;
 }
+
+/* Apartar en la SPA: formulario y tarjeta de resumen en fila en escritorio,
+   saltando a dos filas si no caben (aquí sí, porque esta hoja sin capas
+   manda sobre .vista, que es display: contents) */
+@media (width >= 36rem), (hover: hover) and (pointer: fine) {
+    .pagina--apartar #vista-apartar-kubo:not([hidden]) {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-6);
+        align-items: start;
+    }
+
+    .pagina--apartar .vista-cabecera-fila {
+        flex: 1 1 100%;
+    }
+
+    .pagina--apartar .formulario-apartar {
+        flex: 1 1 26rem;
+        min-inline-size: 0;
+    }
+
+    .pagina--apartar .resumen-crear {
+        flex: 0 1 24rem;
+    }
+}

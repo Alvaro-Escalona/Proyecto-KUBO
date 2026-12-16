@@ -38,6 +38,31 @@ function iniciarRevision() {
         return datosUsuario(sesion).disponibleMes;
     }
 
+    // la cabecera de Revisión vive dentro de la vista de la SPA o del main de revision.html
+    function cabeceraRevision() {
+        const vista = document.querySelector('#vista-revision') || document.querySelector('.pagina--revision');
+        return vista ? vista.querySelector('.pagina-cabecera') : null;
+    }
+
+    // sin datos de un mes anterior la página queda con un único mensaje; con datos, vuelve la cabecera normal
+    function pintarCabecera(vacia) {
+        const cabecera = cabeceraRevision();
+        if (!cabecera) {
+            return;
+        }
+        const titulo = cabecera.querySelector('.pagina-titulo');
+        const subtitulo = cabecera.querySelector('.pagina-subtitulo');
+        if (vacia) {
+            cabecera.classList.remove('u-desktop-only');
+            if (titulo) titulo.textContent = 'Disponible en el mes siguiente';
+            if (subtitulo) subtitulo.textContent = 'Todavía no hay gastos de un mes anterior para comparar.';
+        } else {
+            cabecera.classList.add('u-desktop-only');
+            if (titulo) titulo.textContent = 'Un gasto ha variado';
+            if (subtitulo) subtitulo.textContent = 'Revisa el ajuste de este mes y elige de dónde sale la diferencia.';
+        }
+    }
+
     async function pintar() {
         try {
             const gastos = await obtenerTodos('gastos');
@@ -51,16 +76,17 @@ function iniciarRevision() {
                 if (cifraPrevisto) cifraPrevisto.textContent = '—';
                 if (cifraReal) cifraReal.textContent = '—';
                 if (cifraDiferencia) cifraDiferencia.textContent = '—';
-                if (informeCifra) informeCifra.textContent = 'Sin datos de revisión todavía: vuelve el mes que viene.';
+                if (informeCifra) informeCifra.textContent = '—';
 
-                const opciones = document.querySelector('.opciones-lista');
-                if (opciones) opciones.hidden = true;
-                const panel = document.querySelector('#panel-kubos');
-                if (panel) panel.hidden = true;
-                const aprende = document.querySelector('.card--aprende');
-                if (aprende) aprende.hidden = true;
-                const pregunta = document.querySelector('#restar-title');
-                if (pregunta) pregunta.hidden = true;
+                // el primer mes no hay nada que comparar: no se enseña ninguna tarjeta (esta linea es nueva)
+                document.querySelectorAll('.card--informe, .revision-cifras, .opciones-lista, #panel-kubos, .card--aprende')
+                    .forEach(tarjeta => { tarjeta.hidden = true; }); // esta linea es nueva
+                const tituloRestar = document.querySelector('#restar-title'); // esta linea es nueva
+                if (tituloRestar && tituloRestar.closest('section')) { // esta linea es nueva
+                    tituloRestar.closest('section').hidden = true; // esta linea es nueva
+                } // esta linea es nueva
+
+                pintarCabecera(true); // esta linea es nueva
                 return;
             }
 
@@ -70,6 +96,39 @@ function iniciarRevision() {
                 .filter(gasto => String(gasto.fecha).slice(0, 7) !== mesActual)
                 .reduce((total, gasto) => total + (Number(gasto.importe) || 0), 0);
             const diferencia = real - previsto;
+
+            pintarCabecera(false); // esta linea es nueva
+
+            // «Aprende para …» espera al desglose de gastos fijos: sin ese dato no hay mensaje honesto (esta linea es nueva)
+            const aprende = document.querySelector('.card--aprende'); // esta linea es nueva
+            if (aprende) aprende.hidden = true; // esta linea es nueva
+
+            // la tarjeta móvil, la píldora y la pregunta llevan el mes y el importe reales (esta linea es nueva)
+            const mesAnteriorLargo = new Date(hoy.getFullYear(), hoy.getMonth() - 1, 1)
+                .toLocaleDateString('es-ES', { month: 'long' }).toUpperCase(); // esta linea es nueva
+            const tituloInforme = document.querySelector('#informe-title'); // esta linea es nueva
+            if (tituloInforme) tituloInforme.textContent = `REVISIÓN · ${mesAnteriorLargo}`; // esta linea es nueva
+            const tituloRestar = document.querySelector('#restar-title'); // esta linea es nueva
+            if (tituloRestar) { // esta linea es nueva
+                tituloRestar.textContent = diferencia > 0 // esta linea es nueva
+                    ? `¿De dónde restamos esos ${formatearEuros(diferencia)}?` // esta linea es nueva
+                    : 'La previsión cubrió el mes'; // esta linea es nueva
+            } // esta linea es nueva
+            const pildoraInforme = document.querySelector('.card--informe .mensaje-ritmo'); // esta linea es nueva
+            if (pildoraInforme) { // esta linea es nueva
+                pildoraInforme.classList.toggle('mensaje-ritmo--error', diferencia > 0); // esta linea es nueva
+                pildoraInforme.classList.toggle('mensaje-ritmo--success', diferencia <= 0); // esta linea es nueva
+                const textoPildora = pildoraInforme.querySelector('.mensaje-ritmo__texto'); // esta linea es nueva
+                if (textoPildora) { // esta linea es nueva
+                    textoPildora.textContent = diferencia > 0 // esta linea es nueva
+                        ? `${formatearEuros(diferencia)} más de lo previsto` // esta linea es nueva
+                        : `${formatearEuros(Math.abs(diferencia))} menos de lo previsto`; // esta linea es nueva
+                } // esta linea es nueva
+            } // esta linea es nueva
+            const tituloPanel = document.querySelector('#revision-kubos-titulo'); // esta linea es nueva
+            if (tituloPanel && diferencia > 0) { // esta linea es nueva
+                tituloPanel.textContent = `Elige de qué Kubo restar los ${formatearEuros(diferencia)}:`; // esta linea es nueva
+            } // esta linea es nueva
 
             // marcar la opción recomendada cuando hay diferencia positiva
             const botones = document.querySelectorAll('.card--opcion');
@@ -82,8 +141,9 @@ function iniciarRevision() {
             });
 
             if (diferencia > 0) {
+                const saldoColchonActual = saldoColchon(sesion, new Date()); // esta linea es nueva: fondo acumulado, no solo el apartado del mes
                 let recomendado = 'colchon';
-                if (datos.colchon < diferencia) {
+                if (saldoColchonActual.disponible < diferencia) { // esta linea es nueva
                     recomendado = 'kubo';
                 }
 
@@ -111,10 +171,46 @@ function iniciarRevision() {
 
                 // descripciones con datos reales
                 if (descColchon) {
-                    descColchon.textContent = datos.colchon >= diferencia
-                        ? `Quedan ${formatearEuros(datos.colchon - diferencia)} de colchón y tu semana no cambia`
+                    descColchon.textContent = saldoColchonActual.disponible >= diferencia // esta linea es nueva
+                        ? `Quedan ${formatearEuros(saldoColchonActual.disponible - diferencia)} de colchón y tu semana no cambia` // esta linea es nueva
                         : 'El colchón no cubre la diferencia';
                 }
+                // elegir Colchón sí guarda el uso; si no se pulsa, el fondo no cambia (esta linea es nueva)
+                if (botonColchon) { // esta linea es nueva
+                    botonColchon.addEventListener('click', async () => { // esta linea es nueva
+                        const cuenta = leerSesion(); // esta linea es nueva
+                        if (!cuenta || cuenta.id === undefined) { // esta linea es nueva
+                            return; // esta linea es nueva
+                        } // esta linea es nueva
+                        const saldoAhora = saldoColchon(cuenta, new Date()); // esta linea es nueva
+                        if (cuenta.colchonMes === claveMes(new Date()) && saldoAhora.usadoMes > 0) { // esta linea es nueva
+                            if (descColchon) { // esta linea es nueva
+                                descColchon.textContent = `Colchón aplicado: quedan ${formatearEuros(saldoAhora.disponible)} de colchón`; // esta linea es nueva
+                            } // esta linea es nueva
+                            return; // esta linea es nueva
+                        } // esta linea es nueva
+                        if (diferencia <= 0 || saldoAhora.disponible < diferencia) { // esta linea es nueva
+                            return; // esta linea es nueva
+                        } // esta linea es nueva
+                        try { // esta linea es nueva
+                            const actualizada = await parchear('usuarios', cuenta.id, { // esta linea es nueva
+                                colchonUsadoTotal: Math.round(((Number(cuenta.colchonUsadoTotal) || 0) + diferencia) * 100) / 100, // esta linea es nueva
+                                colchonUsadoMes: diferencia, // esta linea es nueva
+                                colchonMes: claveMes(new Date()) // esta linea es nueva
+                            }); // esta linea es nueva
+                            guardarSesion({ ...cuenta, ...actualizada }); // esta linea es nueva
+                            botonColchon.disabled = true; // esta linea es nueva
+                            if (descColchon) { // esta linea es nueva
+                                descColchon.textContent = `Colchón aplicado: quedan ${formatearEuros(saldoAhora.disponible - diferencia)} de colchón`; // esta linea es nueva
+                            } // esta linea es nueva
+                            if (typeof actualizarSidebar === 'function') { // esta linea es nueva
+                                actualizarSidebar('colchon'); // esta linea es nueva
+                            } // esta linea es nueva
+                        } catch (error) { // esta linea es nueva
+                            console.error('No se pudo aplicar el colchón:', error); // esta linea es nueva
+                        } // esta linea es nueva
+                    }); // esta linea es nueva
+                } // esta linea es nueva
                 const descFlexibles = document.querySelector('#opcion-flexibles-desc');
                 if (descFlexibles) {
                     const semanaRestante = datos.disponibleMes / 4 - diferencia;

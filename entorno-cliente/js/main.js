@@ -28,13 +28,89 @@ function avisoLi(texto) {
 // fecha local en formato AAAA-MM-DD (esta linea es nueva)
 // toISOString se va a UTC: a medianoche el lunes saldría como domingo
 function aISO(fecha) { // esta linea es nueva
-    const anio = fecha.getFullYear(); // esta linea es nueva
-    const mes = String(fecha.getMonth() + 1).padStart(2, '0'); // esta linea es nueva
-    const dia = String(fecha.getDate()).padStart(2, '0'); // esta linea es nueva
-    return `${anio}-${mes}-${dia}`; // esta linea es nueva
+    return fechaLocalISO(fecha); // esta linea es nueva: la función vive en js/periodo.js
 } // esta linea es nueva
 
-// pintar la portada
+// barra lateral: mes del presupuesto siempre, y la tarjeta amarilla cambia según
+// la vista (clave: 'ahorro' | 'movimientos' | 'colchon' | 'revision')
+function pintarSidebar(resumen, clave, numeroGastos) {
+    const sesion = leerSesion();
+    const mesDelPeriodo = mesMayoritarioDelPeriodo(resumen.periodo);
+    const mesLargo = mesDelPeriodo.fecha.toLocaleDateString('es-ES', { month: 'long' }).toUpperCase();
+    const mesCorto = mesDelPeriodo.fecha.toLocaleDateString('es-ES', { month: 'short' }).toUpperCase().replace('.', '') + '.';
+
+    const presupuestoSidebar = document.querySelector('.sidebar__presupuesto');
+    if (presupuestoSidebar) {
+        presupuestoSidebar.textContent = `PRESUPUESTO · ${mesLargo}`;
+    }
+
+    const ahorroTitulo = document.querySelector('.sidebar__ahorro-titulo');
+    const ahorroTexto = document.querySelector('.sidebar__ahorro-texto');
+    const tarjetaAhorro = document.querySelector('.sidebar__ahorro');
+    if (!ahorroTitulo || !ahorroTexto) {
+        return;
+    }
+
+    let titulo = `AHORRO · ${mesCorto}`;
+    let texto = '';
+    let etiqueta = `Ahorro de ${mesDelPeriodo.fecha.toLocaleDateString('es-ES', { month: 'long' })}`;
+
+    if (clave === 'movimientos') {
+        const numero = numeroGastos || 0;
+        titulo = 'Este mes';
+        texto = `<strong>${numero} ${numero === 1 ? 'gasto' : 'gastos'}</strong>`;
+        etiqueta = 'Gastos de este mes';
+    } else if (clave === 'colchon') {
+        const saldo = saldoColchon(sesion, new Date());
+        titulo = 'Colchón de imprevistos';
+        if (saldo.usadoMes > 0) {
+            const antes = Math.round((saldo.disponible + saldo.usadoMes) * 100) / 100;
+            texto = `<strong>${formatearEuros(antes)} → ${formatearEuros(saldo.disponible)}</strong>`
+                + `<br>${formatearEuros(saldo.usadoMes)} usados este mes`;
+        } else {
+            texto = `<strong>${formatearEuros(saldo.disponible)}</strong> intacto este mes`
+                + `<br>Objetivo: ${formatearEuros(saldo.objetivo)}`;
+        }
+        etiqueta = 'Colchón de imprevistos';
+    } else if (clave === 'revision') {
+        const fechaRevision = proximaRevision(new Date(), sesion && sesion.diaCobro);
+        const fechaLarga = fechaRevision.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' });
+        titulo = 'Próxima revisión';
+        texto = `<strong>${fechaLarga}</strong><br>5 minutos, una vez al mes`;
+        etiqueta = `Próxima revisión el ${fechaLarga}`;
+    } else {
+        const porcentaje = resumen.objetivoAhorro > 0
+            ? Math.round((resumen.ahorroMesActual / resumen.objetivoAhorro) * 100)
+            : 0;
+        texto = `${formatearEuros(resumen.ahorroMesActual)} de ${formatearEuros(resumen.objetivoAhorro)}<br>${porcentaje} % · Sem. ${resumen.semana.actual}/${resumen.semana.total}`;
+    }
+
+    ahorroTitulo.textContent = titulo;
+    ahorroTexto.innerHTML = texto;
+    if (tarjetaAhorro) {
+        tarjetaAhorro.setAttribute('aria-label', etiqueta);
+    }
+}
+
+// llamada común desde el alEntrar de cada ruta (y desde Mi mes al guardar un dato)
+async function actualizarSidebar(clave = 'ahorro') {
+    const sesion = leerSesion();
+    if (!sesion) {
+        return;
+    }
+    try {
+        let numeroGastos = 0;
+        if (clave === 'movimientos') {
+            const gastos = await obtenerTodos('gastos');
+            const mesEnCurso = fechaLocalISO(new Date()).slice(0, 7);
+            numeroGastos = gastos.filter(gasto => String(gasto.fecha).slice(0, 7) === mesEnCurso).length;
+        }
+        pintarSidebar(calcularResumenUsuario(sesion), clave, numeroGastos);
+    } catch (error) {
+        console.error('No se pudo actualizar el sidebar:', error);
+    }
+}
+
 // pintar la portada
 async function pintarPortada() {
     const caja = document.querySelector('#kubos-portada');
@@ -44,7 +120,7 @@ async function pintarPortada() {
     try {
         const sesion = leerSesion();
         const resumen = calcularResumenUsuario(sesion);
-        const presupuestos = presupuestosKubos(resumen.disponibleMes, resumen.margen);
+        const presupuestos = presupuestosKubos(resumen.disponiblePeriodo, resumen.margen);
 
         const { kubos: kubosApi, registros, kubosConFecha } = await cargarDatos();
         const kubos = kubosApi.map(kubo =>
@@ -61,8 +137,12 @@ async function pintarPortada() {
         const lunesSemana = new Date(hoy);
         lunesSemana.setDate(hoy.getDate() - (diasSemana - 1));
         const lunesISO = aISO(lunesSemana); // esta linea es nueva: antes toISOString
+        // en el período de transición la semana empieza el día del alta, no el lunes (esta linea es nueva)
+        const desdeSemanaISO = resumen.periodo.inicioPlan.getTime() > lunesSemana.getTime()
+            ? aISO(resumen.periodo.inicioPlan)
+            : lunesISO;
         const gastadoSemana = (registros || [])
-            .filter(gasto => gasto.fecha >= lunesISO && gasto.fecha <= hoyISO)
+            .filter(gasto => gasto.fecha >= desdeSemanaISO && gasto.fecha <= hoyISO)
             .reduce((total, gasto) => total + (Number(gasto.importe) || 0), 0);
 
         const restanteSemana = resumen.disponibleSemana - gastadoSemana;
@@ -80,14 +160,16 @@ async function pintarPortada() {
             ritmoDiario.textContent = `≈ ${formatearEuros(ritmoDiarioValor)}`; // esta linea es nueva: antes ~
         }
 
-        const loQueTocaHastaHoy = resumen.disponibleSemana * (diasSemana / 7);
+        const loQueTocaHastaHoy = resumen.disponibleSemana *
+            (diasTranscurridosDeSemana(hoy, resumen.periodo) / Math.max(1, resumen.diasSemanaPeriodo));
         resumen.buenRitmo = gastadoSemana <= loQueTocaHastaHoy;
 
         // tu ritmo diario: media real de la semana (gastado ÷ días transcurridos),
         // que es con lo que se compara el ritmo diario objetivo de la píldora (esta linea es nueva)
         const llevasDia = document.querySelector('#llevas-dia'); // esta linea es nueva
         if (llevasDia) { // esta linea es nueva
-            const tuRitmoDiario = diasSemana > 0 ? gastadoSemana / diasSemana : 0; // esta linea es nueva
+            const diasTranscurridos = diasTranscurridosDeSemana(hoy, resumen.periodo); // esta linea es nueva
+            const tuRitmoDiario = diasTranscurridos > 0 ? gastadoSemana / diasTranscurridos : 0; // esta linea es nueva
             llevasDia.textContent = `≈ ${formatearEuros(tuRitmoDiario)}`; // esta linea es nueva: antes ~
         } // esta linea es nueva
         const saldoFechaWeb = document.querySelector('.saldo-fecha-web');
@@ -117,7 +199,14 @@ async function pintarPortada() {
             ? Math.round((resumen.ahorroMesActual / resumen.objetivoAhorro) * 100)
             : 0;
 
-        document.querySelector('#ahorro-colchon').textContent = formatearEuros(resumen.colchon);
+        // la portada enseña el fondo acumulado del colchón, no solo el apartado del mes (esta linea es nueva)
+        document.querySelector('#ahorro-colchon').textContent = formatearEuros(resumen.colchonSaldo); // esta linea es nueva
+        const colchonPie = document.querySelector('#colchon-pie'); // esta linea es nueva
+        if (colchonPie) { // esta linea es nueva
+            colchonPie.textContent = resumen.colchonUsadoMes > 0
+                ? `${formatearEuros(resumen.colchonUsadoMes)} usados este mes`
+                : 'Intacto este mes';
+        } // esta linea es nueva
         document.querySelector('#ahorro-mes').textContent = formatearEuros(resumen.ahorroMesActual);
         document.querySelector('#ahorro-mes-meta').textContent = `de ${formatearEuros(resumen.objetivoAhorro)} · ${porcentaje}%`;
 
@@ -234,7 +323,7 @@ async function pintarPortada() {
                 }
             } else {
                 tarjetaFactura.hidden = false;
-                const previstoFactura = resumen.disponibleMes;
+                const previstoFactura = resumen.disponiblePeriodo;
                 const realFactura = gastosMesAnterior.reduce((total, gasto) => total + (Number(gasto.importe) || 0), 0);
                 const diferenciaFactura = realFactura - previstoFactura;
 
@@ -253,24 +342,8 @@ async function pintarPortada() {
             }
         }
 
-        // sidebar: presupuesto y ahorro con el mes actual y los datos reales
-        const mesLargo = new Date().toLocaleDateString('es-ES', { month: 'long' }).toUpperCase();
-        const mesCorto = new Date().toLocaleDateString('es-ES', { month: 'short' }).toUpperCase().replace('.', '') + '.';
-
-        const presupuestoSidebar = document.querySelector('.sidebar__presupuesto');
-        if (presupuestoSidebar) {
-            presupuestoSidebar.textContent = `PRESUPUESTO · ${mesLargo}`;
-        }
-
-        const ahorroTitulo = document.querySelector('.sidebar__ahorro-titulo');
-        if (ahorroTitulo) {
-            ahorroTitulo.textContent = `AHORRO · ${mesCorto}`;
-        }
-
-        const ahorroTexto = document.querySelector('.sidebar__ahorro-texto');
-        if (ahorroTexto) {
-            ahorroTexto.innerHTML = `${formatearEuros(resumen.ahorroMesActual)} de ${formatearEuros(resumen.objetivoAhorro)}<br>${porcentaje} % · Sem. ${resumen.semana.actual}/${resumen.semana.total}`;
-        }
+        // sidebar: presupuesto y ahorro con el mes que tiene más días del período (esta linea es nueva)
+        actualizarSidebar('ahorro'); // esta linea es nueva
     } catch (error) {
         limpiarHTML(caja);
         caja.appendChild(avisoLi(`No se pudo cargar la portada: ${error.message}`));
@@ -286,7 +359,7 @@ async function pintarKubos() {
     try {
         const sesionKubos = leerSesion();
         const resumenKubos = calcularResumenUsuario(sesionKubos);
-        const presupuestosKubosUsuario = presupuestosKubos(resumenKubos.disponibleMes, resumenKubos.margen);
+        const presupuestosKubosUsuario = presupuestosKubos(resumenKubos.disponiblePeriodo, resumenKubos.margen);
         const { kubos: kubosApi, registros, kubosConFecha } = await cargarDatos();
         const kubos = kubosApi.map(kubo =>
             ['comida', 'ocio', 'transporte'].includes(kubo.id)
@@ -316,7 +389,7 @@ async function pintarKubos() {
             cajaKubos.appendChild(etiqueta);
         });
 
-        const presupuestoTotal = resumenKubos.disponibleMes;
+        const presupuestoTotal = resumenKubos.disponiblePeriodo;
 
         let gastadoTotal = 0;
         registros.forEach(registro => {
@@ -352,6 +425,9 @@ async function pintarKubos() {
         kubosConFecha.forEach(kuboFecha => {
             listaFecha.appendChild(envolverLi(crearTarjetaFecha(kuboFecha)));
         });
+
+        // la barra lateral no se queda con el mes de otro día (esta linea es nueva)
+        actualizarSidebar('movimientos'); // esta linea es nueva
     } catch (error) {
         limpiarHTML(lista);
         lista.appendChild(avisoLi(`No se pudieron cargar los kubos: ${error.message}`));
@@ -370,8 +446,14 @@ async function pintarDetalle(id) {
     contenedor.appendChild(cargando);
 
     try {
-        const { registros, resumen } = await cargarDatos();
-        const kubo = await obtenerPorId('kubos', kuboId);
+        const { registros } = await cargarDatos();
+        const sesion = leerSesion();
+        const resumenUsuario = calcularResumenUsuario(sesion);
+        const presupuestos = presupuestosKubos(resumenUsuario.disponiblePeriodo, resumenUsuario.margen);
+        const kuboApi = await obtenerPorId('kubos', kuboId);
+        const kubo = ['comida', 'ocio', 'transporte'].includes(kuboApi.id)
+            ? { ...kuboApi, presupuesto: presupuestos[kuboApi.id] || 0 }
+            : kuboApi;
 
         limpiarHTML(contenedor);
 
@@ -396,13 +478,13 @@ async function pintarDetalle(id) {
             iconoTitulo.replaceWith(iconoNuevo); // esta linea es nueva
         } // esta linea es nueva
 
-        contenedor.appendChild(crearTarjetaKubo(kubo, registros, false, false, resumen));
+        contenedor.appendChild(crearTarjetaKubo(kubo, registros, false, false, resumenUsuario));
 
-        // guardamos los gastos del kubo agrupados por semana
+        // guardamos los gastos del kubo agrupados por semana y mes
         const porSemana = {};
         registros.forEach(registro => {
             if (registro.kuboId === kubo.id) {
-                const semana = numeroSemana(registro.fecha);
+                const semana = claveSemana(registro.fecha);
                 if (!porSemana[semana]) {
                     porSemana[semana] = [];
                 }
@@ -410,8 +492,8 @@ async function pintarDetalle(id) {
             }
         });
 
-        // de la semana más nueva a la más vieja
-        const semanas = Object.keys(porSemana).sort((a, b) => b - a);
+        // de la semana más nueva a la más vieja; la clave empieza por año y mes
+        const semanas = Object.keys(porSemana).sort((a, b) => b.localeCompare(a));
 
         if (semanas.length === 0) {
             const vacio = document.createElement('p');
@@ -430,7 +512,8 @@ async function pintarDetalle(id) {
 
             const titulo = document.createElement('h2');
             titulo.className = 'text text--semana';
-            titulo.textContent = `Semana ${semana} · ${rangoSemana(semana)}`;
+            const numero = Number(semana.split('-')[2]);
+            titulo.textContent = `Semana ${numero} · ${rangoSemana(semana)}`;
 
             let total = 0;
             porSemana[semana].forEach(registro => {
@@ -464,11 +547,15 @@ async function pintarDetalle(id) {
     }
 }
 
-// el rango de días de una semana: "del 9 al 15 nov"
+// rango real de los bloques semanales dentro de su mes: "del 15 al 21 dic"
 function rangoSemana(semana) {
-    const num = Number(semana);
-    const primero = 2 + (num - 1) * 7;
-    return `del ${primero} al ${primero + 6} nov`;
+    const [anio, mes, numero] = semana.split('-').map(Number);
+    const primero = (numero - 1) * 7 + 1;
+    const ultimo = Math.min(primero + 6, new Date(anio, mes, 0).getDate());
+    const nombreMes = new Date(anio, mes - 1, 1)
+        .toLocaleString('es-ES', { month: 'short' })
+        .replace('.', '');
+    return `del ${primero} al ${ultimo} ${nombreMes}`;
 }
 
 const NOMBRES_DIA = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
@@ -482,21 +569,11 @@ function calcularResumenUsuario(sesion) {
     const libre = ingresos - gastosFijos - objetivoAhorro;
     const margen = ingresos > 0 ? libre / ingresos : 0;
 
-    let porcentajeColchon = 0;
-    if (libre > 0) {
-        if (margen >= 0.4) {
-            porcentajeColchon = 0.10;
-        } else if (margen >= 0.2) {
-            porcentajeColchon = 0.06;
-        } else if (margen >= 0.1) {
-            porcentajeColchon = 0.04;
-        } else {
-            porcentajeColchon = 0.02;
-        }
-    }
-
-    const colchon = Math.round(libre * porcentajeColchon * 100) / 100;
-    const disponibleMes = Math.round((libre - colchon) * 100) / 100;
+    // el dinero sale del período (modelo B en js/periodo.js): transición el primer mes y mes natural después (esta linea es nueva)
+    const periodo = periodoDeCuenta(sesion, new Date()); // esta linea es nueva
+    const colchon = colchonDelCiclo(sesion); // esta linea es nueva: apartado mensual del fondo
+    const saldoDelColchon = saldoColchon(sesion, new Date()); // esta linea es nueva: fondo acumulado
+    const disponiblePeriodo = periodo.disponiblePeriodo; // esta linea es nueva
 
     const hoy = new Date();
     const year = hoy.getFullYear();
@@ -510,17 +587,12 @@ function calcularResumenUsuario(sesion) {
     const domingo = new Date(lunes);
     domingo.setDate(lunes.getDate() + 6);
 
-    let daysInWeekInMonth = 0;
-    for (let i = 0; i < 7; i++) {
-        const dia = new Date(lunes);
-        dia.setDate(lunes.getDate() + i);
-        if (dia.getMonth() === month && dia.getFullYear() === year) {
-            daysInWeekInMonth += 1;
-        }
-    }
+    // solo cuentan los días de esta semana que caen dentro del período de cobro (esta linea es nueva)
+    const diasSemanaPeriodo = diasDeSemanaEnPeriodo(hoy, periodo); // esta linea es nueva
 
-    const disponibleSemana = daysInMonth > 0
-        ? Math.round((disponibleMes / daysInMonth) * daysInWeekInMonth * 100) / 100
+    // el disponible se reparte entre los días que se planifican (23 en el período de transición)
+    const disponibleSemana = periodo.diasPlan > 0
+        ? Math.round((disponiblePeriodo / periodo.diasPlan) * diasSemanaPeriodo * 100) / 100
         : 0;
 
     const semanaActual = Math.min(5, Math.ceil(hoy.getDate() / 7));
@@ -537,12 +609,17 @@ function calcularResumenUsuario(sesion) {
         objetivoAhorro,
         ahorroMesActual,
         colchon,
-        colchonObjetivo: 300,
-        colchonPorcentaje: porcentajeColchon,
+        colchonSaldo: saldoDelColchon.disponible, // esta linea es nueva: fondo acumulado enseñado en la portada
+        colchonUsadoMes: saldoDelColchon.usadoMes, // esta linea es nueva
+        colchonObjetivo: saldoDelColchon.objetivo, // esta linea es nueva
+        colchonPorcentaje: libre > 0 ? porcentajeColchonDeCuenta(sesion) : 0, // esta linea es nueva
         margen,
         libre,
-        disponibleMes,
+        disponiblePeriodo, // esta linea es nueva: antes disponibleMes
+        disponibleCiclo: periodo.disponibleCiclo, // esta linea es nueva
         disponibleSemana,
+        periodo, // esta linea es nueva
+        diasSemanaPeriodo, // esta linea es nueva
         // buenRitmo ya no viene fijo: lo calcula pintarPortada con el gasto real de la semana
         semana: {
             actual: semanaActual,
