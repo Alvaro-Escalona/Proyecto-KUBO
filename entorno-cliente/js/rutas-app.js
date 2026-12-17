@@ -2,6 +2,7 @@
 /* global iniciarRegistro */
 /* global iniciarMiMes */
 /* global iniciarMiCuenta */
+/* global cargarSaldosOrigenReales */
 // rutas de la app (SPA) y puesta en marcha del enrutador.
 // La clase Router vive en js/router.js; aquí solo se configura la app.
 
@@ -64,7 +65,12 @@ const enrutador = new Router({
             clasesMain: 'o-container o-stack pagina--apartar',
             cabecera: { semana: 'APARTAR KUBO', fecha: '' },
             botonRegistro: true,
-            alEntrar: () => actualizarSidebar('movimientos')
+            alEntrar: () => {
+                actualizarSidebar('movimientos');
+                if (typeof cargarSaldosOrigenReales === 'function') {
+                    cargarSaldosOrigenReales();
+                }
+            }
         },
         {
             ruta: '#/registro',

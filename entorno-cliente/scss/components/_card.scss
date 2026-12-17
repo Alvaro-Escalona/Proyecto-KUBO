@@ -121,12 +121,16 @@
 
 // Título del kubo: estilo "Texto tarjetas" de Figma (Young Serif 24/32)
 .card__title {
+  min-inline-size: 0;
   margin: 0;
+  overflow: hidden;
   font-family: var(--font-family-number);
   font-size: var(--font-size-24); /* 24 px */
   line-height: var(--font-line-32); /* 32 px */
   font-weight: var(--font-weight-regular);
   color: var(--color-on-surface);
+  text-overflow: ellipsis; /* nombre largo: puntos suspensivos, la tarjeta no se rompe */
+  white-space: nowrap;
 }
 
 // Mensaje del ritmo semanal: Abhaya 14 px; en Figma la caja de texto mide 8 px
@@ -170,10 +174,6 @@
   .card--kubo .card__heading {
     grid-area: cabecera;
     min-inline-size: 0;
-  }
-
-  .card--kubo .card__title {
-    overflow-wrap: anywhere; /* si el nombre no cabe junto al importe, parte */
   }
 
   .card--kubo .card__amount {

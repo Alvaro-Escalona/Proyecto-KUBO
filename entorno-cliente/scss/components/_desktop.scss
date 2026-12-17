@@ -1409,6 +1409,25 @@
     align-items: start;
   }
 
+  // título y paneles a ras del borde del contenedor, como en Kubos
+  .pagina--registro .pagina-cabecera,
+  .pagina--registro .formulario-registro {
+    margin-inline-start: calc(var(--space-4) * -1);
+  }
+
+  // mismo aire bajo la topbar que en Kubos (16 px) en las páginas que iban pegadas
+  .pagina--registro,
+  .pagina--revision,
+  .pagina--mimes,
+  .pagina--mi-cuenta {
+    margin-block-start: var(--space-4);
+  }
+
+  // Registro ya traía ese aire dentro del contenedor: se lo quito a la cabecera
+  .pagina--registro .pagina-cabecera {
+    margin-block-start: calc(var(--space-4) * -1);
+  }
+
   .registro-panel--kubos {
     display: flex;
     flex-direction: column;
@@ -1700,6 +1719,17 @@
     grid-area: cabecera;
   }
 
+  // Mi cuenta: la flecha va pegada al título como en crear/apartar, y el botón
+  // de cerrar sesión ocupa su propia fila (no una celda de la rejilla de datos)
+  .pagina--mi-cuenta .pagina-cabecera {
+    gap: var(--space-3);
+  }
+
+  .pagina--mi-cuenta #cerrar-sesion-cuenta {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
   .mimes-datos,
   .mimes-datos-lista {
     display: contents;
@@ -1941,8 +1971,16 @@
     color: var(--color-on-surface);
   }
 
+  .resumen-crear__nombre > span:last-child {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis; /* nombre largo: puntos suspensivos en vez de salirse */
+    white-space: nowrap;
+  }
+
   .resumen-crear__linea {
     margin: 0;
+    text-wrap: pretty; /* si una línea no cabe, que se parta equilibrada */
     font-size: var(--font-size-title-2);
     font-weight: var(--font-weight-bold);
     line-height: var(--font-line-title-2);

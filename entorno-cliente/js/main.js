@@ -123,11 +123,7 @@ async function pintarPortada() {
         const presupuestos = presupuestosKubos(resumen.disponiblePeriodo, resumen.margen);
 
         const { kubos: kubosApi, registros, kubosConFecha } = await cargarDatos();
-        const kubos = kubosApi.map(kubo =>
-            ['comida', 'ocio', 'transporte'].includes(kubo.id)
-                ? { ...kubo, presupuesto: presupuestos[kubo.id] || 0 }
-                : kubo
-        );
+        const kubos = kubosApi.map(kubo => ({ ...kubo, presupuesto: presupuestoEfectivoKubo(kubo, presupuestos) }));
 
         limpiarHTML(caja);
 
@@ -361,11 +357,7 @@ async function pintarKubos() {
         const resumenKubos = calcularResumenUsuario(sesionKubos);
         const presupuestosKubosUsuario = presupuestosKubos(resumenKubos.disponiblePeriodo, resumenKubos.margen);
         const { kubos: kubosApi, registros, kubosConFecha } = await cargarDatos();
-        const kubos = kubosApi.map(kubo =>
-            ['comida', 'ocio', 'transporte'].includes(kubo.id)
-                ? { ...kubo, presupuesto: presupuestosKubosUsuario[kubo.id] || 0 }
-                : kubo
-        );
+        const kubos = kubosApi.map(kubo => ({ ...kubo, presupuesto: presupuestoEfectivoKubo(kubo, presupuestosKubosUsuario) }));
 
         // guardar los nombres y rellenar las casillas del filtro por kubo
         const cajaKubos = document.querySelector('#filtro-kubo');
@@ -451,9 +443,7 @@ async function pintarDetalle(id) {
         const resumenUsuario = calcularResumenUsuario(sesion);
         const presupuestos = presupuestosKubos(resumenUsuario.disponiblePeriodo, resumenUsuario.margen);
         const kuboApi = await obtenerPorId('kubos', kuboId);
-        const kubo = ['comida', 'ocio', 'transporte'].includes(kuboApi.id)
-            ? { ...kuboApi, presupuesto: presupuestos[kuboApi.id] || 0 }
-            : kuboApi;
+        const kubo = { ...kuboApi, presupuesto: presupuestoEfectivoKubo(kuboApi, presupuestos) };
 
         limpiarHTML(contenedor);
 
@@ -628,6 +618,15 @@ function calcularResumenUsuario(sesion) {
             hasta: `${NOMBRES_DIA[domingo.getDay()]} ${domingo.getDate()}`
         }
     };
+}
+
+// presupuesto que manda en las tarjetas: el calculado (o el guardado en kubos
+// creados por el usuario) menos lo ya apartado restando de ese kubo
+function presupuestoEfectivoKubo(kubo, presupuestos) {
+    const base = ['comida', 'ocio', 'transporte'].includes(kubo.id)
+        ? (presupuestos[kubo.id] || 0)
+        : (Number(kubo.presupuesto) || 0);
+    return Math.max(0, Math.round((base - (Number(kubo.apartadoRestado) || 0)) * 100) / 100);
 }
 
 // reparto del disponible del mes entre comida, ocio y transporte

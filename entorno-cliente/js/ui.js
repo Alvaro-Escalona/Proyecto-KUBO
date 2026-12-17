@@ -1,11 +1,11 @@
 /* exported limpiarHTML, crearTarjetaKubo, crearTarjetaFecha, crearRegistro */
 
-// pasar un número a euros
+// pasar un número a euros (espacio inseparable: el € nunca queda solo al final de línea)
 function formatearEuros(numero) {
     return `${numero.toLocaleString('es-ES', {
         minimumFractionDigits: 0,
         maximumFractionDigits: 2
-    })} €`;
+    })}\u00A0€`;
 }
 
 // pasar una fecha a "16 nov"
@@ -95,6 +95,15 @@ function crearIconoKubo(kubo) {
     // Fluent Emoji Flat desde el CDN; sin red o sin mapeo, el carácter tal cual
     if (kubo && typeof kubo.icono === 'string' && kubo.icono.startsWith('emoji:')) {
         const texto = kubo.icono.slice('emoji:'.length);
+        if (!/\p{Extended_Pictographic}/u.test(texto)) { // una letra tecleada no es un icono
+            const porDefecto = document.createElement('img');
+            porDefecto.className = 'card__icon';
+            porDefecto.src = 'img/categoria-plus.svg';
+            porDefecto.alt = '';
+            porDefecto.width = 32;
+            porDefecto.height = 32;
+            return porDefecto;
+        }
         const clave = [...texto].map(c => c.codePointAt(0).toString(16).toUpperCase()).join('-');
         const ruta = typeof EMOJIS_FLUENT !== 'undefined' ? EMOJIS_FLUENT[clave] : null;
         if (ruta) {
@@ -354,6 +363,13 @@ function iniciarSelectorIconos() {
             const campo = document.getElementById('emoji-dispositivo');
             const error = document.getElementById('error-emoji-dispositivo');
             const primero = campo && campo.value.trim() ? [...campo.value.trim()][0] : '';
+            if (primero && !/\p{Extended_Pictographic}/u.test(primero)) {
+                if (error) {
+                    error.textContent = 'Eso no es un emoji. Elige uno de tu teclado.';
+                }
+                campo.focus();
+                return;
+            }
             if (!primero) {
                 if (error) {
                     error.textContent = 'Escribe o pega primero un emoji.';

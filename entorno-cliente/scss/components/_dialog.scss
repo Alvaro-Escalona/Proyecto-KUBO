@@ -93,6 +93,7 @@ dialog.dialogo--ejemplo {
 .dialogo__aviso {
   margin-block-start: var(--space-4); /* 16 px */
   margin-block-end: 0;
+  text-wrap: pretty; /* que el corte de línea no deje el € huérfano */
   font-size: var(--font-size-body); /* 16 px */
   line-height: var(--font-line-body); /* 24 px */
   color: var(--color-on-surface);
@@ -141,9 +142,9 @@ dialog.dialogo--ejemplo {
   background-color: var(--color-secondary);
   color: var(--color-on-secondary);
   font-family: var(--font-family-interface);
-  font-size: var(--font-size-40); /* 40 px */
+  font-size: var(--font-size-title-2); /* 20 px, como el resto de botones guardar */
   font-weight: var(--font-weight-bold);
-  line-height: var(--font-line-48); /* 48 px */
+  line-height: var(--font-line-title-2); /* 28 px */
   white-space: nowrap;
   cursor: pointer;
 

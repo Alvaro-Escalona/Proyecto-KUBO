@@ -27,9 +27,51 @@
     display: none;
 }
 
-/* Apartar en la SPA: formulario y tarjeta de resumen en fila en escritorio,
-   saltando a dos filas si no caben (aquí sí, porque esta hoja sin capas
-   manda sobre .vista, que es display: contents) */
+/* Apartar en la SPA: formulario a la izquierda y, a la derecha, la tarjeta
+   de resumen con los botones debajo (aquí sí, porque esta hoja sin capas
+   manda sobre .vista, que es display: contents). En móvil la columna no
+   crea caja: el resumen queda oculto y los botones van tras el formulario. */
+.apartar-columna,
+.crear-columna {
+    display: contents;
+}
+
+/* Apartar: iconos y «¿Para cuándo?» en fila cuando caben; si no, la fecha baja */
+.apartar-fila-icono-fecha {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+}
+
+.apartar-fila-icono-fecha .bloque-crear:last-child {
+    flex: 1 1 16rem;
+    min-inline-size: 0;
+}
+
+/* Apartar: «¿De dónde?» mide como la rejilla de iconos; «¿De qué kubo?» a su
+   derecha cuando cabe y debajo cuando no (igual que iconos y fecha) */
+.apartar-fila-origen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+}
+
+.apartar-origen {
+    flex: 0 1 17rem;
+    min-inline-size: 0;
+}
+
+.apartar-origen .campo-valor,
+.apartar-origen-kubo .campo-valor {
+    inline-size: 100%;
+}
+
+.apartar-origen-kubo {
+    flex: 1 1 16rem;
+    min-inline-size: 0;
+    margin-block-start: 0;
+}
+
 @media (width >= 36rem), (hover: hover) and (pointer: fine) {
     .pagina--apartar #vista-apartar-kubo:not([hidden]) {
         display: flex;
@@ -47,7 +89,44 @@
         min-inline-size: 0;
     }
 
-    .pagina--apartar .resumen-crear {
-        flex: 0 1 24rem;
+    .pagina--apartar .apartar-columna {
+        display: flex;
+        flex: 0 1 28rem; /* un pelín más ancha para que «Restar de un Kubo · Transporte…» no se parta */
+        flex-direction: column;
+        gap: var(--space-4);
+    }
+
+    .pagina--apartar .apartar-acciones {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+    }
+
+    .pagina--apartar .apartar-acciones .button {
+        block-size: 3rem; /* botones un pelín más bajos, a la medida de la columna */
+    }
+
+    /* Crear y Apartar: mismo hueco cabecera→formulario que en Kubos (16 px) */
+    .pagina--crear .vista-cabecera-fila,
+    .pagina--apartar .vista-cabecera-fila {
+        margin-block-end: calc(var(--space-2) * -1);
+    }
+
+    /* Crear en la SPA: misma estructura que Apartar (resumen y botones a la derecha) */
+    .pagina--crear .crear-columna {
+        display: flex;
+        grid-area: resumen;
+        flex-direction: column;
+        gap: var(--space-4);
+    }
+
+    .pagina--crear .crear-acciones {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+    }
+
+    .pagina--crear .crear-acciones .button {
+        block-size: 3rem;
     }
 }

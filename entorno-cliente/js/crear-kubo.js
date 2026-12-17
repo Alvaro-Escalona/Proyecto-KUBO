@@ -49,6 +49,10 @@ function leerImporteCrear(texto) {
     return Number(limpio);
 }
 
+// la tarjeta de resumen solo enseña lo que el usuario ya ha elegido o escrito
+let categoriaCrearManual = false;
+let iconoCrearManual = false;
+
 // tarjeta RESUMEN: icono y nombre en directo según lo que se rellena
 function actualizarResumenCrear() {
     const nombreRes = document.getElementById('resumen-crear-nombre');
@@ -61,13 +65,17 @@ function actualizarResumenCrear() {
         || document.querySelector('.formulario-crear input[name="categoria"]:checked');
     const texto = nombreEl && nombreEl.value.trim()
         ? nombreEl.value.trim()
-        : (categoria ? categoria.value.charAt(0).toUpperCase() + categoria.value.slice(1) : 'Kubo');
+        : (categoriaCrearManual && categoria
+            ? categoria.value.charAt(0).toUpperCase() + categoria.value.slice(1)
+            : '');
     nombreRes.textContent = texto;
 
     const iconoEl = document.querySelector('#vista-crear-kubo input[name="icono"]:checked')
         || document.querySelector('.formulario-crear input[name="icono"]:checked');
     iconoRes.textContent = '';
-    iconoRes.appendChild(crearIconoKubo({ icono: iconoEl ? iconoEl.value : 'plus' }));
+    if (iconoCrearManual && iconoEl) {
+        iconoRes.appendChild(crearIconoKubo({ icono: iconoEl.value }));
+    }
 }
 
 function iniciarCrearKubo() {
@@ -81,12 +89,47 @@ function iniciarCrearKubo() {
     const tope = document.querySelector('#tope');
     const periodoBoton = document.querySelector('#periodo-boton');
     const periodoTexto = document.querySelector('#periodo-texto');
-    const botonGuardar = formulario.querySelector('button[type="submit"]');
+    const botonGuardar = document.getElementById('guardar-kubo')
+        || formulario.querySelector('button[type="submit"]');
+
+    // Enter en un campo pasa al siguiente, no envía el formulario
+    formulario.addEventListener('keydown', evento => {
+        if (evento.key !== 'Enter' || evento.target.tagName !== 'INPUT') {
+            return;
+        }
+        evento.preventDefault();
+        const destino = evento.target.id === 'nombre-kubo'
+            ? document.getElementById('tope')
+            : document.getElementById('periodo-boton');
+        if (destino) {
+            destino.focus();
+        }
+    });
 
     // la tarjeta de resumen sigue el nombre, la categoría y el icono elegidos
     actualizarResumenCrear();
+    // en el tope solo se pueden escribir números (y coma o punto decimal)
+    tope.addEventListener('input', () => {
+        tope.value = tope.value.replace(/[^0-9.,]/g, '');
+    });
     nombre.addEventListener('input', actualizarResumenCrear);
-    formulario.addEventListener('change', actualizarResumenCrear);
+    // clicar el icono ya marcado también cuenta como elección (no hay «change» nuevo)
+    formulario.addEventListener('click', evento => {
+        const etiqueta = evento.target.closest('label');
+        if (etiqueta && etiqueta.querySelector('input[name="icono"]')) {
+            iconoCrearManual = true;
+            actualizarResumenCrear();
+        }
+    });
+    formulario.addEventListener('change', evento => {
+        if (evento.target.name === 'categoria') {
+            categoriaCrearManual = true;
+        }
+        if (evento.target.name === 'icono') {
+            iconoCrearManual = true;
+        }
+        actualizarResumenCrear();
+    });
 
     let periodo = 'mes';
 
@@ -129,6 +172,13 @@ function iniciarCrearKubo() {
             ? nombre.value.trim()
             : (categoria ? categoria.value.charAt(0).toUpperCase() + categoria.value.slice(1) : 'Kubo');
 
+        if (nombreKubo.length > 20) { // esta linea es nueva: la tarjeta de portada no admite nombres largos
+            if (errorCrear) { // esta linea es nueva
+                errorCrear.textContent = 'El nombre del kubo no puede pasar de 20 caracteres.'; // esta linea es nueva
+            } // esta linea es nueva
+            return; // esta linea es nueva
+        } // esta linea es nueva
+
         const importe = leerImporteCrear(tope.value);
         if (importe === null || importe <= 0) {
             if (errorCrear) { // esta linea es nueva
@@ -139,7 +189,14 @@ function iniciarCrearKubo() {
         }
 
         const presupuesto = periodo === 'semana' ? Math.round(importe * 4 * 100) / 100 : importe;
-        const icono = document.querySelector('input[name="icono"]:checked');
+        const icono = formulario.querySelector('input[name="icono"]:checked');
+
+        if (!icono) { // esta linea es nueva: el icono es obligatorio, nada de «+» por defecto
+            if (errorCrear) { // esta linea es nueva
+                errorCrear.textContent = 'Elige un icono para el kubo.'; // esta linea es nueva
+            } // esta linea es nueva
+            return; // esta linea es nueva
+        } // esta linea es nueva
 
     function actualizarBotonCrear() {
         const categoria = document.querySelector('input[name="categoria"]:checked');

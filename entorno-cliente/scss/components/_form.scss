@@ -514,6 +514,10 @@
     color: var(--color-on-surface-variant);
   }
 
+  &:focus::placeholder {
+    color: transparent; /* el ejemplo desaparece en cuanto pulsas el campo */
+  }
+
   &:focus-visible {
     outline: none;
   }
@@ -812,7 +816,7 @@
 }
 
 .campo-valor--alto {
-  block-size: 3.5rem; /* 56 px (tope de Crear Kubo) */
+  block-size: 2.875rem; /* 46 px: la misma altura que el resto de cajas del formulario */
 }
 
 .campo-valor--media {
@@ -832,6 +836,17 @@
   font-family: var(--font-family-number);
   font-size: var(--font-size-24); /* 24 px */
   line-height: var(--font-line-32); /* 32 px */
+
+  &::placeholder {
+    color: var(--color-on-surface-variant); /* mismo tono y letra que el ejemplo de nombre */
+    font-family: var(--font-family-interface);
+    font-size: var(--font-size-title-2);
+    font-weight: var(--font-weight-bold);
+  }
+
+  &:focus::placeholder {
+    color: transparent; /* el ejemplo desaparece en cuanto pulsas el campo */
+  }
 
   &:focus-visible {
     outline: none;
@@ -1013,11 +1028,45 @@
   block-size: 2rem;
 }
 
+// Diálogo de iconos: campo y botón a la misma medida que el resto de diálogos;
+// subtítulo pegado al título, con aire hasta el campo, y panel siempre en pantalla
+#dialogo-iconos .dialogo__panel {
+  max-block-size: calc(100dvh - 3rem);
+}
+
+#dialogo-iconos .dialogo__ayuda {
+  margin-block-start: calc(var(--space-1) * -1); /* subtítulo pegadito al título */
+}
+
+#dialogo-iconos .field {
+  block-size: 3rem;
+  margin-block-start: var(--space-4);
+}
+
+#dialogo-iconos .input {
+  block-size: 3rem;
+  border-block-end: 0; /* sin la línea flotante dentro de la píldora */
+  font-size: var(--font-size-body);
+  line-height: var(--font-line-body);
+}
+
+#dialogo-iconos .button {
+  block-size: 3rem;
+  min-block-size: 3rem; /* vence el mínimo de 76 px del CTA grande */
+  margin-block-start: var(--space-3);
+  font-size: var(--font-size-body-sm);
+}
+
+#dialogo-iconos .rejilla-iconos {
+  gap: var(--space-5);
+  margin-block-start: var(--space-5);
+}
+
 // Rejilla del diálogo «todos los iconos» (el botón + de crear y apartar)
 .rejilla-iconos {
   display: grid;
   grid-template-columns: repeat(4, 3.5rem);
-  gap: var(--space-3);
+  gap: var(--space-4); /* un poco más de aire entre tarjetas */
   justify-content: center;
   margin-block-start: var(--space-4);
 }

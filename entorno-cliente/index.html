@@ -438,11 +438,11 @@
       </div>
     </div>
     </div>
-    <form class="formulario-crear" action="kubos.html" method="get">
+    <form class="formulario-crear" id="form-crear" action="kubos.html" method="get">
       <a class="volver" href="#/kubos" data-volver>&lt; Volver</a>
       <div class="crear-bloque--nombre">
         <p class="text text--principal">¿CÓMO SE LLAMA EL NUEVO KUBO?</p>
-        <div class="campo campo--nombre"><label class="u-visually-hidden" for="nombre-kubo">Nombre del nuevo kubo</label><input class="campo__entrada" id="nombre-kubo" name="nombre-kubo" type="text" placeholder="Ej. Mascotas"><span class="campo__icono" aria-hidden="true"></span></div>
+        <div class="campo campo--nombre"><label class="u-visually-hidden" for="nombre-kubo">Nombre del nuevo kubo</label><input class="campo__entrada" id="nombre-kubo" name="nombre-kubo" type="text" maxlength="20" placeholder="Ej. Mascotas"><span class="campo__icono" aria-hidden="true"></span></div>
       </div>
       <div class="chips-categoria" role="group" aria-label="Categoría">
         <label class="chip-categoria"><input class="u-visually-hidden" type="radio" name="categoria" value="mascotas" checked>Mascotas</label>
@@ -454,7 +454,7 @@
         <p class="text text--principal">¿CUÁNTO LE PONES DE TOPE?</p>
         <div class="campo-valor campo-valor--alto">
           <label class="u-visually-hidden" for="tope">Tope</label>
-          <input class="campo-valor__entrada" id="tope" name="tope" type="text" inputmode="decimal" value="80"><span class="field__sufijo" aria-hidden="true">€</span>
+          <input class="campo-valor__entrada" id="tope" name="tope" type="text" inputmode="decimal" placeholder="80"><span class="field__sufijo" aria-hidden="true">€</span>
           <div class="desplegable">
             <button class="campo-valor__accion" type="button" id="periodo-boton" aria-haspopup="listbox" aria-expanded="false" aria-controls="periodo-lista" aria-label="Periodo del tope: al mes"><span id="periodo-texto">AL MES</span> <span aria-hidden="true">▾</span></button>
             <ul class="desplegable__lista" id="periodo-lista" role="listbox" aria-label="Periodo del tope" hidden>
@@ -467,7 +467,7 @@
       <div class="bloque-crear bloque-crear--icono">
         <p class="text text--principal" id="icono-label">ELIGE UN ICONO</p>
         <div class="selector-iconos" role="group" aria-labelledby="icono-label">
-          <label class="selector-icono"><input class="u-visually-hidden" type="radio" name="icono" value="perro" aria-label="Perro" checked><img class="selector-icono__imagen" src="img/categoria-perro.svg" alt="" width="32" height="32"></label>
+          <label class="selector-icono"><input class="u-visually-hidden" type="radio" name="icono" value="perro" aria-label="Perro"><img class="selector-icono__imagen" src="img/categoria-perro.svg" alt="" width="32" height="32"></label>
           <label class="selector-icono"><input class="u-visually-hidden" type="radio" name="icono" value="gato" aria-label="Gato"><img class="selector-icono__imagen" src="img/categoria-gato.svg" alt="" width="32" height="32"></label>
           <label class="selector-icono"><input class="u-visually-hidden" type="radio" name="icono" value="ropa" aria-label="Ropa"><img class="selector-icono__imagen" src="img/categoria-ropa.svg" alt="" width="32" height="32"></label>
           <label class="selector-icono"><input class="u-visually-hidden" type="radio" name="icono" value="gym" aria-label="Gimnasio"><img class="selector-icono__imagen" src="img/categoria-gym.svg" alt="" width="32" height="32"></label>
@@ -478,16 +478,20 @@
         </div>
       </div>
       <p class="text text--body bloque-crear nota-campo" id="nota-tope">Con 80 € al mes te quedan 20 € por semana para este Kubo.</p>
-      <p class="field__error" id="error-crear-kubo" aria-live="polite"></p>
-      <button class="button button--guardar" type="submit">Crear Kubo · Mascotas</button>
-      <button class="boton-cancelar" type="button">Cancelar</button>
     </form>
-    <article class="card resumen-crear u-desktop-only" aria-label="Resumen del nuevo Kubo">
-      <p class="resumen-crear__titulo">RESUMEN</p>
-      <p class="resumen-crear__nombre"><span id="resumen-crear-icono"></span> <span id="resumen-crear-nombre">Mascotas</span></p>
-      <p class="resumen-crear__linea" id="resumen-tope">80 € al mes</p>
-      <p class="resumen-crear__linea" id="resumen-equivalente">~20 € por semana</p>
-    </article>
+    <div class="crear-columna">
+      <article class="card resumen-crear u-desktop-only" aria-label="Resumen del nuevo Kubo">
+        <p class="resumen-crear__titulo">RESUMEN</p>
+        <p class="resumen-crear__nombre"><span id="resumen-crear-icono"></span> <span id="resumen-crear-nombre"></span></p>
+        <p class="resumen-crear__linea" id="resumen-tope"></p>
+        <p class="resumen-crear__linea" id="resumen-equivalente"></p>
+      </article>
+      <div class="crear-acciones">
+        <p class="field__error" id="error-crear-kubo" aria-live="polite"></p>
+        <button class="button button--guardar" type="submit" form="form-crear" id="guardar-kubo">Crear Kubo · Mascotas</button>
+        <button class="boton-cancelar" type="button">Cancelar</button>
+      </div>
+    </div>
   <script>
     // Periodo del tope (AL MES / A LA SEMANA) y mensajes equivalentes, en directo
     var SEMANAS_POR_MES = 4; // el mes de KUBO tiene 4 semanas (resumen.semana.total en la API)
@@ -515,8 +519,8 @@
         notaTope.textContent = esSemanal
           ? 'Escribe el tope semanal y te digo el equivalente al mes.'
           : 'Escribe el tope mensual y te digo el equivalente por semana.';
-        resumenTope.textContent = esSemanal ? '— € a la semana' : '— € al mes';
-        resumenEquivalente.textContent = esSemanal ? '~— € al mes' : '~— € por semana';
+        resumenTope.textContent = '';
+        resumenEquivalente.textContent = '';
         return;
       }
       if (esSemanal) {
@@ -596,19 +600,20 @@
       </div>
     </div>
     </div>
-    <form class="formulario-crear formulario-apartar" action="kubos.html" method="get">
+    <form class="formulario-crear formulario-apartar" id="form-apartar" action="kubos.html" method="get">
       <a class="volver" href="#/kubos" data-volver>&lt; Volver</a>
       <div>
         <p class="text text--principal">¿PARA QUÉ ES?</p>
-        <div class="campo campo--alto"><label class="u-visually-hidden" for="para-que">¿Para qué es?</label><input class="campo__entrada" id="para-que" name="para-que" type="text" placeholder="Ej. Regalo María"><span class="campo__icono" aria-hidden="true"></span></div>
+        <div class="campo campo--alto"><label class="u-visually-hidden" for="para-que">¿Para qué es?</label><input class="campo__entrada" id="para-que" name="para-que" type="text" maxlength="30" placeholder="Ej. Regalo María"><span class="campo__icono" aria-hidden="true"></span></div>
       </div>
       <div class="bloque-crear">
         <p class="text text--principal">¿CUÁNTO NECESITAS?</p>
         <div class="campo-valor campo-valor--alto">
           <label class="u-visually-hidden" for="necesitas">¿Cuánto necesitas?</label>
-          <input class="campo-valor__entrada" id="necesitas" name="necesitas" type="text" inputmode="decimal" value="50"><span class="field__sufijo" aria-hidden="true">€</span>
+          <input class="campo-valor__entrada" id="necesitas" name="necesitas" type="text" inputmode="decimal" placeholder="Ej. 20"><span class="field__sufijo" aria-hidden="true">€</span>
         </div>
       </div>
+      <div class="apartar-fila-icono-fecha">
       <div class="bloque-crear apartar-iconos">
         <p class="text text--principal" id="icono-label">ELIGE UN ICONO</p>
         <div class="selector-iconos" role="group" aria-labelledby="icono-label">
@@ -617,7 +622,7 @@
           <label class="selector-icono"><input class="u-visually-hidden" type="radio" name="icono" value="ropa" aria-label="Ropa"><img class="selector-icono__imagen" src="img/categoria-ropa.svg" alt="" width="32" height="32"></label>
           <label class="selector-icono"><input class="u-visually-hidden" type="radio" name="icono" value="gym" aria-label="Gimnasio"><img class="selector-icono__imagen" src="img/categoria-gym.svg" alt="" width="32" height="32"></label>
           <label class="selector-icono"><input class="u-visually-hidden" type="radio" name="icono" value="suscripciones" aria-label="Suscripciones"><img class="selector-icono__imagen" src="img/categoria-suscripciones.svg" alt="" width="32" height="32"></label>
-          <label class="selector-icono"><input class="u-visually-hidden" type="radio" name="icono" value="regalo" aria-label="Regalo" checked><img class="selector-icono__imagen" src="img/categoria-regalo.svg" alt="" width="32" height="32"></label>
+          <label class="selector-icono"><input class="u-visually-hidden" type="radio" name="icono" value="regalo" aria-label="Regalo"><img class="selector-icono__imagen" src="img/categoria-regalo.svg" alt="" width="32" height="32"></label>
           <label class="selector-icono"><input class="u-visually-hidden" type="radio" name="icono" value="viaje" aria-label="Viaje"><img class="selector-icono__imagen" src="img/categoria-viaje.svg" alt="" width="32" height="32"></label>
           <button class="selector-icono selector-icono--anadir" type="button" data-icono-para="apartar" aria-label="Añadir icono personalizado"><img class="selector-icono__imagen" src="img/categoria-plus.svg" alt="" width="32" height="32"></button>
         </div>
@@ -627,18 +632,22 @@
         <button class="campo-valor campo-valor--media campo-valor--variante" type="button" data-dialog="dialogo-fecha" aria-haspopup="dialog" aria-label="Cambiar la fecha: 20 de Noviembre"><span class="campo-valor__texto" id="cuando-texto">20 de Noviembre</span></button>
         <p class="campo-resumen" id="cuando-resumen" hidden></p>
       </div>
+      </div>
       <div class="bloque-crear">
+        <div class="apartar-fila-origen">
+        <div class="apartar-origen">
         <p class="text text--principal">¿DE DÓNDE LO APARTAS ?</p>
         <div class="desplegable">
           <button class="campo-valor campo-valor--media campo-valor--variante" type="button" id="origen-boton" aria-haspopup="listbox" aria-expanded="false" aria-controls="origen-lista"><span class="campo-valor__texto" id="origen-texto">Restar de un Kubo</span><span class="campo-valor__accion" aria-hidden="true">▾</span></button>
           <ul class="desplegable__lista" id="origen-lista" role="listbox" aria-label="Origen del dinero" hidden>
             <li><button class="desplegable__opcion desplegable__opcion--seleccionada" type="button" role="option" aria-selected="true" data-valor="kubos">Restar de un Kubo</button></li>
-            <li><button class="desplegable__opcion" type="button" role="option" aria-selected="false" data-valor="colchon">Colchón de imprevistos · 42 €</button></li>
-            <li><button class="desplegable__opcion" type="button" role="option" aria-selected="false" data-valor="objetivo">Objetivo de ahorro · 200 €</button></li>
-            <li><button class="desplegable__opcion" type="button" role="option" aria-selected="false" data-valor="semana">Recortar de tu semana · 92 €</button></li>
+            <li><button class="desplegable__opcion" type="button" role="option" aria-selected="false" data-valor="colchon">Colchón de imprevistos</button></li>
+            <li><button class="desplegable__opcion" type="button" role="option" aria-selected="false" data-valor="objetivo">Objetivo de ahorro</button></li>
+            <li><button class="desplegable__opcion" type="button" role="option" aria-selected="false" data-valor="semana">Recortar de tu semana</button></li>
           </ul>
         </div>
-        <div class="bloque-crear" id="origen-kubo">
+        </div>
+        <div class="bloque-crear apartar-origen-kubo" id="origen-kubo">
           <p class="text text--principal">¿DE QUÉ KUBO?</p>
           <div class="desplegable">
             <button class="campo-valor campo-valor--media campo-valor--variante" type="button" id="origen-kubo-boton" aria-haspopup="listbox" aria-expanded="false" aria-controls="origen-kubo-lista"><span class="campo-valor__texto" id="origen-kubo-texto">Comida · 75 € libres</span><span class="campo-valor__accion" aria-hidden="true">▾</span></button>
@@ -649,20 +658,25 @@
             </ul>
           </div>
         </div>
+        </div>
         <p class="campo-resumen" id="origen-resumen"></p>
       </div>
       <p class="text text--caption bloque-crear nota-campo apartar-nota">Este importe quedará reservado hasta la fecha elegida</p>
-      <p class="field__error" id="error-apartar" aria-live="polite"></p>
-      <button class="button button--guardar" type="submit">Apartar Kubo</button>
-      <button class="boton-cancelar" type="button">Cancelar</button>
     </form>
-    <article class="card resumen-crear u-desktop-only" aria-label="Resumen del apartado">
-      <p class="resumen-crear__titulo">RESUMEN</p>
-      <p class="resumen-crear__nombre"><span id="resumen-apartar-icono"></span> <span id="resumen-apartar-nombre">Sin nombre</span></p>
-      <p class="resumen-crear__linea" id="resumen-apartar-importe">0 €</p>
-      <p class="resumen-crear__linea" id="resumen-apartar-fecha">20 de Noviembre</p>
-      <p class="resumen-crear__linea" id="resumen-apartar-origen">Restar de un Kubo</p>
-    </article>
+    <div class="apartar-columna">
+      <article class="card resumen-crear u-desktop-only" aria-label="Resumen del apartado">
+        <p class="resumen-crear__titulo">RESUMEN</p>
+        <p class="resumen-crear__nombre"><span id="resumen-apartar-icono"></span> <span id="resumen-apartar-nombre"></span></p>
+        <p class="resumen-crear__linea" id="resumen-apartar-importe"></p>
+        <p class="resumen-crear__linea" id="resumen-apartar-fecha"></p>
+        <p class="resumen-crear__linea" id="resumen-apartar-origen"></p>
+      </article>
+      <div class="apartar-acciones">
+        <p class="field__error" id="error-apartar" aria-live="polite"></p>
+        <button class="button button--guardar" type="submit" form="form-apartar" id="guardar-apartado">Apartar Kubo</button>
+        <button class="boton-cancelar" type="button">Cancelar</button>
+      </div>
+    </div>
   
 <dialog class="dialogo" id="dialogo-fecha" aria-labelledby="dialogo-fecha-title">
     <form method="dialog" class="dialogo__panel" id="form-fecha">
@@ -1040,14 +1054,12 @@
 
     <!-- ============ VISTA: MI CUENTA (#/mi-cuenta) ============ -->
     <section class="vista" data-vista id="vista-mi-cuenta" hidden>
-        <div class="vista-cabecera-fila">
-        <div class="back-link back-link--flujo"><button class="back-link__enlace" type="button" data-volver aria-label="Volver"><span class="back-link__icono" aria-hidden="true"></span></button></div>
         <div class="pagina-cabecera u-desktop-only">
+        <div class="back-link back-link--flujo"><button class="back-link__enlace" type="button" data-volver aria-label="Volver"><span class="back-link__icono" aria-hidden="true"></span></button></div>
       <div>
         <h1 class="pagina-titulo">Mi cuenta</h1>
         <p class="pagina-subtitulo">Tu nombre, tus datos y tu foto de perfil.</p>
       </div>
-    </div>
     </div>
     <section class="section mimes-datos" aria-labelledby="cuenta-title">
       <h2 id="cuenta-title" class="text text--principal mimes-datos-titulo">TUS DATOS</h2>
@@ -1398,7 +1410,7 @@
       <p class="dialogo__ayuda">O elige un emoji con tu teclado:</p>
       <div class="field"><label class="u-visually-hidden" for="emoji-dispositivo">Emoji de tu dispositivo</label><input class="input" id="emoji-dispositivo" type="text" placeholder="Pega o elige un emoji" autocomplete="off"></div>
       <p class="field__error" id="error-emoji-dispositivo" aria-live="polite"></p>
-      <button class="button button--secondary" type="button" id="usar-emoji-dispositivo">Usar este emoji</button>
+      <button class="button button--guardar" type="button" id="usar-emoji-dispositivo">Usar este emoji</button>
       <div class="rejilla-iconos" role="group" aria-label="Todos los iconos">
         <button class="selector-icono" type="button" data-icono-elegido="perro" aria-label="Icono perro"><img class="selector-icono__imagen" src="img/categoria-perro.svg" alt="" width="32" height="32"></button>
         <button class="selector-icono" type="button" data-icono-elegido="gato" aria-label="Icono gato"><img class="selector-icono__imagen" src="img/categoria-gato.svg" alt="" width="32" height="32"></button>

@@ -33,6 +33,9 @@ export default [
         claveSemana: "readonly",
         crearTarjetaKubo: "readonly",
         crearIconoKubo: "readonly",
+        presupuestosKubos: "readonly",
+        presupuestoEfectivoKubo: "readonly",
+        gastadoDeLaSemana: "readonly",
         crearTarjetaFecha: "readonly",
         crearRegistro: "readonly",
         // Pintado (js/main.js), lo llama el enrutador (js/router.js)
@@ -84,6 +87,7 @@ export default [
         actualizarSidebar: "readonly",
         iniciarMiMes: "readonly",
         iniciarMiCuenta: "readonly",
+        cargarSaldosOrigenReales: "readonly",
         // Sesión (js/sesion.js)
         CLAVE_RUTA_PENDIENTE: "readonly",
         CLAVE_CUENTA_NUEVA: "readonly",
