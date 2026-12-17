@@ -4,40 +4,23 @@
       "id": "comida",
       "nombre": "Comida",
       "icono": "🍖",
-      "presupuesto": 264,
-      "apartadoRestado": 150
+      "presupuesto": 292.82
     },
     {
       "id": "ocio",
       "nombre": "Ocio",
       "icono": "🎬",
-      "presupuesto": 110
+      "presupuesto": 122.01
     },
     {
       "id": "transporte",
       "nombre": "Transporte",
       "icono": "🚌",
-      "presupuesto": 66,
-      "apartadoRestado": null
+      "presupuesto": 73.2
     }
   ],
   "gastos": [],
-  "kubosConFecha": [
-    {
-      "nombre": "afafç",
-      "importe": 50,
-      "dia": 17,
-      "icono": "regalo",
-      "id": 1
-    },
-    {
-      "nombre": "s",
-      "importe": 100,
-      "dia": 16,
-      "icono": "plus",
-      "id": 2
-    }
-  ],
+  "kubosConFecha": [],
   "resumen": [
     {
       "ingresos": 900,
